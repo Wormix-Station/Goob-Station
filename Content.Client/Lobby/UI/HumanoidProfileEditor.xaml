@@ -77,14 +77,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     <hull:SegmentedOptions Name="PronounsButton" />
                 </BoxContainer>
                 <!-- CorvaxGoob-Revert : DB conflicts -->
-                <!-- <BoxContainer Orientation="Horizontal" SeparationOverride="6" Visible="False" Name="BarksContainer">
-                    <Label Text="{Loc 'humanoid-profile-editor-voice-label'}" StyleClasses="HullFieldLabel" MinWidth="130" VAlign="Top" />
-                    <PanelContainer StyleClasses="HullInset" HorizontalExpand="True">
-                        <ScrollContainer HScrollEnabled="False" ReturnMeasure="True" MaxHeight="180">
-                            <hull:VoiceList Name="BarkVoiceButton" Margin="4" />
-                        </ScrollContainer>
-                    </PanelContainer>
-                </BoxContainer> -->
+                <!-- ADT Barks -->
+                <BoxContainer Orientation="Horizontal" SeparationOverride="6" Visible="False" Name="BarksContainer">
+                    <Label Text="{Loc 'humanoid-profile-editor-bark-label'}" StyleClasses="HullFieldLabel" MinWidth="130" VAlign="Top" />
+                    <Control HorizontalExpand="True"/>
+                    <Button Name="BarkProtoButton" HorizontalAlignment="Right" MinWidth="150" StyleClasses="HullPlate" />
+                    <Button Name="BarkPlayButton" Text="{Loc 'humanoid-profile-editor-voice-play'}" MaxWidth="80" StyleClasses="HullPlate" />
+                </BoxContainer>
 
                 <Label Text="{Loc 'humanoid-profile-editor-section-arrival'}" StyleClasses="HullSection" Margin="0 8 0 0" />
                 <BoxContainer Orientation="Horizontal" SeparationOverride="6">
