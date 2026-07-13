@@ -6,6 +6,13 @@
   keycode: ";"
   frequency: 1459
   color: "#2cdb2c"
+  # Orion-Start
+  onSendSound:
+    path: /Audio/_Orion/Radio/common.ogg
+    params:
+      volume: -7
+      maxDistance: 2
+  # Orion-End
 
 - type: radioChannel
   id: CentCom
@@ -14,6 +21,13 @@
   frequency: 1337
   color: "#2681a5"
   longRange: true
+  # Orion-Start
+  onSendSound:
+    path: /Audio/_Orion/Radio/cc.ogg
+    params:
+      volume: -6
+      maxDistance: 2
+  # Orion-End
 
 - type: radioChannel
   id: Command
@@ -21,6 +35,13 @@
   keycode: 'к' # CorvaxGoob-Loc
   frequency: 1353
   color: "#fcdf03"
+  # Orion-Start
+  onSendSound:
+    path: /Audio/_Orion/Radio/command.ogg
+    params:
+      volume: -6
+      maxDistance: 2
+  # Orion-End
 
 - type: radioChannel
   id: Engineering
@@ -28,6 +49,13 @@
   keycode: 'и' # CorvaxGoob-Loc
   frequency: 1357
   color: "#ff733c"
+  # Orion-Start
+  onSendSound:
+    path: /Audio/_Orion/Radio/eng.ogg
+    params:
+      volume: -7
+      maxDistance: 2
+  # Orion-End
 
 - type: radioChannel
   id: Medical
@@ -35,6 +63,13 @@
   keycode: 'м' # CorvaxGoob-Loc
   frequency: 1355
   color: "#57b8f0"
+  # Orion-Start
+  onSendSound:
+    path: /Audio/_Orion/Radio/med.ogg
+    params:
+      volume: -5
+      maxDistance: 2
+  # Orion-End
 
 - type: radioChannel
   id: Science
@@ -42,6 +77,13 @@
   keycode: 'н' # CorvaxGoob-Loc
   frequency: 1351
   color: "#cd7ccd"
+  # Orion-Start
+  onSendSound:
+    path: /Audio/_Orion/Radio/science.ogg
+    params:
+      volume: -9
+      maxDistance: 2
+  # Orion-End
 
 - type: radioChannel
   id: Security
@@ -49,6 +91,13 @@
   keycode: 'о' # CorvaxGoob-Loc
   frequency: 1359
   color: "#ff4242"
+  # Orion-Start
+  onSendSound:
+    path: /Audio/_Orion/Radio/security.ogg
+    params:
+      volume: -7
+      maxDistance: 2
+  # Orion-End
 
 - type: radioChannel
   id: Service
@@ -56,6 +105,13 @@
   keycode: 'с' # CorvaxGoob-Loc
   frequency: 1349
   color: "#539c00"
+  # Orion-Start
+  onSendSound:
+    path: /Audio/_Orion/Radio/service.ogg
+    params:
+      volume: -6
+      maxDistance: 2
+  # Orion-End
 
 - type: radioChannel
   id: Supply
@@ -63,6 +119,13 @@
   keycode: 'п' # CorvaxGoob-Loc
   frequency: 1347
   color: "#b48b57"
+  # Orion-Start
+  onSendSound:
+    path: /Audio/_Orion/Radio/cargo.ogg
+    params:
+      volume: -4
+      maxDistance: 2
+  # Orion-End
 
 - type: radioChannel
   id: Syndicate
@@ -72,6 +135,13 @@
   color: "#8f4a4b"
   longRange: true
   anonymous: true # CorvaxGoob-Anonymous-Radio
+  # Orion-Start
+  onSendSound:
+    path: /Audio/_Orion/Radio/syndie.ogg
+    params:
+      volume: -3
+      maxDistance: 2
+  # Orion-End
 
 - type: radioChannel
   id: Handheld
@@ -81,15 +151,25 @@
   # long range since otherwise it'd defeat the point of a handheld radio independent of telecomms
   longRange: true
   showFrequency: true # Frontier
+  # Orion-Start
+  onSendSound:
+    path: /Audio/_Orion/Radio/handheld.ogg
+    params:
+      volume: -6
+      maxDistance: 2
+  # Orion-End
 
-- type: radioChannel
-  id: Binary
-  name: chat-radio-binary
-  keycode: 'b'
-  frequency: 1001
-  color: "#5ed7aa"
-  # long range since otherwise it'd defeat the point of a handheld radio independent of telecomms
-  longRange: true
+# Goobstation - replaced with collective mind
+# commented out so anyone trying to use it gets errors and sees this
+# if you ARE one of said anyones, instead go copy yml of anything with collective mind
+#- type: radioChannel
+#  id: Binary
+#  name: chat-radio-binary
+#  keycode: 'b'
+#  frequency: 1001
+#  color: "#5ed7aa"
+#  # long range since otherwise it'd defeat the point of a handheld radio independent of telecomms
+#  longRange: true
 
 - type: radioChannel
   id: Freelance
