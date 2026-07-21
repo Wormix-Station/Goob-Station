@@ -2,8 +2,8 @@
   id: FoxEars
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Human, Dwarf]
-  sponsorOnly: true # Corvax-Sponsors
+  speciesRestriction: [Human]
+  #sponsorOnly: true # Wormix edit # Corvax-Sponsors
   sprites:
   - sprite: _CorvaxGoob/Mobs/Customization/fox_parts.rsi
     state: ears_fox_outer
