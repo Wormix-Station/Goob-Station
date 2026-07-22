@@ -10,8 +10,11 @@
   requirements: # Wormix edit
     - !type:OverallPlaytimeRequirement
       time: 10800 #3 hrs
+<<<<<<< HEAD
     - !type:MaturityRequirement
       minAge: 18
+=======
+>>>>>>> aca0169721 ([Add] Roles change for anti-raid)
   supervisors: job-supervisors-qm
   #goobcoins: 20 #Goob content Corvax-Goob-coins
   skills: # CorvaxGoob-Skills

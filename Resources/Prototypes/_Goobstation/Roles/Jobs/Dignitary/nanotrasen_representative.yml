@@ -7,8 +7,17 @@
   playTimeTracker: JobNanotrasenRepresentative
   whitelisted: true #Wormix edit
   requirements:
+<<<<<<< HEAD
     - !type:MaturityRequirement
       minAge: 35
+=======
+    - !type:AgeRequirement
+      requiredAge: 21
+    - !type:SpeciesRequirement # Goob - None Felinid
+      inverted: true
+      species:
+      - Felinid
+>>>>>>> aca0169721 ([Add] Roles change for anti-raid)
     - !type:SpeciesRequirement # CorvaxGoob-Species
       inverted: true
       species:

@@ -8,8 +8,15 @@
   requirements: # Wormix edit
     - !type:OverallPlaytimeRequirement
       time: 21600 #6 hrs
+<<<<<<< HEAD
     - !type:MaturityRequirement
       minAge: 31
+=======
+    - !type:SpeciesRequirement # Goob - None Felinid
+      inverted: true
+      species:
+      - Felinid
+>>>>>>> aca0169721 ([Add] Roles change for anti-raid)
     - !type:SpeciesRequirement # CorvaxGoob-Species
       inverted: true
       species:
