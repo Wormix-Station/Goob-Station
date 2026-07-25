@@ -7,6 +7,15 @@
   components:
   - type: VoiceChatEffect # Goobstation - Voice chat
     effect: Robot
+  # Wormix start
+  - type: Posing
+  - type: SpeechBarks
+    data:
+      maxVar: 0.3
+      minVar: 0.1
+      pitch: 0.7
+      proto: Mettaton
+  # Wormix end
   - type: Reactive
     groups:
       Acidic: [Touch]
