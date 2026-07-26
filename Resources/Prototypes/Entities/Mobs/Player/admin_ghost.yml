@@ -4,7 +4,7 @@
   parent: [MobObserverBase, InventoryBase]
   id: AdminObserver
   name: admin observer
-  categories: [ HideSpawnMenu ]
+  categories: [HideSpawnMenu]
   components:
   - type: ContentEye
     maxZoom: 8.916104, 8.916104
@@ -89,6 +89,7 @@
     followEntity: true
   - type: CargoOrderConsole
   - type: CrewMonitoringConsole
+    doAlert: false # Orion
   - type: GeneralStationRecordConsole
     canDeleteEntries: true
   - type: DeviceNetwork
