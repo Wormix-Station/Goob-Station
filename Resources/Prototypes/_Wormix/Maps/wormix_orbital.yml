@@ -69,7 +69,25 @@
             Passenger: [ -1, -1 ]
             #RadioHost: [ 1, 1 ]
             # silicon
+<<<<<<< HEAD
             StationAi: [ 1, 1 ]
             Borg: [ 1, 1 ]
+=======
+            Borg: [ 1, 1 ]
+        - type: StationGoal
+          goals:
+          - Singularity
+          - SolarPanels
+          - Artifacts
+          - Bank
+          - Zoo
+          - MiningOutpost
+          - Tesla
+          - SecurityTraining
+          - Theatre
+          - Botany
+          - Bunker
+          - BluespaceHarvest
+>>>>>>> 9e9f180214 ([ADD] New map for Wormix Orbital)
         # - type: StationCargoShuttle
           # path: /Maps/_CorvaxGoob/Stations/Silly/Shuttles/corvax_cargo_silly.yml
