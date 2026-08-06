@@ -1,4 +1,4 @@
-﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: job
   id: Warden
@@ -8,15 +8,17 @@
   requirements: # Wormix edit
     - !type:OverallPlaytimeRequirement
       time: 10800 #3 hrs
-<<<<<<< HEAD
     - !type:MaturityRequirement
       minAge: 25
-=======
->>>>>>> aca0169721 ([Add] Roles change for anti-raid)
     - !type:SpeciesRequirement # CorvaxGoob-Species
       inverted: true
       species:
       - Abductor
+    - !type:SpecializationRequirement # Wormix edit
+      speciesExceptions: # Wormix edit
+      - Shadowkin
+      - IPC
+      specialization: Security
   weight: 5
   startingGear: WardenGear
   icon: "JobIconWarden"
@@ -43,7 +45,7 @@
   - GenpopLeave
   special:
   - !type:AddImplantSpecial
-    implants: [ MindShieldImplant, KravMagaImplant ] #CorvaxGoob KravMaga-Changes
+    implants: [ MindShieldImplant ]
   - !type:AddComponentSpecial # goobstation
     components:
       - type: SecurityStaff
@@ -51,15 +53,9 @@
 - type: startingGear
   id: WardenGear
   equipment:
-    eyes: ClothingEyesGlassesSecurityContraDetect # Goobstation
+    #eyes: ClothingEyesGlassesSecurityContraDetect # Wormix-Edit
     id: WardenPDA
     ears: ClothingHeadsetAltWarden # Goobstation
-    #pocket1: WeaponPistolMk58 - Goob, moved to loadouts
-  storage:
-    back:
-    - Flash
-    - MagazinePistol
-    - MagazinePistolRubber # CorvaxGoob-RubberAmmo
 
 - type: chameleonOutfit
   id: WardenChameleonOutfit

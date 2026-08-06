@@ -1,4 +1,4 @@
-﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: job
   id: Captain
@@ -8,11 +8,8 @@
   requirements: # Wormix edit
     - !type:OverallPlaytimeRequirement
       time: 36000 #10 hrs
-<<<<<<< HEAD
     - !type:MaturityRequirement
       minAge: 40
-=======
->>>>>>> aca0169721 ([Add] Roles change for anti-raid)
     - !type:SpeciesRequirement # CorvaxGoob-Species
       inverted: true
       species:
@@ -20,6 +17,12 @@
       #any MRP using our code might eventually want to use it
     # - !type:SaturationRequirement # MisandryBox - no neon hair on captain
     #   hairColorSaturation: 0.30
+    - !type:SpecializationRequirement # Wormix edit
+      speciesExceptions: # Wormix edit
+      - Shadowkin
+      - IPC
+      specialization: Bureaucratic
+      mainOnly: true
   #goobcoins: 50 #Goob content Corvax-Goob-coins
   guides: # goobstation
   - Command

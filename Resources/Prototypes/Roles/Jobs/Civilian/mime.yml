@@ -11,11 +11,16 @@
   #goobcoins: 10 #Goob content Corvax-Goob-coins
   requirements: # Wormix edit
     - !type:OverallPlaytimeRequirement
-<<<<<<< HEAD
       time: 3h #3 hrs
-=======
-      time: 10800 #3 hrs
->>>>>>> aca0169721 ([Add] Roles change for anti-raid)
+    - !type:SpecializationRequirement # Wormix edit
+      specialization: CentralCommand
+      inverted: true
+    - !type:SpecializationRequirement # Wormix edit
+      speciesExceptions: # Wormix edit
+      - Shadowkin
+      - IPC
+      specialization: Service
+      mainOnly: true
   access:
     - Theatre
     - Maintenance

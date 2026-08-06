@@ -1,4 +1,4 @@
-﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: job
   id: HeadOfPersonnel
@@ -8,15 +8,18 @@
   requirements: # Wormix edit
     - !type:OverallPlaytimeRequirement
       time: 10800 #3 hrs
-<<<<<<< HEAD
     - !type:MaturityRequirement
       minAge: 28
-=======
->>>>>>> aca0169721 ([Add] Roles change for anti-raid)
     - !type:SpeciesRequirement # CorvaxGoob-Species
       inverted: true
       species:
       - Abductor
+    - !type:SpecializationRequirement # Wormix edit
+      speciesExceptions: # Wormix edit
+      - Shadowkin
+      - IPC
+      specialization: Bureaucratic
+      mainOnly: true
   #goobcoins: 40 #Goob content Corvax-Goob-coins
   guides: # goobstation
   - Command

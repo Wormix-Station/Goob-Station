@@ -1,4 +1,4 @@
-﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: job
   id: HeadOfSecurity
@@ -8,15 +8,18 @@
   requirements: # Wormix edit
     - !type:OverallPlaytimeRequirement
       time: 21600 #6 hrs
-<<<<<<< HEAD
     - !type:MaturityRequirement
       minAge: 31
-=======
->>>>>>> aca0169721 ([Add] Roles change for anti-raid)
     - !type:SpeciesRequirement # CorvaxGoob-Species
       inverted: true
       species:
       - Abductor
+    - !type:SpecializationRequirement # Wormix edit
+      speciesExceptions: # Wormix edit
+      - Shadowkin
+      - IPC
+      specialization: Security
+      mainOnly: true
   weight: 10
   startingGear: HoSGear
   icon: "JobIconHeadOfSecurity"
@@ -57,17 +60,10 @@
 - type: startingGear
   id: HoSGear
   equipment:
-    eyes: ClothingEyesGlassesSecurity
+    #eyes: ClothingEyesGlassesSecurity # Wormix-Edit
     id: HoSPDA
     #gloves: ClothingHandsGlovesCombat - Goobstation, moved to loadouts
     ears: ClothingHeadsetAltSecurity
-    #pocket1: WeaponPistolMk58 - Goob, moved to loadouts
-  storage:
-    back:
-    - Flash
-    - MagazinePistol
-    - MagazinePistol # CorvaxGoob-RubberAmmo
-    - MagazinePistolRubber # CorvaxGoob-RubberAmmo
 
 - type: chameleonOutfit
   id: HeadOfSecurityChameleonOutfit

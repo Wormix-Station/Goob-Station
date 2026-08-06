@@ -6,13 +6,15 @@
   description: job-description-salvagespec
   playTimeTracker: JobSalvageSpecialist
   requirements: # Wormix edit
-<<<<<<< HEAD
     - !type:MaturityRequirement
       minAge: 21
-=======
->>>>>>> aca0169721 ([Add] Roles change for anti-raid)
     - !type:OverallPlaytimeRequirement
       time: 10800 #3 hrs
+    - !type:SpecializationRequirement # Wormix edit
+      speciesExceptions: # Wormix edit
+      - Shadowkin
+      - IPC
+      specialization: Logistics
   icon: "JobIconShaftMiner"
   startingGear: SalvageSpecialistGear
   #goobcoins: 20 #Goob content Corvax-Goob-coins

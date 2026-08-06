@@ -1,4 +1,4 @@
-﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: job
   id: NanotrasenRepresentative
@@ -7,13 +7,8 @@
   playTimeTracker: JobNanotrasenRepresentative
   whitelisted: true #Wormix edit
   requirements:
-<<<<<<< HEAD
     - !type:MaturityRequirement
       minAge: 35
-=======
-    - !type:AgeRequirement
-      requiredAge: 21
->>>>>>> aca0169721 ([Add] Roles change for anti-raid)
     - !type:SpeciesRequirement # CorvaxGoob-Species
       inverted: true
       species:
