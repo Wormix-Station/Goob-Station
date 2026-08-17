@@ -73,7 +73,7 @@ namespace Content.Server.Database
             foreach (var favorite in prefs.ConstructionFavorites)
                 constructionFavorites.Add(new ProtoId<ConstructionPrototype>(favorite));
 
-            return new PlayerPreferences(profiles, prefs.SelectedCharacterSlot, Color.FromHex(prefs.AdminOOCColor), constructionFavorites);
+            return new PlayerPreferences(profiles, prefs.SelectedCharacterSlot, Color.FromHex(prefs.AdminOOCColor), constructionFavorites, prefs.OocColor is { Length: > 0 } oocHex ? Color.FromHex(oocHex) : null);
         }
 
         public async Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index)
@@ -187,6 +187,19 @@ namespace Content.Server.Database
 
         }
 
+        public async Task SaveOocColorAsync(NetUserId userId, Color? color)
+        {
+            await using var db = await GetDb();
+            // Wormix: guests without persisted preferences have no row here, nothing to save.
+            var prefs = await db.DbContext.Preference.SingleOrDefaultAsync(p => p.UserId == userId.UserId);
+            if (prefs == null)
+                return;
+
+            prefs.OocColor = color?.ToHex();
+
+            await db.DbContext.SaveChangesAsync();
+        }
+
         public async Task SaveConstructionFavoritesAsync(NetUserId userId, List<ProtoId<ConstructionPrototype>> constructionFavorites)
         {
             await using var db = await GetDb();
@@ -271,6 +284,7 @@ namespace Content.Server.Database
             // CorvaxGoob-Revert : DB conflicts
             // var barkVoice = profile.BarkVoice ?? SharedHumanoidAppearanceSystem.DefaultBarkVoice; // Goob Station - Barks
 
+            // Wormix start
             return new HumanoidCharacterProfile(
                 profile.CharacterName,
                 profile.FlavorText,
@@ -313,7 +327,12 @@ namespace Content.Server.Database
                 loadouts,
                 new BarkData(profile.BarkProto, profile.BarkPitch, profile.LowBarkVar, profile.HighBarkVar)
                 // barkVoice // Goob Station - Barks // CorvaxGoob-Revert : DB conflicts
-            );
+            )
+            {
+                MainSpecialization = profile.MainSpecialization,
+                AdditionalSpecialization = profile.AdditionalSpecialization,
+            };
+            // Wormix end
         }
 
         private static Profile ConvertProfiles(HumanoidCharacterProfile humanoid, int slot, Profile? profile = null)
@@ -421,6 +440,17 @@ namespace Content.Server.Database
             profile.LowBarkVar = humanoid.Bark.MinVar;
             profile.HighBarkVar = humanoid.Bark.MaxVar;
             // ADT end
+
+            // Wormix start
+            // Specializations are locked after first save: an existing DB value always wins over the client's.
+            profile.MainSpecialization ??= humanoid.MainSpecialization;
+
+            if (profile.AdditionalSpecialization == null
+                && humanoid.Age >= HumanoidCharacterProfile.AdditionalSpecializationMinAge)
+            {
+                profile.AdditionalSpecialization = humanoid.AdditionalSpecialization;
+            }
+            // Wormix end
 
             return profile;
         }
@@ -1766,6 +1796,29 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
         }
 
         //Wormix end
+
+
+        // Обнуляет обе специализации персонажа в БД напрямую.
+        // shortcut: не трогает кэш настроек онлайн-игрока; пока он не перезайдёт, сохранение из редактора вернёт старые значения.
+        public async Task<bool> ResetCharacterSpecializations(int characterId)
+        {
+            await using var db = await GetDb();
+
+            var profile = await db.DbContext.Profile
+                .SingleOrDefaultAsync(p => p.Id == characterId);
+
+            if (profile == null)
+                return false;
+
+            if (profile.MainSpecialization == null && profile.AdditionalSpecialization == null)
+                return true;
+
+            profile.MainSpecialization = null;
+            profile.AdditionalSpecialization = null;
+
+            await db.DbContext.SaveChangesAsync();
+            return true;
+        }
 
 
         #region Job Whitelists

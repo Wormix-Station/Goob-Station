@@ -38,3 +38,22 @@ cmd-characterjobadded-success = ограничение или разрешени
 cmd-characterjobremoved-success = ограничение или разрешение успешно удалены
 cmd-characterjob-player-not-found = {{player}} не был найден
 cmd-characterjob-character-not-found = {{character}} не был найден
+
+
+# Окна
+
+characters-list-title = Персонажи игрока: {$player}
+characters-list-name = ИМЯ
+characters-list-status = Статус
+characters-list-open = Запреты/Разрешения
+
+character-whitelist-title = Роли персонажа: {$player}
+character-whitelist-error = Персонаж не найден
+character-whitelist-none = отсутствует
+character-whitelist-deny = запрет
+character-whitelist-allow = разрешение
+character-whitelist-search = Поиск роли...
+character-whitelist-group = Групповое
+character-whitelist-apply = Применить
+character-whitelist-group-important = Особо важные
+character-whitelist-reset-specs = Сбросить специализации

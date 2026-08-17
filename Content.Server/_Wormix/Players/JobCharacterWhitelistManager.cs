@@ -5,6 +5,7 @@
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Content.Server.Administration;
 using Content.Server.Database;
 using Content.Shared._Wormix.Players;
 using Content.Shared.Preferences;
@@ -21,6 +22,7 @@ public sealed class JobCharacterWhitelistManager: IPostInjectInit
     [Dependency] private readonly IServerDbManager _db = default!;
     [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private readonly IPlayerLocator _locator = default!;
     [Dependency] private readonly UserDbDataManager _userDb = default!;
 
     private readonly List<CharacterWhitelistRole> _charactersWhitelist = new();
@@ -116,6 +118,25 @@ public sealed class JobCharacterWhitelistManager: IPostInjectInit
     public async Task<string> FindPlayerByCharacter(int character)
     {
         return await _db.FindPlayerByCharacter(character, CancellationToken.None);
+    }
+
+    // Устанавливает состояние роли персонажа: null убирает запись, true/false — запрет/разрешение.
+    public async Task<bool> TrySetCharacterWhitelist(int characterId, ProtoId<JobPrototype> jobId, bool? isRestricted)
+    {
+        var username = await _db.FindPlayerByCharacter(characterId, CancellationToken.None);
+        if (string.IsNullOrWhiteSpace(username))
+            return false;
+
+        var owner = await _locator.LookupIdByNameAsync(username);
+        if (owner is null)
+            return false;
+
+        if (isRestricted is { } restricted)
+            AddCharacterWhitelist(owner.UserId, characterId, jobId, restricted);
+        else
+            RemoveWhitelist(owner.UserId, characterId, jobId);
+
+        return true;
     }
 
     public async Task<int> FindIdCharacterByName(ICommonSession player, string name)

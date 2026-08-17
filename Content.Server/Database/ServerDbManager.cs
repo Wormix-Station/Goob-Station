@@ -45,6 +45,8 @@ namespace Content.Server.Database
 
         Task SaveAdminOOCColorAsync(NetUserId userId, Color color);
 
+        Task SaveOocColorAsync(NetUserId userId, Color? color); // Wormix
+
         Task SaveConstructionFavoritesAsync(NetUserId userId,
             List<ProtoId<ConstructionPrototype>> constructionFavorites);
 
@@ -430,6 +432,8 @@ namespace Content.Server.Database
 
         public Task<List<Profile>> GetPlayerCharacters(Guid player, CancellationToken cancel = default);
 
+        public Task<bool> ResetCharacterSpecializations(int characterId);
+
     // Wormix end
     }
 
@@ -558,6 +562,12 @@ namespace Content.Server.Database
         {
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.SaveAdminOOCColorAsync(userId, color));
+        }
+
+        public Task SaveOocColorAsync(NetUserId userId, Color? color) // Wormix
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.SaveOocColorAsync(userId, color));
         }
 
         public Task SaveConstructionFavoritesAsync(NetUserId userId, List<ProtoId<ConstructionPrototype>> constructionFavorites)
@@ -1111,6 +1121,12 @@ namespace Content.Server.Database
         {
             DbReadOpsMetric.Inc();
             return RunDbCommand(() => _db.GetPlayerCharacters(player));
+        }
+
+        public Task<bool> ResetCharacterSpecializations(int characterId)
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.ResetCharacterSpecializations(characterId));
         }
 
         //Wormix end
