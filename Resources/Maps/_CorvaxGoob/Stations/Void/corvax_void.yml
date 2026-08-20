@@ -165587,6 +165587,13 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: 111.51032,70.735435
+- proto: XenobioSlimeBabySpawner
+  entities:
+  - uid: 26000
+    components:
+    - type: Transform
+      parent: 2
+      pos: 171.5,71.5
 - proto: Zipties
   entities:
   - uid: 25328
