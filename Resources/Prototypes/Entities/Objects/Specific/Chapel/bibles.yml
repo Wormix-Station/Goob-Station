@@ -25,6 +25,8 @@
     - BibleNanoTrasenSet
     - BibleHonkSet
     - BibleRatvarSet
+    # Corvax-Goob-Bibles-end
+    - MeowSet # Wormix
     maxSelectedSets: 1
 
 - type: selectableSet
