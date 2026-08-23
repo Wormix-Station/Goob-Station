@@ -9,13 +9,11 @@
   components:
   - type: ContainerContainer
     containers:
-      key_slots: !type:Container 
-# Wormix start
-#  - type: ContainerFill
-#    containers:
-#      key_slots:
-#      - EncryptionKeyCommon
-# Wormix end
+      key_slots: !type:Container
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
   - type: Headset
   - type: EncryptionKeyHolder
     keySlots: 4
@@ -58,7 +56,7 @@
     containers:
       key_slots:
       - EncryptionKeyCargo
-      #- EncryptionKeyCommon # Wormix 
+      - EncryptionKeyCommon
   - type: Sprite
     sprite: Clothing/Ears/Headsets/cargo.rsi
   - type: Clothing
@@ -84,9 +82,9 @@
   - type: ContainerFill
     containers:
       key_slots:
-      #- EncryptionKeyCargo # Wormix
+      - EncryptionKeyCargo
       - EncryptionKeyCommand
-      #- EncryptionKeyCommon # Wormix
+      - EncryptionKeyCommon
 
 - type: entity
   parent: [ ClothingHeadset, BaseCentcommContraband ]
@@ -129,7 +127,7 @@
     containers:
       key_slots:
       - EncryptionKeyEngineering
-      #- EncryptionKeyCommon # Wormix
+      - EncryptionKeyCommon
   - type: Sprite
     sprite: Clothing/Ears/Headsets/engineering.rsi
   - type: Clothing
@@ -146,7 +144,7 @@
       key_slots:
       - EncryptionKeyEngineering
       - EncryptionKeyCommand
-      #- EncryptionKeyCommon # Wormix
+      - EncryptionKeyCommon
 
 - type: entity
   parent: ClothingHeadset
@@ -158,7 +156,7 @@
     containers:
       key_slots:
       - EncryptionKeyMedical
-      #- EncryptionKeyCommon # Wormix
+      - EncryptionKeyCommon
   - type: Sprite
     sprite: Clothing/Ears/Headsets/medical.rsi
   - type: Clothing
@@ -173,9 +171,9 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyMedical 
+      - EncryptionKeyMedical
       - EncryptionKeyCommand
-      #- EncryptionKeyCommon # Wormix
+      - EncryptionKeyCommon
 
 - type: entity
   parent: ClothingHeadset
@@ -186,8 +184,8 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyScience 
-      #- EncryptionKeyCommon # Wormix
+      - EncryptionKeyScience
+      - EncryptionKeyCommon
   - type: Sprite
     sprite: Clothing/Ears/Headsets/science.rsi
   - type: Clothing
@@ -203,7 +201,7 @@
     containers:
       key_slots:
       - EncryptionKeyMedicalScience
-      #- EncryptionKeyCommon # Wormix
+      - EncryptionKeyCommon
   - type: Sprite
     sprite: Clothing/Ears/Headsets/medicalscience.rsi
   - type: Clothing
@@ -219,7 +217,7 @@
     containers:
       key_slots:
       - EncryptionKeyRobo
-      #- EncryptionKeyCommon # Wormix
+      - EncryptionKeyCommon
   - type: Sprite
     sprite: Clothing/Ears/Headsets/robotics.rsi
   - type: Clothing
@@ -236,7 +234,7 @@
       key_slots:
       - EncryptionKeyScience
       - EncryptionKeyCommand
-      #- EncryptionKeyCommon # Wormix
+      - EncryptionKeyCommon
 
 - type: entity
   parent: [ClothingHeadset, BaseSecurityLawyerContraband]
@@ -248,7 +246,7 @@
     containers:
       key_slots:
       - EncryptionKeySecurity
-      #- EncryptionKeyCommon # Wormix
+      - EncryptionKeyCommon
   - type: Sprite
     sprite: Clothing/Ears/Headsets/security.rsi
   - type: Clothing
@@ -265,7 +263,7 @@
       key_slots:
       - EncryptionKeyMedical
       - EncryptionKeySecurity
-      #- EncryptionKeyCommon # Wormix
+      - EncryptionKeyCommon
   - type: Sprite
     sprite: Clothing/Ears/Headsets/brigmedic.rsi
   - type: Clothing
@@ -281,7 +279,7 @@
     containers:
       key_slots:
       - EncryptionKeyService
-      #- EncryptionKeyCommon # Wormix
+      - EncryptionKeyCommon
   - type: Sprite
     sprite: Clothing/Ears/Headsets/service.rsi
   - type: Clothing
