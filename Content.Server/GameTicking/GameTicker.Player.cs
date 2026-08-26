@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._CorvaxGoob.Events; // CorvaxGoob-GoLobby
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Content.Corvax.Interfaces.Server;
 using Content.Server._Wormix.Players;
@@ -16,6 +17,7 @@ using JetBrains.Annotations;
 using Robust.Server.Player;
 using Robust.Shared.Audio;
 using Robust.Shared.Enums;
+using Robust.Shared.Network; // Wormix
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -26,12 +28,18 @@ namespace Content.Server.GameTicking
     public sealed partial class GameTicker
     {
         [Dependency] private readonly IPlayerManager _playerManager = default!;
+        [Dependency] private readonly INetManager _netManager = default!; // Wormix
         [Dependency] private readonly JobCharacterWhitelistManager _whitelistManager = default!; // Wormix
+
+        // Wormix start - disconnect reason is only known on the net disconnect event, announced there
+        private readonly Dictionary<NetUserId, string> _leavingPlayers = new();
+        // Wormix end
 
 
         private void InitializePlayer()
         {
             _playerManager.PlayerStatusChanged += PlayerStatusChanged;
+            _netManager.Disconnect += OnPlayerDisconnect; // Wormix
             SubscribeLocalEvent<GhostJoinLobbyRequestEvent>(OnGhostJoinLobbyRequest); // CorvaxGoob-GoLobby
         }
 
@@ -136,7 +144,9 @@ namespace Content.Server.GameTicking
 
                 case SessionStatus.Disconnected:
                 {
-                    _chatManager.SendAdminAnnouncement(Loc.GetString("player-leave-message", ("name", args.Session.Name)));
+                    // Wormix start - announced with reason from OnPlayerDisconnect
+                    _leavingPlayers[args.Session.UserId] = args.Session.Name;
+                    // Wormix end
                     if (mindId != null)
                     {
                         _pvsOverride.RemoveSessionOverride(mindId.Value, session);
@@ -239,6 +249,25 @@ namespace Content.Server.GameTicking
 
         // Wormix end
 
+
+        // Wormix start
+        private void OnPlayerDisconnect(object? sender, NetDisconnectedArgs args)
+        {
+            if (!_leavingPlayers.Remove(args.Channel.UserId, out var name))
+                return;
+
+            var reason = args.Message.Reason.ToLowerInvariant();
+            var key = reason.Contains("timed out") || reason.Contains("timeout")
+                ? "player-leave-message-timeout"
+                : reason.Contains("disconnect command")
+                    ? "player-leave-message-self"
+                    : reason.Contains("shutting down") || reason.Contains("quit command")
+                        ? "player-leave-message-quit"
+                        : "player-leave-message-server";
+
+            _chatManager.SendAdminAnnouncement(Loc.GetString(key, ("name", name)));
+        }
+        // Wormix end
 
         public void PlayerJoinGame(ICommonSession session, bool silent = false)
         {
