@@ -19,8 +19,8 @@
     requiredLegs: 2
   - type: HumanoidAppearance
     species: Vox
-    undergarmentTop: UndergarmentTopTanktopVox
-    undergarmentBottom: UndergarmentBottomBoxersVox
+    undergarmentTop: null
+    undergarmentBottom: null
     markingsDisplacement: # Goobstation?
       Hair:
         sizeMaps:

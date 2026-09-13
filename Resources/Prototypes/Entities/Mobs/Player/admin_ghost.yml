@@ -116,11 +116,11 @@
   - type: Speech # Goobstation
     speechVerb: HolierThanThou
   - type: Eye
-    visMask: # Goob edit
-      - Normal
+    visMask:
       - Ghost
-      - Abductor
+      - Normal
       - CosmicCultMonument # DeltaV - Cosmic Cult
+      - Abductor
       - EldritchInfluence
       - EldritchInfluenceSpent
       - Admin
@@ -152,11 +152,6 @@
   name: Solar Control Interface
   description: View a Solar Control Interface.
   components:
-    # Corvax-Goob-Resprite-start
-  - type: Action
-    icon: { sprite: _CorvaxGoob/Interface/adminactions.rsi, state: solar }
-    iconOn: { sprite: _CorvaxGoob/Interface/adminactions.rsi, state: solar }
-    # Corvax-Goob-Resprite-end
   - type: InstantAction
     event: !type:ToggleIntrinsicUIEvent { key: enum.SolarControlConsoleUiKey.Key }
 
@@ -167,10 +162,8 @@
   description: View a Communications Interface.
   components:
   - type: Action
-    # Corvax-Goob-Resprite-start
-    icon: { sprite: _CorvaxGoob/Interface/adminactions.rsi, state: comms_console }
-    iconOn: { sprite: _CorvaxGoob/Interface/adminactions.rsi, state: comms_console }
-    # Corvax-Goob-Resprite-end
+    icon: { sprite: Interface/Actions/actions_ai.rsi, state: comms_console }
+    iconOn: { sprite: Interface/Actions/actions_ai.rsi, state: comms_console }
     keywords: [ "AI", "console", "interface" ]
     priority: -4
   - type: InstantAction
@@ -183,10 +176,8 @@
   description: View a Mass Scanner Interface.
   components:
   - type: Action
-    # Corvax-Goob-Resprite-start
-    icon: { sprite: _CorvaxGoob/Interface/adminactions.rsi, state: mass_scanner }
-    iconOn: { sprite: _CorvaxGoob/Interface/adminactions.rsi, state: mass_scanner }
-    # Corvax-Goob-Resprite-end
+    icon: { sprite: Interface/Actions/actions_ai.rsi, state: mass_scanner }
+    iconOn: { sprite: Interface/Actions/actions_ai.rsi, state: mass_scanner }
     keywords: [ "AI", "console", "interface" ]
     priority: -6
   - type: InstantAction
@@ -198,11 +189,6 @@
   name: Cargo Ordering Interface
   description: View a Cargo Ordering Interface.
   components:
-    # Corvax-Goob-Resprite-start
-  - type: Action
-    icon: { sprite: _CorvaxGoob/Interface/adminactions.rsi, state: cargo }
-    iconOn: { sprite: _CorvaxGoob/Interface/adminactions.rsi, state: cargo }
-    # Corvax-Goob-Resprite-end
   - type: InstantAction
     event: !type:ToggleIntrinsicUIEvent { key: enum.CargoConsoleUiKey.Orders }
 
@@ -213,10 +199,8 @@
   description: View a Crew Monitoring Interface.
   components:
   - type: Action
-    # Corvax-Goob-Resprite-start
-    icon: { sprite: _CorvaxGoob/Interface/adminactions.rsi, state: crew_monitor }
-    iconOn: { sprite: _CorvaxGoob/Interface/adminactions.rsi, state: crew_monitor }
-    # Corvax-Goob-Resprite-end
+    icon: { sprite: Interface/Actions/actions_ai.rsi, state: crew_monitor }
+    iconOn: { sprite: Interface/Actions/actions_ai.rsi, state: crew_monitor }
     keywords: [ "AI", "console", "interface" ]
     priority: -8
   - type: InstantAction
@@ -229,10 +213,8 @@
   description: View a Station Records Interface.
   components:
   - type: Action
-    # Corvax-Goob-Resprite-start
-    icon: { sprite: _CorvaxGoob/Interface/adminactions.rsi, state: station_records }
-    iconOn: { sprite: _CorvaxGoob/Interface/adminactions.rsi, state: station_records }
-    # Corvax-Goob-Resprite-end
+    icon: { sprite: Interface/Actions/actions_ai.rsi, state: station_records }
+    iconOn: { sprite: Interface/Actions/actions_ai.rsi, state: station_records }
     keywords: [ "AI", "console", "interface" ]
     priority: -7
   - type: InstantAction

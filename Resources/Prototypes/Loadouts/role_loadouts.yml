@@ -28,6 +28,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobHeadOfPersonnel
@@ -56,6 +57,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 # Silicons
 - type: roleLoadout
@@ -99,6 +101,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobBartender
@@ -125,6 +128,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobServiceWorker
@@ -149,6 +153,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobChef
@@ -176,6 +181,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobLibrarian
@@ -200,6 +206,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobLawyer
@@ -225,6 +232,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobChaplain
@@ -255,6 +263,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobJanitor
@@ -282,6 +291,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobBotanist
@@ -308,6 +318,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobClown
@@ -335,6 +346,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobMime
@@ -366,6 +378,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 
 - type: roleLoadout
@@ -396,6 +409,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 # Cargo
 - type: roleLoadout
@@ -425,6 +439,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobCargoTechnician
@@ -453,6 +468,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobSalvageSpecialist
@@ -480,6 +496,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 # Engineering
 - type: roleLoadout
@@ -508,6 +525,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobTechnicalAssistant
@@ -531,6 +549,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobStationEngineer
@@ -559,6 +578,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobAtmosphericTechnician
@@ -587,6 +607,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 # Science
 - type: roleLoadout
@@ -617,6 +638,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobScientist
@@ -647,6 +669,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobResearchAssistant
@@ -671,6 +694,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 # Security
 - type: roleLoadout
@@ -678,15 +702,18 @@
   groups:
   - Inventory # CorvaxGoob-loadouts
   - HeadofSecurityHead
+  - SecurityEyes # Wormix-Edit
+  - HeadOfSecurityMask
   - HeadofSecurityNeck
   - HeadofSecurityJumpsuit
   - SecurityBackpack
+  - SelfDefense # Wormix-Edit
   - SecurityMelee # Goobstation
-  - TrinketsSecurity # Omu Edit
-  - SecurityBelt
+  - SecurityWeapon # Wormix-Edit
+  - SecurityBeltEmpty # Wormix-Edit
+  - SecurityBeltFill # Wormix-Edit
   - HeadofSecurityOuterClothing
   - HeadofSecurityShoes # Goobstation edit
-  - SecurityGloves #goob
   - HeadofSecurityGloves
   - SurvivalSecurity
   - Trinkets
@@ -703,18 +730,22 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobWarden
   groups:
   - Inventory # CorvaxGoob-loadouts
   - WardenHead
+  - SecurityEyes # Wormix-Edit
+  - SecurityNeck
   - WardenJumpsuit
   - WardenBackpack # CorvaxGoobChanges: SecurityBackpack > WardenBackpack
+  - SelfDefense # Wormix-Edit
   - SecurityMelee # Goobstation
-  - TrinketsSecurity # Omu Edit
-  - SecurityNeck
-  - SecurityBelt
+  - SecurityWeapon # Wormix-Edit
+  - SecurityBeltEmpty # Wormix-Edit
+  - SecurityBeltFill # Wormix-Edit
   - WardenOuterClothing
   - SecurityShoes
   - SecurityGloves #goob
@@ -733,22 +764,26 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobSecurityOfficer
   groups:
   - Inventory # CorvaxGoob-loadouts
   - SecurityHead
+  - SecurityEyes # Wormix-Edit
+  - SecurityNeck
   - SecurityJumpsuit
   - SecurityBackpack
+  - SelfDefense # Wormix-Edit
   - SecurityMelee # Goobstation
-  - TrinketsSecurity # Omu Edit
+  - SecurityWeapon # Wormix-Edit
   - SecurityOuterClothing
   - SecurityShoes
   - SecurityGloves #goob
-  - SecurityNeck
   - SecurityPDA
-  - SecurityBelt
+  - SecurityBeltEmpty # Wormix-Edit
+  - SecurityBeltFill # Wormix-Edit
   - SurvivalSecurity
   - Trinkets
   - SecurityJobTrinkets
@@ -764,17 +799,22 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobDetective
   groups:
   - Inventory # CorvaxGoob-loadouts
   - DetectiveHead
+  - SecurityEyes
   - DetectiveNeck
   - DetectiveJumpsuit
-  - SecurityBackpack
+  - DetectiveBackpack
+  - SelfDefense # Wormix-Edit
+  - DetectiveWeapon # Wormix-Edit
+  - DetectiveBelt # Wormix-Edit
   - DetectiveOuterClothing
-  - SecurityShoes
+  - DetectiveShoes # Wormix-Edit
   - DetectiveGloves
   - SurvivalSecurity
   - Trinkets
@@ -791,17 +831,24 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobSecurityCadet
   groups:
   - Inventory # CorvaxGoob-loadouts
+  - SecurityHead # Wormix-Edit
+  - SecurityEyes # Wormix-Edit
+  - SecurityNeck
   - SecurityCadetJumpsuit
   - SecurityBackpack
+  - SelfDefense # Wormix-Edit
   - SecurityMelee # Goobstation
-  - SurvivalSecurity
-  - SecurityNeck
+  - SecurityBeltStun # Wormix-Edit
   - SecurityOuterClothing # Goobstation - Why not.
+  - SecurityShoes # Wormix-Edit
+  - SecurityGloves # Wormix-Edit
+  - SurvivalSecurity
   - Trinkets
   - SecurityCadetJobTrinkets
   - Animals # Goobstation
@@ -816,6 +863,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 # Medical
 - type: roleLoadout
@@ -848,6 +896,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobMedicalDoctor
@@ -878,6 +927,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobMedicalIntern
@@ -902,6 +952,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobChemist
@@ -930,6 +981,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobParamedic
@@ -959,6 +1011,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 
 - type: roleLoadout
@@ -985,6 +1038,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 - type: roleLoadout
   id: JobPsychologist
@@ -1009,6 +1063,7 @@
   - Socks
   - Wrists
   # Orion-End
+  - WormixSponsorGroup # Wormix-Edit
 
 # These loadouts are used for non-crew spawns, like off-station antags and event mobs
 # They will be used without player configuration, thus they will only ever apply what is forced by MinLimit
