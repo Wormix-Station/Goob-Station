@@ -139,6 +139,9 @@
     - DoorBumpOpener
     - AnomalyHost
     - ReptilianEmotes
+  #Wormix - Tail Wagging
+  - type: Wagging
+  #Wormix - Tail Wagging
 
 - type: entity
   parent: BaseSpeciesDummy

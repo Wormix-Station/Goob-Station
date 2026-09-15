@@ -2,23 +2,18 @@
 
 using Content.Server.Actions;
 using Content.Server.Humanoid;
+using Content.Shared.Actions;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Mobs;
-using Content.Shared._Shitmed.Humanoid.Events;
 using Content.Shared.Toggleable;
-using Content.Shared.Wagging;
 using Robust.Shared.Prototypes;
 
-namespace Content.Server.Wagging;
+namespace Content.Shared.Wagging;
 
-/// <summary>
-/// Adds an action to toggle wagging animation for tails markings that supporting this
-/// </summary>
-public sealed partial class WaggingSystem : EntitySystem
+public sealed class WaggingSystem : EntitySystem
 {
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly HumanoidAppearanceSystem _humanoidAppearance = default!;
+    [Dependency] private readonly SharedActionsSystem _actions = default!;
     [Dependency] private readonly IPrototypeManager _prototype = default!;
 
     public override void Initialize()
@@ -29,26 +24,28 @@ public sealed partial class WaggingSystem : EntitySystem
         SubscribeLocalEvent<WaggingComponent, ComponentShutdown>(OnWaggingShutdown);
         SubscribeLocalEvent<WaggingComponent, ToggleActionEvent>(OnWaggingToggle);
         SubscribeLocalEvent<WaggingComponent, MobStateChangedEvent>(OnMobStateChanged);
-        SubscribeLocalEvent<WaggingComponent, HumanoidMarkingsChangedEvent>(OnMarkingsChanged); // Goob
-        SubscribeLocalEvent<WaggingComponent, ProfileLoadFinishedEvent>(OnProfileLoadFinished); // Goob
     }
 
     private void OnWaggingMapInit(EntityUid uid, WaggingComponent component, MapInitEvent args)
     {
-        RefreshWaggingAction((uid, component)); // Goob
+        _actions.AddAction(uid, ref component.ActionEntity, component.Action, uid);
+        Dirty(uid, component);
     }
 
-    private void OnWaggingShutdown(EntityUid uid, WaggingComponent component, ref ComponentShutdown args)
+    private void OnWaggingShutdown(EntityUid uid, WaggingComponent component, ComponentShutdown args)
     {
         _actions.RemoveAction(uid, component.ActionEntity);
     }
 
-    private void OnWaggingToggle(EntityUid uid, WaggingComponent component, ref ToggleActionEvent args)
+    private void OnWaggingToggle(EntityUid uid, WaggingComponent component, ToggleActionEvent args)
     {
         if (args.Handled)
             return;
 
-        TryToggleWagging(uid, wagging: component);
+        if (!TryToggleWagging(uid, wagging: component))
+            return;
+
+        args.Handled = true;
     }
 
     private void OnMobStateChanged(EntityUid uid, WaggingComponent component, MobStateChangedEvent args)
@@ -69,18 +66,32 @@ public sealed partial class WaggingSystem : EntitySystem
             return false;
 
         wagging.Wagging = !wagging.Wagging;
-        var wag = wagging.Wagging; // Goob
+        Dirty(uid, wagging);
 
-        for (var idx = 0; idx < markings.Count; idx++) // Animate all possible tails
+        var changed = false;
+
+        for (var idx = 0; idx < markings.Count; idx++)
         {
-            var currentMarkingId = markings[idx].MarkingId;
-            // Goob start
-            string? newMarkingId;
-            if (!(wag
-                    ? TryGetWaggingMarking(currentMarkingId, out newMarkingId)
-                    : TryGetStillMarking(currentMarkingId, out newMarkingId)))
-                continue;
-            // Goob end
+            var currentMarking = markings[idx];
+            var currentMarkingId = currentMarking.MarkingId;
+            string newMarkingId;
+
+            if (wagging.Wagging)
+            {
+                newMarkingId = $"{currentMarkingId}{wagging.Suffix}";
+            }
+            else
+            {
+                if (currentMarkingId.EndsWith(wagging.Suffix))
+                {
+                    newMarkingId = currentMarkingId[..^wagging.Suffix.Length];
+                }
+                else
+                {
+                    newMarkingId = currentMarkingId;
+                    Log.Warning($"Unable to revert wagging for {currentMarkingId}");
+                }
+            }
 
             if (!_prototype.HasIndex<MarkingPrototype>(newMarkingId))
             {
@@ -88,11 +99,16 @@ public sealed partial class WaggingSystem : EntitySystem
                 continue;
             }
 
-            _humanoidAppearance.SetMarkingId(uid, MarkingCategories.Tail, idx, newMarkingId,
-                humanoid: humanoid);
+            markings[idx] = new Marking(newMarkingId, currentMarking.MarkingColors)
+            {
+                Forced = currentMarking.Forced,
+            };
+            changed = true;
         }
 
-        wagging.Wagging = wag; // Goob
+        if (changed)
+            Dirty(uid, humanoid);
+
         return true;
     }
 }
