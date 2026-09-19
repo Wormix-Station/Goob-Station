@@ -1,11 +1,11 @@
-<PanelContainer xmlns="https://spacestation14.io"
+﻿<PanelContainer xmlns="https://spacestation14.io"
                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                 xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                 Name="SlotPanel"
                 StyleClasses="WindowBackground"
                 RectClipContent="True">
     <LayoutContainer Name="SlotLayout">
-        <SpriteView Name="ItemSprite" />
+        <EntityPrototypeView Name="ItemSprite" />
         <Label Name="CodeLabel" StyleClasses="DimNormal" />
         <PanelContainer Name="AmountBadge" StyleClasses="StripeBack">
             <Label Name="AmountLabel" HorizontalAlignment="Center" VerticalAlignment="Center" />

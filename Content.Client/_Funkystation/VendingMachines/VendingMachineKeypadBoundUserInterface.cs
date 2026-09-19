@@ -1,4 +1,4 @@
-using Content.Client._Funkystation.VendingMachines.UI;
+﻿using Content.Client._Funkystation.VendingMachines.UI;
 using Content.Client.VendingMachines;
 using Content.Shared.Access.Systems;
 using Content.Shared.VendingMachines;
