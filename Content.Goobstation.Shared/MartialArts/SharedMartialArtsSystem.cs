@@ -9,7 +9,6 @@ using Content.Goobstation.Shared.GrabIntent;
 using Content.Goobstation.Shared.MartialArts.Components;
 using Content.Goobstation.Shared.Sprinting;
 using Content.Goobstation.Shared.Stealth;
-using Content.Shared._Goobstation.Heretic.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared._White.BackStab;
@@ -24,6 +23,7 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
+using Content.Shared.Inventory.VirtualItem; // Wormix EDIT
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
@@ -60,40 +60,8 @@ namespace Content.Goobstation.Shared.MartialArts;
 /// </summary>
 public abstract partial class SharedMartialArtsSystem : EntitySystem
 {
-    [Dependency] private SharedPopupSystem _popupSystem = default!;
-    [Dependency] private SharedAnimatedEmotesSystem _animatedEmotes = default!;
-    [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
-    [Dependency] private PullingSystem _pulling = default!;
-    [Dependency] private Content.Shared.StatusEffect.StatusEffectsSystem _status = default!;
-    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _newStatus = default!;
-    [Dependency] private DamageableSystem _damageable = default!;
-    [Dependency] private GrabIntentSystem _grab = default!;
-    [Dependency] private SharedStaminaSystem _stamina = default!;
-    [Dependency] private GrabThrownSystem _grabThrowing = default!;
-    [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private SharedStunSystem _stun = default!;
-    [Dependency] private MovementModStatusSystem _movementMod = default!;
-    [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private EntityLookupSystem _lookup = default!;
-    [Dependency] private IRobustRandom _random = default!;
-    [Dependency] private SharedHandsSystem _hands = default!;
-    [Dependency] private SharedActionsSystem _actions = default!;
-    [Dependency] private INetManager _netManager = default!;
-    [Dependency] private StandingStateSystem _standingState = default!;
-    [Dependency] private ActionBlockerSystem _blocker = default!;
-    [Dependency] private MovementSpeedModifierSystem _modifier = default!;
-    [Dependency] private AlertsSystem _alerts = default!;
-    [Dependency] private SharedMeleeWeaponSystem _melee = default!;
-    [Dependency] private BackStabSystem _backstab = default!;
-    [Dependency] private SharedGoobStealthSystem _stealth = default!;
-    [Dependency] private MobStateSystem _mobState = default!;
-    [Dependency] private NpcFactionSystem _faction = default!;
-    [Dependency] private SharedBodySystem _body = default!;
-    [Dependency] private TraumaSystem _trauma = default!;
-    [Dependency] private MobThresholdSystem _mobThreshold = default!;
-    [Dependency] private SharedSprintingSystem _sprinting = default!;
-    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private readonly SharedVirtualItemSystem _virtualItem = default!; // Wormix EDIT
+    [Dependency] private readonly InventorySystem _inventory = default!;
 
     public static readonly EntProtoId MartsGenericSlow = "MartialArtsGenericSlowdownEffect";
 
@@ -391,7 +359,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         if (TerminatingOrDeleted(ent))
             return;
 
-        if(TryComp<CanPerformComboComponent>(ent, out var comboComponent))
+        if (TryComp<CanPerformComboComponent>(ent, out var comboComponent))
             comboComponent.AllowedCombos.Clear();
 
         RemCompDeferred<DragonKungFuTimerComponent>(ent);
@@ -521,22 +489,22 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
             case MartialArtsForms.CloseQuartersCombat:
                 var itcryeverytime =
                     new CanDoCQCEvent();
-                  /*
-                var riposte = EnsureComp<RiposteeComponent>(user);
-                riposte.Data.TryAdd("CQC",
-                    new(0.1f,
-                    false,
-                    null,
-                    true,
-                    new SoundPathSpecifier("/Audio/Weapons/genhit1.ogg"),
-                    TimeSpan.Zero,
-                    TimeSpan.FromSeconds(4),
-                    false,
-                    0.75f,
-                    null,
-                    null,
-                    new CanDoCQCEvent()));
-                    */
+                /*
+              var riposte = EnsureComp<RiposteeComponent>(user);
+              riposte.Data.TryAdd("CQC",
+                  new(0.1f,
+                  false,
+                  null,
+                  true,
+                  new SoundPathSpecifier("/Audio/Weapons/genhit1.ogg"),
+                  TimeSpan.Zero,
+                  TimeSpan.FromSeconds(4),
+                  false,
+                  0.75f,
+                  null,
+                  null,
+                  new CanDoCQCEvent()));
+                  */
                 break;
         }
 
@@ -653,7 +621,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         TargetBodyPart? targetBodyPart = null)
     {
         damage = new DamageSpecifier();
-        if(!TryComp<TargetingComponent>(ent, out var targetingComponent))
+        if (!TryComp<TargetingComponent>(ent, out var targetingComponent))
             return;
         damage.DamageDict.Add(damageType, damageAmount);
         if (TryComp(ent, out MartialArtModifiersComponent? modifiers))
