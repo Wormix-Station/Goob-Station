@@ -2,7 +2,7 @@
 
 using Content.Goobstation.Common.Grab;
 using Content.Goobstation.Common.MartialArts;
-using Content.Goobstation.Maths.FixedPoint; // Wormix EDIT
+using Content.Shared.FixedPoint; // Wormix EDIT - Maths rebranded to Content.Common
 using Content.Goobstation.Shared.GrabIntent;
 using Content.Goobstation.Shared.MartialArts.Components;
 using Content.Goobstation.Shared.MartialArts.Events;
@@ -74,7 +74,7 @@ public partial class SharedMartialArtsSystem
 
         if (!TryComp<MeleeWeaponComponent>(args.Wearer, out var meleeWeaponComponent))
             return;
-
+            
         var originalDamage = new DamageSpecifier();
         originalDamage.DamageDict[martialArtsKnowledge.OriginalFistDamageType]
             = FixedPoint2.New(martialArtsKnowledge.OriginalFistDamage);

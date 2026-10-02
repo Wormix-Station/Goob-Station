@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
 using Content.Goobstation.Common.Grab;
 using Content.Goobstation.Common.MartialArts;
 using Content.Goobstation.Shared.Emoting;
@@ -39,9 +38,11 @@ using Content.Shared.StatusEffect;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.StatusEffectNew.Components;
 using Content.Shared.Stunnable;
+using Content.Shared.Tag;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Weapons.Ranged.Events;
+using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
@@ -52,6 +53,7 @@ using Robust.Shared.Timing;
 using Content.Shared.Inventory;
 using Robust.Shared.Toolshed.Commands.Values;
 using Content.Shared.Damage.Prototypes;
+using System.Linq;
 
 namespace Content.Goobstation.Shared.MartialArts;
 
@@ -60,8 +62,43 @@ namespace Content.Goobstation.Shared.MartialArts;
 /// </summary>
 public abstract partial class SharedMartialArtsSystem : EntitySystem
 {
-    [Dependency] private readonly SharedVirtualItemSystem _virtualItem = default!; // Wormix EDIT
-    [Dependency] private readonly InventorySystem _inventory = default!;
+    [Dependency] private SharedVirtualItemSystem _virtualItem = default!; // Wormix EDIT
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private SharedGunSystem _gun = default!; // Wormix EDIT End
+    [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private SharedAnimatedEmotesSystem _animatedEmotes = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private PullingSystem _pulling = default!;
+    [Dependency] private Content.Shared.StatusEffect.StatusEffectsSystem _status = default!;
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _newStatus = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private GrabIntentSystem _grab = default!;
+    [Dependency] private SharedStaminaSystem _stamina = default!;
+    [Dependency] private GrabThrownSystem _grabThrowing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private MovementModStatusSystem _movementMod = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private INetManager _netManager = default!;
+    [Dependency] private StandingStateSystem _standingState = default!;
+    [Dependency] private ActionBlockerSystem _blocker = default!;
+    [Dependency] private MovementSpeedModifierSystem _modifier = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private SharedMeleeWeaponSystem _melee = default!;
+    [Dependency] private BackStabSystem _backstab = default!;
+    [Dependency] private SharedGoobStealthSystem _stealth = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private NpcFactionSystem _faction = default!;
+    [Dependency] private SharedBodySystem _body = default!;
+    [Dependency] private TraumaSystem _trauma = default!;
+    [Dependency] private MobThresholdSystem _mobThreshold = default!;
+    [Dependency] private SharedSprintingSystem _sprinting = default!;
 
     public static readonly EntProtoId MartsGenericSlow = "MartialArtsGenericSlowdownEffect";
 
@@ -71,6 +108,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         InitializeKravMaga();
         InitializeSleepingCarp();
         InitializeCqc();
+        InitializeCombatives(); // EDIT Wormix
         InitializeCorporateJudo();
         InitializeCapoeira();
         InitializeDragon();
@@ -83,6 +121,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         SubscribeLocalEvent<MartialArtsKnowledgeComponent, CheckGrabOverridesEvent>(CheckGrabStageOverride);
         SubscribeLocalEvent<MartialArtsKnowledgeComponent, ShotAttemptedEvent>(OnShotAttempt);
         SubscribeLocalEvent<MartialArtsKnowledgeComponent, ComboAttackPerformedEvent>(OnComboAttackPerformed);
+        SubscribeLocalEvent<MartialArtsKnowledgeComponent, GetMeleeAttackRateEvent>(OnArtGetMeleeAttackRate); // EDIT Wormix
 
         SubscribeLocalEvent<KravMagaSilencedComponent, SpeakAttemptEvent>(OnSilencedSpeakAttempt);
 
@@ -204,6 +243,24 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         }
     }
 
+    // Wormix EDIT Start
+    public bool IsWeaponAllowed(EntityUid user, EntityUid weapon)
+    {
+        if (!TryComp<MartialArtsKnowledgeComponent>(user, out var knowledge))
+            return false;
+
+        return IsWeaponAllowedForMartialArt(user, weapon, knowledge.MartialArtsForm);
+    }
+
+    private bool IsWeaponAllowedForMartialArt(EntityUid user, EntityUid weapon, MartialArtsForms martialArt)
+        => martialArt switch
+        {
+            MartialArtsForms.Combatives => IsWeaponAllowedForCombatives(user, weapon),
+            _ => user == weapon,
+        };
+
+    // Wormix Edit End
+
     #region Event Methods
 
     private void OnBeforeStatusStamina(Entity<StatusEffectContainerComponent> ent, ref BeforeStaminaDamageEvent args)
@@ -250,8 +307,22 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
             case MartialArtsForms.Capoeira:
                 OnCapoeiraAttackPerformed(ent, ref args);
                 break;
+            case MartialArtsForms.Combatives: // EDIT Wormix
+                OnCombativesAttackPerformed(ent, ref args);
+                break;
             case MartialArtsForms.Mimejutsu: // CorvaxGoob
                 OnMimejutsuAttackPerformed(ent, ref args);
+                break;
+        }
+    }
+
+    // EDIT Wormix Start
+    private void OnArtGetMeleeAttackRate(Entity<MartialArtsKnowledgeComponent> ent, ref GetMeleeAttackRateEvent args)
+    {
+        switch (ent.Comp.MartialArtsForm)
+        {
+            case MartialArtsForms.Combatives:
+                OnCombativesMeleeAttackRate(ent, ref args);
                 break;
         }
     }
@@ -360,17 +431,34 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
             return;
 
         if (TryComp<CanPerformComboComponent>(ent, out var comboComponent))
+        {
             comboComponent.AllowedCombos.Clear();
+        }
 
         RemCompDeferred<DragonKungFuTimerComponent>(ent);
     }
 
+    // EDIT Wormix Start
     private void CheckGrabStageOverride<T>(EntityUid uid, T component, CheckGrabOverridesEvent args)
         where T : GrabStagesOverrideComponent
     {
-        if (args.Stage == GrabStage.Soft)
-            args.Stage = component.StartingStage;
+        if (TryComp<StandingStateComponent>(args.Target, out var standing) && !standing.Standing)
+        {
+            if (args.Stage == GrabStage.Soft)
+                args.Stage = component.StartingStage;
+        }
+
+        if (component is MartialArtsKnowledgeComponent ent)
+        {
+            switch (ent.MartialArtsForm)
+            {
+                case MartialArtsForms.Combatives:
+                    OnCombativesGrabEvent((uid, ent), ref args);
+                    break;
+            }
+        }
     }
+    // EDIT Wormix End
 
     private void OnSilencedSpeakAttempt(Entity<KravMagaSilencedComponent> ent, ref SpeakAttemptEvent args)
     {
@@ -537,7 +625,10 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
             return;
         foreach (var item in comboListPrototype.Combos)
         {
-            combo.AllowedCombos.Add(_proto.Index(item));
+            // EDIT Wormix Start
+            var proto = _proto.Index(item);
+            combo.AllowedCombos.Add(proto);
+            // EDIT Wormix End
         }
     }
 
