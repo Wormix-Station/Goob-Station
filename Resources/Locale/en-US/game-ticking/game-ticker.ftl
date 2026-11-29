@@ -54,7 +54,10 @@ player-join-message = Player {$name} joined.
 player-first-join-message = Player {$name} joined for the first time.
 
 # Displayed in chat to admins when a player leaves
-player-leave-message = Player {$name} left.
+player-leave-message-self = Player {$name} left.
+player-leave-message-quit = Player {$name} closed the game.
+player-leave-message-timeout = Player {$name} lost connection.
+player-leave-message-server = Player {$name} was disconnected by the server.
 
 latejoin-arrival-announcement = {$character} ({$job}) has arrived at the station!
 latejoin-arrival-announcement-special = {$job} {$character} on deck!
