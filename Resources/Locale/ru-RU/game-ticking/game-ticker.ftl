@@ -31,7 +31,10 @@ game-ticker-player-no-jobs-available-when-joining = При попытке при
 player-join-message = Игрок { $name } зашёл!
 player-first-join-message = Игрок { $name } зашёл на сервер впервые.
 # Displayed in chat to admins when a player leaves
-player-leave-message = Игрок { $name } вышел!
+player-leave-message-self = Игрок { $name } вышел сам.
+player-leave-message-quit = Игрок { $name } закрыл игру.
+player-leave-message-timeout = Игрок { $name } потерял связь.
+player-leave-message-server = Игрок { $name } отключён сервером.
 latejoin-arrival-announcement =
     { $character } ({ $job }) { GENDER($entity) ->
         [male] прибыл
