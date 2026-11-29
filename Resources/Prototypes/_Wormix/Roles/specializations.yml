@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: specialization
+  id: Medical
+  name: specialization-Medical
+  description: specialization-Medical-description
+
+- type: specialization
+  id: Security
+  name: specialization-Security
+  description: specialization-Security-description
+
+- type: specialization
+  id: Engineering
+  name: specialization-Engineering
+  description: specialization-Engineering-description
+
+- type: specialization
+  id: Science
+  name: specialization-Science
+  description: specialization-Science-description
+
+- type: specialization
+  id: Bureaucratic
+  name: specialization-Bureaucratic
+  description: specialization-Bureaucratic-description
+
+- type: specialization
+  id: Service
+  name: specialization-Service
+  description: specialization-Service-description
+
+- type: specialization
+  id: CentralCommand
+  name: specialization-CentralCommand
+  description: specialization-CentralCommand-description
+
+- type: specialization
+  id: Logistics
+  name: specialization-Logistics
+  description: specialization-Logistics-description

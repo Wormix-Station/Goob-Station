@@ -5,6 +5,12 @@
   name: job-name-visitor
   description: job-description-visitor
   playTimeTracker: JobVisitor
+  requirements: # Wormix edit
+    - !type:SpecializationRequirement
+      specialization: CentralCommand
+      inverted: true
+    - !type:SpecializationRequirement # Wormix edit
+      specialization: Service
   canBeAntag: false
   icon: JobIconVisitor
   setPreference: false
