@@ -1,29 +1,22 @@
-﻿
-
-<BoxContainer
+﻿<BoxContainer
     xmlns="https://spacestation14.io"
-    xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
     Orientation="Horizontal"
     HorizontalExpand="True"
-    SeparationOverride="4">
-    <Label Name="CharId"
-           Access="Public"
-           SizeFlagsStretchRatio="6"
-           HorizontalExpand="False"
-           SetWidth="100"
-           VerticalExpand="True"/>
-    <cc:VSeparator/>
+    SeparationOverride="6"
+    Margin="6 3">
     <Label Name="CharName"
            Access="Public"
-           SizeFlagsStretchRatio="2"
            HorizontalExpand="True"
            ClipText="True"/>
-    <cc:VSeparator/>
+    <BoxContainer Name="BadgesBox"
+                  Access="Public"
+                  Orientation="Horizontal"
+                  SeparationOverride="4"
+                  MinSize="60 0"/>
     <Button
         Name="CharButton"
-        Text="Открыть"
+        Text="{Loc characters-list-open}"
         Access="Public"
-        SizeFlagsStretchRatio="2"
-        HorizontalExpand="True"
+        MinWidth="220"
         ClipText="True"/>
 </BoxContainer>

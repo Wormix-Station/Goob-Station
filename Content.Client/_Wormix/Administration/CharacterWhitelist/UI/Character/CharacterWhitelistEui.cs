@@ -14,6 +14,8 @@ public sealed class CharacterWhitelistEui: BaseEui
     public CharacterWhitelistEui()
     {
         CharacterWindow = new CharacterWhitelistWindow();
+        CharacterWindow.RoleChanged += (job, state) =>
+            SendMessage(new SetCharacterJobWhitelistMessage(job, state));
         CharacterWindow.OnClose += OnClosed;
     }
 
@@ -29,6 +31,10 @@ public sealed class CharacterWhitelistEui: BaseEui
 
         CharacterWindow.SetCharacter(s.Character.Id, s.Character.Name);
         CharacterWindow.SetWhitelists(s.WhitelistRoles);
+
+        // Открываем при первом состоянии, чтобы не мигало пустыми дропдаунами.
+        if (!CharacterWindow.IsOpen)
+            CharacterWindow.OpenCentered();
     }
 
     public override void Closed()
@@ -39,7 +45,7 @@ public sealed class CharacterWhitelistEui: BaseEui
 
     public override void Opened()
     {
-        CharacterWindow.OpenCentered();
+        // Показ окна отложен до прихода состояния (см. HandleState).
     }
 
 }

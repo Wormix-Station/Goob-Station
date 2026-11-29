@@ -1,46 +1,47 @@
 ﻿using Content.Server.Administration;
 using Content.Server.Administration.Managers;
 using Content.Server.EUI;
+using System.Threading.Tasks;
+using Content.Server._Wormix.Players;
 using Content.Shared._Wormix;
 using Content.Shared._Wormix.PlayerCharactersList;
+using Content.Shared.Administration;
 using Content.Shared.Eui;
-using Content.Shared._Wormix.Players;
+using Content.Shared.Roles;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server._Wormix.PlayerCharacterList;
 
 public sealed class CharacterWhitelistEui : BaseEui
 {
     [Dependency] private readonly IAdminManager _admins = default!;
+    [Dependency] private readonly IPrototypeManager _prototypes = default!;
+    [Dependency] private readonly JobCharacterWhitelistManager _manager = default!;
 
-
-    public CharacterWhitelistEui(SharedCharacter character, List<CharacterWhitelistRole> whitelistRoles)
+    public CharacterWhitelistEui(SharedCharacter character)
     {
         IoCManager.InjectDependencies(this);
 
         Character = character;
-        WhitelistRoles = whitelistRoles;
     }
 
     private SharedCharacter Character { get; }
-    private List<CharacterWhitelistRole> WhitelistRoles { get; }
+
+    private int CharacterId => Character.Id ?? 0;
 
     public override EuiStateBase GetNewState()
     {
-        var tempRestrictions = new List<(string, bool)>();
+        var restrictions = new List<(string, bool)>();
 
-        foreach (var role in WhitelistRoles)
+        foreach (var role in _manager.GetAllCharacterRestrictions(CharacterId))
         {
-            tempRestrictions.Add(new ValueTuple<string, bool>()
-            {
-                Item1 = role.job,
-                Item2 = role.isRestricted,
-            });
+            restrictions.Add((role.job, role.isRestricted));
         }
 
-        return new CharacterRoleWhitelistEuiState(Character, tempRestrictions);
+        return new CharacterRoleWhitelistEuiState(Character, restrictions);
     }
 
-    public override async void Opened()
+    public override void Opened()
     {
         base.Opened();
         StateDirty();
@@ -63,4 +64,28 @@ public sealed class CharacterWhitelistEui : BaseEui
         StateDirty();
     }
 
+    public override void HandleMessage(EuiMessageBase msg)
+    {
+        base.HandleMessage(msg);
+
+        if (msg is not SetCharacterJobWhitelistMessage message)
+            return;
+
+        if (!_admins.HasAdminFlag(Player, AdminFlags.Ban))
+            return;
+
+        // ID персонажа берём из состояния EUI, а не из сообщения клиента.
+        if (!_prototypes.TryIndex(new ProtoId<JobPrototype>(message.Job), out var job))
+            return;
+
+        _ = ApplyWhitelist(job, message.IsRestricted);
+    }
+
+    private async Task ApplyWhitelist(JobPrototype job, bool? isRestricted)
+    {
+        if (!await _manager.TrySetCharacterWhitelist(CharacterId, job.ID, isRestricted))
+            return;
+
+        StateDirty();
+    }
 }
