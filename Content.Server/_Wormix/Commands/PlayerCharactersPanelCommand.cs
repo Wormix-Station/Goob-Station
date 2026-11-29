@@ -85,11 +85,9 @@ public sealed class CharacterWhitelistPanelCommand : LocalizedCommands
 
         var id = Int32.Parse(args[0].Trim());
 
-        var restrictions = _manager.GetAllCharacterRestrictions(id);
-
         var charName = await _manager.GetCharacterName(id);
 
-        var ui  = new CharacterWhitelistEui(new SharedCharacter(id, charName), restrictions);
+        var ui  = new CharacterWhitelistEui(new SharedCharacter(id, charName));
 
         if (shell.Player != null)
             _euis.OpenEui(ui, shell.Player);
