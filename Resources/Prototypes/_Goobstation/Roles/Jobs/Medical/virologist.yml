@@ -8,6 +8,8 @@
       time: 10800 #3 hrs
     - !type:MaturityRequirement
       minAge: 25
+    - !type:SpecializationRequirement # Wormix edit
+      specialization: Medical
   startingGear: VirologistGear
   icon: "JobIconVirologist"
   supervisors: job-supervisors-cmo

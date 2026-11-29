@@ -5,6 +5,10 @@
   name: job-name-passenger
   description: job-description-passenger
   playTimeTracker: JobPassenger
+  requirements: # Wormix edit
+    - !type:SpecializationRequirement
+      specialization: CentralCommand
+      inverted: true
   startingGear: PassengerGear
   icon: "JobIconPassenger"
   supervisors: job-supervisors-everyone

@@ -159,11 +159,47 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 </BoxContainer>
                 <BoxContainer Orientation="Vertical">
                     <!-- Jobs -->
-                    <OptionButton Name="PreferenceUnavailableButton" />
-                    <ScrollContainer VerticalExpand="True">
-                        <BoxContainer Name="JobList" Orientation="Vertical" />
+                    <BoxContainer Name="JobsContent" Orientation="Vertical" VerticalExpand="True">
+                        <OptionButton Name="PreferenceUnavailableButton" />
+                        <ScrollContainer VerticalExpand="True">
+                            <BoxContainer Name="JobList" Orientation="Vertical" />
+                        </ScrollContainer>
+                    </BoxContainer>
+                    <BoxContainer Name="JobsLocked" Orientation="Vertical" VerticalExpand="True"
+                                  HorizontalExpand="True" Visible="False">
+                        <Control VerticalExpand="True" />
+                        <Label HorizontalAlignment="Center" Text="{Loc 'humanoid-profile-editor-jobs-locked'}" />
+                        <Button Name="GoToSpecializationsButton" HorizontalAlignment="Center" Margin="0 8 0 0"
+                                Text="{Loc 'humanoid-profile-editor-jobs-locked-button'}" />
+                        <Control VerticalExpand="True" />
+                    </BoxContainer>
+                </BoxContainer>
+                <!-- Wormix start -->
+                <BoxContainer Orientation="Vertical" Margin="15 12 15 12">
+                    <!-- Specializations -->
+                    <Button Name="SpecializationHelpButton"
+                            HorizontalAlignment="Center" Margin="0 0 0 4"
+                            ModulateSelfOverride="#4A9ED8"
+                            Text="{Loc 'humanoid-profile-editor-specialization-help-button'}" />
+                    <BoxContainer Orientation="Horizontal">
+                        <Label Text="{Loc 'humanoid-profile-editor-specialization-main'}"
+                               ToolTip="{Loc 'humanoid-profile-editor-specialization-main-tooltip'}" />
+                        <Control HorizontalExpand="True"/>
+                        <OptionButton Name="MainSpecializationButton" MinWidth="250" HorizontalAlignment="Right" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal">
+                        <Label Text="{Loc 'humanoid-profile-editor-specialization-additional'}"
+                               ToolTip="{Loc 'humanoid-profile-editor-specialization-additional-tooltip'}" />
+                        <Control HorizontalExpand="True"/>
+                        <OptionButton Name="AdditionalSpecializationButton" MinWidth="250" HorizontalAlignment="Right" />
+                    </BoxContainer>
+                    <Label Name="SpecializationHint" FontColorOverride="Gray" />
+                    <Label Text="{Loc 'humanoid-profile-editor-specialization-list-title'}" FontColorOverride="Gray" />
+                    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                        <BoxContainer Name="SpecializationInfo" Orientation="Vertical" />
                     </ScrollContainer>
                 </BoxContainer>
+                <!-- Wormix end -->
                 <BoxContainer Orientation="Vertical" Margin="10">
                     <!-- Antags -->
                     <ScrollContainer VerticalExpand="True">

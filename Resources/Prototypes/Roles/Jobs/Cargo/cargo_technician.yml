@@ -12,6 +12,8 @@
       time: 10800 #3 hrs
     - !type:MaturityRequirement
       minAge: 18
+    - !type:SpecializationRequirement # Wormix edit
+      specialization: Logistics
   supervisors: job-supervisors-qm
   #goobcoins: 20 #Goob content Corvax-Goob-coins
   skills: # CorvaxGoob-Skills

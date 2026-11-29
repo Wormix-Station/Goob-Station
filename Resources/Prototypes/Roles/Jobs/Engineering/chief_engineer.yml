@@ -14,6 +14,9 @@
       inverted: true
       species:
       - Abductor
+    - !type:SpecializationRequirement # Wormix edit
+      specialization: Engineering
+      mainOnly: true
   weight: 10
   startingGear: ChiefEngineerGear
   icon: "JobIconChiefEngineer"
