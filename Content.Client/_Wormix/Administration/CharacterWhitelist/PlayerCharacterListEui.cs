@@ -1,5 +1,4 @@
 ﻿using Content.Client.Eui;
-using Content.Shared._Wormix;
 using Content.Shared._Wormix.PlayerCharactersList;
 using Content.Shared.Eui;
 using JetBrains.Annotations;
@@ -9,14 +8,15 @@ namespace Content.Client._Wormix.Administration.CharacterWhitelist;
 [UsedImplicitly]
 public sealed class PlayerCharacterListEui : BaseEui
 {
+    private UI.PlayersCharactersListWindow CharactersWindow { get; }
 
     public PlayerCharacterListEui()
     {
         CharactersWindow = new UI.PlayersCharactersListWindow();
+        CharactersWindow.CharacterSelected += characterId =>
+            SendMessage(new OpenCharacterWhitelistMessage(characterId));
         CharactersWindow.OnClose += OnClosed;
     }
-
-    private UI.PlayersCharactersListWindow CharactersWindow { get; }
 
     private void OnClosed()
     {
@@ -29,15 +29,12 @@ public sealed class PlayerCharacterListEui : BaseEui
             return;
 
         CharactersWindow.SetTitlePlayer(s.PlayerNameCharacterList);
-        CharactersWindow.SetCharacters(s.PlayerCharacters);
-    }
+        CharactersWindow.SetCharacters(s.PlayerCharacters, s.ModerationCounts);
 
-    public static void SetData<T>(ICharacterListLine<T> line, SharedCharacter character) where T : SharedCharacter
-    {
-        line.CharId.Text = character.Id.ToString();
-        line.CharName.Text = character.Name;
+        // Открываем при первом состоянии, чтобы не мигало пустым списком.
+        if (!CharactersWindow.IsOpen)
+            CharactersWindow.OpenCentered();
     }
-
 
     public override void Closed()
     {
@@ -47,6 +44,6 @@ public sealed class PlayerCharacterListEui : BaseEui
 
     public override void Opened()
     {
-        CharactersWindow.OpenCentered();
+        // Показ окна отложен до прихода состояния (см. HandleState).
     }
 }
