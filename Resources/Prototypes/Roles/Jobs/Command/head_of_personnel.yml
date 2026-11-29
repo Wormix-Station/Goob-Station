@@ -14,6 +14,9 @@
       inverted: true
       species:
       - Abductor
+    - !type:SpecializationRequirement # Wormix edit
+      specialization: Bureaucratic
+      mainOnly: true
   #goobcoins: 40 #Goob content Corvax-Goob-coins
   guides: # goobstation
   - Command

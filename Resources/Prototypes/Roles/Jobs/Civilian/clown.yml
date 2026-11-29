@@ -12,6 +12,12 @@
   requirements: # Wormix edit
     - !type:OverallPlaytimeRequirement
       time: 10800 #3 hrs
+    - !type:SpecializationRequirement # Wormix edit
+      specialization: CentralCommand
+      inverted: true
+    - !type:SpecializationRequirement # Wormix edit
+      specialization: Service
+      mainOnly: true
   access:
   - Theatre
   - Maintenance

@@ -1,0 +1,12 @@
+<ui:SpecializationHelpWindow
+    xmlns="https://spacestation14.io"
+    xmlns:ui="clr-namespace:Content.Client._Wormix.Lobby.UI"
+    SetSize="500 360"
+    MinSize="420 240"
+    Title="{Loc 'humanoid-profile-editor-specialization-help-title'}">
+
+    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+        <BoxContainer Name="TextContainer" Orientation="Vertical" SeparationOverride="8" Margin="8" />
+    </ScrollContainer>
+
+</ui:SpecializationHelpWindow>

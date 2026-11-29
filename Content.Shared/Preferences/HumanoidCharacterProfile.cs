@@ -180,6 +180,16 @@ namespace Content.Shared.Preferences
         [DataField]
         public int Age { get; set; } = 18;
 
+        // Wormix start
+        public const int AdditionalSpecializationMinAge = 30;
+
+        [DataField]
+        public ProtoId<SpecializationPrototype>? MainSpecialization { get; set; }
+
+        [DataField]
+        public ProtoId<SpecializationPrototype>? AdditionalSpecialization { get; set; }
+        // Wormix end
+
         [DataField]
         public Sex Sex { get; private set; } = Sex.Male;
 
@@ -353,6 +363,10 @@ namespace Content.Shared.Preferences
                 other.Bark) // ADT Barks
                 // other.BarkVoice) // Goob Station - Barks // CorvaxGoob-Revert : DB conflicts
         {
+            // Wormix start
+            MainSpecialization = other.MainSpecialization;
+            AdditionalSpecialization = other.AdditionalSpecialization;
+            // Wormix end
         }
 
         /// <summary>
@@ -470,6 +484,18 @@ namespace Content.Shared.Preferences
         {
             return new(this) { Name = name };
         }
+
+        // Wormix start
+        public HumanoidCharacterProfile WithMainSpecialization(ProtoId<SpecializationPrototype>? spec)
+        {
+            return new(this) { MainSpecialization = spec };
+        }
+
+        public HumanoidCharacterProfile WithAdditionalSpecialization(ProtoId<SpecializationPrototype>? spec)
+        {
+            return new(this) { AdditionalSpecialization = spec };
+        }
+        // Wormix end
 
         public HumanoidCharacterProfile WithFlavorText(string flavorText)
         {
@@ -788,6 +814,10 @@ namespace Content.Shared.Preferences
             //if (BarkVoice != other.BarkVoice) return false; // Goob Station - Barks // CorvaxGoob-Clearing
             if (PreferenceUnavailable != other.PreferenceUnavailable) return false;
             if (SpawnPriority != other.SpawnPriority) return false;
+            // Wormix start
+            if (MainSpecialization != other.MainSpecialization) return false;
+            if (AdditionalSpecialization != other.AdditionalSpecialization) return false;
+            // Wormix end
             if (!_jobPriorities.SequenceEqual(other._jobPriorities)) return false;
             if (!_antagPreferences.SequenceEqual(other._antagPreferences)) return false;
             if (!_traitPreferences.SequenceEqual(other._traitPreferences)) return false;

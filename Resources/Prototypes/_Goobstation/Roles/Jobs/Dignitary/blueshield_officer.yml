@@ -18,6 +18,9 @@
       inverted: true
       species:
       - Abductor
+    - !type:SpecializationRequirement # Wormix edit
+      specialization: CentralCommand
+      mainOnly: true
   #goobcoins: 45 Corvax-Goob-coins
   guides:
   # - BlueshieldOfficer SOP Hidden by CorvaxGoob

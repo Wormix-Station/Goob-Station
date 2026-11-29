@@ -14,6 +14,12 @@
       inverted: true
       species:
         - Abductor
+    - !type:SpecializationRequirement # Wormix edit
+      specialization: Medical
+      mainOnly: true
+    - !type:SpecializationRequirement # Wormix edit
+      specialization: Security
+      additionalOnly: true
   startingGear: BrigmedicGear
   icon: "JobIconBrigmedic"
   supervisors: job-supervisors-hos

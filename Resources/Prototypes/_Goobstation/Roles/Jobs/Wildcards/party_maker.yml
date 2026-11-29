@@ -3,6 +3,12 @@
   name: job-name-party-maker
   description: job-name-party-maker
   playTimeTracker: JobPartyMaker
+  requirements: # Wormix edit
+    - !type:SpecializationRequirement
+      specialization: CentralCommand
+      inverted: true
+    - !type:SpecializationRequirement # Wormix edit
+      specialization: Service
   startingGear: PartyMakerGear
   icon: "JobIconPartyMaker"
   supervisors: job-supervisors-hop

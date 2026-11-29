@@ -10,6 +10,8 @@
       time: 10800 #3 hrs
     - !type:MaturityRequirement
       minAge: 25
+    - !type:SpecializationRequirement # Wormix edit
+      specialization: Medical
   startingGear: ChemistGear
   icon: "JobIconChemist"
   supervisors: job-supervisors-cmo

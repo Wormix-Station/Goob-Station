@@ -14,6 +14,8 @@
       inverted: true
       species:
       - Abductor
+    - !type:SpecializationRequirement # Wormix edit
+      specialization: Security
   startingGear: SecurityCadetGear
   icon: "JobIconSecurityCadet"
   supervisors: job-supervisors-security

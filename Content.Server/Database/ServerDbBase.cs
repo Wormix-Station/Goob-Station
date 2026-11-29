@@ -271,6 +271,7 @@ namespace Content.Server.Database
             // CorvaxGoob-Revert : DB conflicts
             // var barkVoice = profile.BarkVoice ?? SharedHumanoidAppearanceSystem.DefaultBarkVoice; // Goob Station - Barks
 
+            // Wormix start
             return new HumanoidCharacterProfile(
                 profile.CharacterName,
                 profile.FlavorText,
@@ -313,7 +314,12 @@ namespace Content.Server.Database
                 loadouts,
                 new BarkData(profile.BarkProto, profile.BarkPitch, profile.LowBarkVar, profile.HighBarkVar)
                 // barkVoice // Goob Station - Barks // CorvaxGoob-Revert : DB conflicts
-            );
+            )
+            {
+                MainSpecialization = profile.MainSpecialization,
+                AdditionalSpecialization = profile.AdditionalSpecialization,
+            };
+            // Wormix end
         }
 
         private static Profile ConvertProfiles(HumanoidCharacterProfile humanoid, int slot, Profile? profile = null)
@@ -421,6 +427,17 @@ namespace Content.Server.Database
             profile.LowBarkVar = humanoid.Bark.MinVar;
             profile.HighBarkVar = humanoid.Bark.MaxVar;
             // ADT end
+
+            // Wormix start
+            // Specializations are locked after first save: an existing DB value always wins over the client's.
+            profile.MainSpecialization ??= humanoid.MainSpecialization;
+
+            if (profile.AdditionalSpecialization == null
+                && humanoid.Age >= HumanoidCharacterProfile.AdditionalSpecializationMinAge)
+            {
+                profile.AdditionalSpecialization = humanoid.AdditionalSpecialization;
+            }
+            // Wormix end
 
             return profile;
         }

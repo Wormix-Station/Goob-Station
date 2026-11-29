@@ -442,6 +442,8 @@ namespace Content.Server.Database
         public string EyeColor { get; set; } = null!;
         public string SkinColor { get; set; } = null!;
         public int SpawnPriority { get; set; } = 0;
+        public string? MainSpecialization { get; set; } // Wormix
+        public string? AdditionalSpecialization { get; set; } // Wormix
         public List<Job> Jobs { get; } = new();
         public List<Antag> Antags { get; } = new();
         public List<Trait> Traits { get; } = new();
