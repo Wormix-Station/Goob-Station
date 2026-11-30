@@ -6,7 +6,7 @@
   description: job-description-passenger
   playTimeTracker: JobPassenger
   requirements: # Wormix edit
-    - !type:SpecializationRequirement
+    - !type:SpecializationRequirement # Wormix edit
       specialization: CentralCommand
       inverted: true
   startingGear: PassengerGear

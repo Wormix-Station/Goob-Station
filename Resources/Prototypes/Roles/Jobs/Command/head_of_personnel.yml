@@ -15,6 +15,9 @@
       species:
       - Abductor
     - !type:SpecializationRequirement # Wormix edit
+      speciesExceptions: # Wormix edit
+      - Shadowkin
+      - IPC
       specialization: Bureaucratic
       mainOnly: true
   #goobcoins: 40 #Goob content Corvax-Goob-coins

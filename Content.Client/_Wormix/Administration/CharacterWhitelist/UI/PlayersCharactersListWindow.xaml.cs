@@ -18,6 +18,8 @@ public sealed partial class PlayersCharactersListWindow : FancyWindow
 
     public event Action<int>? CharacterSelected;
 
+    public event Action<int>? SpecializationsReset;
+
     public PlayersCharactersListWindow()
     {
         RobustXamlLoader.Load(this);
@@ -53,6 +55,8 @@ public sealed partial class PlayersCharactersListWindow : FancyWindow
             {
                 CharacterSelected?.Invoke(characterId);
             };
+
+            line.SpecializationsReset += () => SpecializationsReset?.Invoke(characterId);
 
             // Чередующиеся полосы, как в окне «Роли персонажа».
             var stripe = new PanelContainer

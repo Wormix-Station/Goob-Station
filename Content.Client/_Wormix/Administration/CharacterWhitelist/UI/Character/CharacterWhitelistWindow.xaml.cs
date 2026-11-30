@@ -32,7 +32,7 @@ public sealed partial class CharacterWhitelistWindow : FancyWindow
 
     private readonly List<RoleRow> _rows = new();
 
-    // job — ID прототипа роли, bool?: null — убрать, true — запрет, false — разрешение.
+    // job - role prototype ID, bool?: null - remove, true - deny, false - allow.
     public event Action<string, bool?>? RoleChanged;
 
     public CharacterWhitelistWindow()
@@ -54,7 +54,7 @@ public sealed partial class CharacterWhitelistWindow : FancyWindow
 
     public void SetWhitelists(List<(string, bool)> whitelists)
     {
-        // Сброс: роли без записи в состоянии должны показывать «отсутствует».
+        // Reset: roles without an entry in the state show "absent".
         foreach (var row in _rows)
             SetDropdownState(row.Dropdown, 0);
 
@@ -77,7 +77,7 @@ public sealed partial class CharacterWhitelistWindow : FancyWindow
         Title = Loc.GetString("character-whitelist-title", ("player", characterName));
     }
 
-    // id: 0 — отсутствует, 1 — запрет (красная), 2 — разрешение (зелёная).
+    // id: 0 - absent, 1 - deny (red), 2 - allow (green).
     private static void SetDropdownState(OptionButton dropdown, int id)
     {
         dropdown.SelectId(id);
@@ -94,7 +94,7 @@ public sealed partial class CharacterWhitelistWindow : FancyWindow
         var sprite = _entMan.System<SpriteSystem>();
         var seen = new HashSet<string>();
 
-        // Особо важные: Командование и ЦК — капитан, главы отделов, ЦК-роли.
+        // Most important: Command and CentralCommand - captain, department heads, CC roles.
         AddRoleGroup(Loc.GetString("character-whitelist-group-important"),
             _protoMan.EnumeratePrototypes<DepartmentPrototype>()
                 .Where(d => d.ID is "Command" or "CentralCommand")
@@ -112,7 +112,7 @@ public sealed partial class CharacterWhitelistWindow : FancyWindow
 
     private void AddRoleGroup(string title, IEnumerable<ProtoId<JobPrototype>> roles, HashSet<string> seen, SpriteSystem sprite)
     {
-        // Шапка создаётся при первой роли группы, чтобы не оставлять пустых заголовков.
+        // The header is created with the first role of the group to avoid empty headers.
         Label? header = null;
 
         foreach (var roleId in roles)
@@ -204,7 +204,7 @@ public sealed partial class CharacterWhitelistWindow : FancyWindow
         row.AddChild(dropdown);
         row.AddChild(check);
 
-        // Чередующиеся полосы для читаемости; прячется вся полоса целиком.
+        // Alternating stripes for readability; the whole stripe is hidden at once.
         var stripe = new PanelContainer
         {
             PanelOverride = new StyleBoxFlat(_rows.Count % 2 == 0 ? StripeColor : StripeColorAlt),
@@ -226,7 +226,7 @@ public sealed partial class CharacterWhitelistWindow : FancyWindow
                             || r.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase);
         }
 
-        // Шапка группы видна, если видна хотя бы одна её роль.
+        // A group header is visible if at least one of its roles is visible.
         foreach (var header in _rows.Select(r => r.Header).Where(h => h != null).Distinct())
         {
             header!.Visible = _rows.Any(r => r.Header == header && r.Row.Visible);
@@ -264,7 +264,7 @@ public sealed partial class CharacterWhitelistWindow : FancyWindow
             });
         }
 
-        // После применения выходим из группового режима обратно в обычный.
+        // After applying we leave the group mode back to normal.
         GroupCheck.Pressed = false;
         SetGroupMode(false);
     }

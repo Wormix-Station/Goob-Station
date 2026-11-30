@@ -12,6 +12,9 @@
       specialization: CentralCommand
       inverted: true
     - !type:SpecializationRequirement # Wormix edit
+      speciesExceptions: # Wormix edit
+      - Shadowkin
+      - IPC
       specialization: Service
   startingGear: BartenderGear
   icon: "JobIconBartender"

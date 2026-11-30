@@ -43,6 +43,7 @@ humanoid-profile-editor-jobs-locked-button=Перейти к специализ�
 humanoid-profile-editor-specialization-confirm-title=Подтверждение специализации
 humanoid-profile-editor-specialization-confirm-text = [color=red][bold]ВНИМАНИЕ![/bold][/color] Это сохранит вашего персонажа и все внесённые вами изменения. Выбрав [color=yellow]{ $spec }[/color], вы больше не сможете её изменить.
     Специализация применяется только к текущему персонажу. Создание одинаковых персонажей с разной специализацией будет караться по правилу [bold]П3[/bold].
+    Модераторы могут сбросить специализацию, если на то есть причина — обратитесь к ним в ах-репорт.
 humanoid-profile-editor-specialization-confirm-accept=Подтвердить
 humanoid-profile-editor-specialization-confirm-cancel=Отмена
 

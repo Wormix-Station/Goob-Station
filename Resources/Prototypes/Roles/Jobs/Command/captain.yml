@@ -18,6 +18,9 @@
     # - !type:SaturationRequirement # MisandryBox - no neon hair on captain
     #   hairColorSaturation: 0.30
     - !type:SpecializationRequirement # Wormix edit
+      speciesExceptions: # Wormix edit
+      - Shadowkin
+      - IPC
       specialization: Bureaucratic
       mainOnly: true
   #goobcoins: 50 #Goob content Corvax-Goob-coins
