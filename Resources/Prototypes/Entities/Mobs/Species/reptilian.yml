@@ -13,7 +13,7 @@
     - Snout
 #    - HeadTop # WWDP - Because visible horns its cool
     - HeadSide
-    undergarmentBottom: UndergarmentBottomBoxersReptilian
+    undergarmentBottom: null
   # Wormix-Start: tail is drawn over the cloak/scarf and headwear (which otherSlots moves up to the pocket1 layer) in other directions,
   # and under the jumpsuit so it is not visible when facing south
   - type: DirectionalClothingLayer
@@ -163,7 +163,7 @@
     - Snout
 #    - HeadTop # WWDP - Because visible horns its cool
     - HeadSide
-    undergarmentBottom: UndergarmentBottomBoxersReptilian
+    undergarmentBottom: null
   - type: Inventory
     speciesId: reptilian
     # WWDP-Edit-Start

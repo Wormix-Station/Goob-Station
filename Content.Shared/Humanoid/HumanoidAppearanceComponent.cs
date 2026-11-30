@@ -112,10 +112,10 @@ public sealed partial class HumanoidAppearanceComponent : Component
     ///     Which markings the humanoid defaults to when nudity is toggled off.
     /// </summary>
     [DataField]
-    public ProtoId<MarkingPrototype>? UndergarmentTop = new ProtoId<MarkingPrototype>("UndergarmentTopTanktop");
+    public ProtoId<MarkingPrototype>? UndergarmentTop = null; // Wormix-Edit: undergarment markings removed
 
     [DataField]
-    public ProtoId<MarkingPrototype>? UndergarmentBottom = new ProtoId<MarkingPrototype>("UndergarmentBottomBoxers");
+    public ProtoId<MarkingPrototype>? UndergarmentBottom = null; // Wormix-Edit: undergarment markings removed
 
     /// <summary>
     ///     The displacement maps that will be applied to specific layers of the humanoid.

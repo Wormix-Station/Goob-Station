@@ -218,6 +218,4 @@
           reagents:
           - ReagentId: ADTHungoverAngel
             Quantity: 30
-    - type: Icon
-      sprite: _ADT/Objects/Consumable/Drinks/hungoverangel.rsi
-      state: icon
+  # Wormix-Edit: Icon sprite removed, _ADT/Objects/Consumable/Drinks/hungoverangel.rsi was never ported

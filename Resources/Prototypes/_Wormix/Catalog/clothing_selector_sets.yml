@@ -366,7 +366,7 @@
     sprite: _CorvaxGoob/Clothing/OuterClothing/WinterCoats/coat.rsi
     state: icon
   content:
-  - ClothingOuterWinterColorGrey
+  - ClothingOuterWinterColorGray
 
 - type: selectableSet
   id: ClothingSelectorClothingOuterWinterColorWhite

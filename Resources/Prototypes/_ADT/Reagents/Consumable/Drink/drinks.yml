@@ -181,9 +181,4 @@
         key: Drunk
         time: 2.0
         type: Remove
-  metamorphicSprite:
-    sprite: _ADT/Objects/Consumable/Drinks/hungoverangel.rsi
-    state: icon_empty
-  metamorphicMaxFillLevels: 5
-  metamorphicFillBaseName: fill-
-  metamorphicChangeColor: false
+  # Wormix-Edit: metamorphic sprite removed, _ADT/Objects/Consumable/Drinks/hungoverangel.rsi was never ported
