@@ -15,6 +15,8 @@ public sealed class PlayerCharacterListEui : BaseEui
         CharactersWindow = new UI.PlayersCharactersListWindow();
         CharactersWindow.CharacterSelected += characterId =>
             SendMessage(new OpenCharacterWhitelistMessage(characterId));
+        CharactersWindow.SpecializationsReset += characterId =>
+            SendMessage(new ResetCharacterSpecializationsMessage(characterId));
         CharactersWindow.OnClose += OnClosed;
     }
 

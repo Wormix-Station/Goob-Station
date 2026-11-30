@@ -6,10 +6,13 @@
   description: job-description-visitor
   playTimeTracker: JobVisitor
   requirements: # Wormix edit
-    - !type:SpecializationRequirement
+    - !type:SpecializationRequirement # Wormix edit
       specialization: CentralCommand
       inverted: true
     - !type:SpecializationRequirement # Wormix edit
+      speciesExceptions: # Wormix edit
+      - Shadowkin
+      - IPC
       specialization: Service
   canBeAntag: false
   icon: JobIconVisitor

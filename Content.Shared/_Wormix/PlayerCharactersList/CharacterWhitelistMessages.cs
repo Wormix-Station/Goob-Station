@@ -17,3 +17,10 @@ public sealed class OpenCharacterWhitelistMessage(int characterId) : EuiMessageB
 {
     public int CharacterId { get; } = characterId;
 }
+
+// ID персонажа может указывать любое окно из списка, поэтому передаётся в сообщении.
+[Serializable, NetSerializable]
+public sealed class ResetCharacterSpecializationsMessage(int characterId) : EuiMessageBase
+{
+    public int CharacterId { get; } = characterId;
+}

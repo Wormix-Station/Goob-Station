@@ -17,6 +17,8 @@ humanoid-profile-editor-pronouns-female-text = She / Her
 humanoid-profile-editor-pronouns-epicene-text = They / Them
 humanoid-profile-editor-pronouns-neuter-text = It / Its
 humanoid-profile-editor-import-button = Import
+# Wormix
+humanoid-profile-editor-import-duplicate-ahelp = I imported a character that already exists in my list. I will write the reason shortly.
 humanoid-profile-editor-export-button = Export
 humanoid-profile-editor-export-image-button = Export image
 humanoid-profile-editor-open-image-button = Open images

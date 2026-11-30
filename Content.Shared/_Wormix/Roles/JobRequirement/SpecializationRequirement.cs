@@ -4,6 +4,7 @@
 
 using JetBrains.Annotations;
 using System.Diagnostics.CodeAnalysis;
+using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -36,6 +37,12 @@ public sealed partial class SpecializationRequirement : JobRequirement
     [DataField]
     public bool AdditionalOnly;
 
+    /// <summary>
+    /// Species exempt from the inverted (ban) requirement.
+    /// </summary>
+    [DataField]
+    public HashSet<ProtoId<SpeciesPrototype>> SpeciesExceptions = new();
+
     public override bool Check(IEntityManager entManager,
         IPrototypeManager protoManager,
         HumanoidCharacterProfile? profile,
@@ -46,6 +53,10 @@ public sealed partial class SpecializationRequirement : JobRequirement
 
         // The profile is null for ghost roles, in which case we don't block role selection.
         if (profile is null)
+            return true;
+
+        // Excepted species bypass the whole requirement (both ban and "spec required").
+        if (SpeciesExceptions.Contains(profile.Species))
             return true;
 
         var specName = protoManager.TryIndex(Specialization, out var spec)

@@ -1,5 +1,6 @@
 ﻿using Content.Server.Administration;
 using Content.Server.Administration.Managers;
+using Content.Server.Database;
 using Content.Server.EUI;
 using System.Threading.Tasks;
 using Content.Server._Wormix.Players;
@@ -16,6 +17,7 @@ public sealed class CharacterWhitelistEui : BaseEui
 {
     [Dependency] private readonly IAdminManager _admins = default!;
     [Dependency] private readonly IPrototypeManager _prototypes = default!;
+    [Dependency] private readonly IServerDbManager _db = default!;
     [Dependency] private readonly JobCharacterWhitelistManager _manager = default!;
 
     public CharacterWhitelistEui(SharedCharacter character)
@@ -68,13 +70,12 @@ public sealed class CharacterWhitelistEui : BaseEui
     {
         base.HandleMessage(msg);
 
-        if (msg is not SetCharacterJobWhitelistMessage message)
-            return;
-
         if (!_admins.HasAdminFlag(Player, AdminFlags.Ban))
             return;
 
-        // ID персонажа берём из состояния EUI, а не из сообщения клиента.
+        if (msg is not SetCharacterJobWhitelistMessage message)
+            return;
+
         if (!_prototypes.TryIndex(new ProtoId<JobPrototype>(message.Job), out var job))
             return;
 

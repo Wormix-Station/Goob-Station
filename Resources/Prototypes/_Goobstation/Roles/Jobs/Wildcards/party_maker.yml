@@ -4,10 +4,13 @@
   description: job-name-party-maker
   playTimeTracker: JobPartyMaker
   requirements: # Wormix edit
-    - !type:SpecializationRequirement
+    - !type:SpecializationRequirement # Wormix edit
       specialization: CentralCommand
       inverted: true
     - !type:SpecializationRequirement # Wormix edit
+      speciesExceptions: # Wormix edit
+      - Shadowkin
+      - IPC
       specialization: Service
   startingGear: PartyMakerGear
   icon: "JobIconPartyMaker"
