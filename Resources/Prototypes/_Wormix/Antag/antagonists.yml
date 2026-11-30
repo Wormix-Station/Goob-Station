@@ -1,0 +1,14 @@
+# Wormix: antagonist categories for the ghost warp menu (GlobalAntagonist / AntagonistPrototype).
+# Name and description are localization keys resolved on the client.
+
+- type: antagonist
+  id: globalAntagonistNukeops
+  name: global-antagonist-nukeops-name
+  description: global-antagonist-nukeops-description
+  weight: 1
+
+- type: antagonist
+  id: globalAntagonistNinja
+  name: global-antagonist-ninja-name
+  description: global-antagonist-ninja-description
+  weight: 2
