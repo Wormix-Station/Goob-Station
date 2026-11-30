@@ -1,5 +1,6 @@
 ﻿using System.Threading;
 using System.Threading.Tasks;
+using System.Linq;
 using Content.Server.Administration;
 using Content.Server._Wormix.Players;
 using Content.Server.Administration.Managers;
@@ -109,7 +110,21 @@ public sealed class PlayerCharacterListEui : BaseEui
         base.HandleMessage(msg);
 
         if (msg is not OpenCharacterWhitelistMessage message)
+        {
+            if (msg is ResetCharacterSpecializationsMessage reset)
+            {
+                if (!_admins.HasAdminFlag(Player, AdminFlags.Ban))
+                    return;
+
+                // Персонаж должен принадлежать игроку из состояния EUI.
+                if (playerCharacters.All(x => x.Id != reset.CharacterId))
+                    return;
+
+                _ = _db.ResetCharacterSpecializations(reset.CharacterId);
+            }
+
             return;
+        }
 
         if (!_admins.HasAdminFlag(Player, AdminFlags.Ban))
             return;

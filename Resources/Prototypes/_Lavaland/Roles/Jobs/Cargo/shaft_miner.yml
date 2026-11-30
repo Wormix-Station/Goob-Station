@@ -10,6 +10,9 @@
     - !type:MaturityRequirement
       minAge: 21
     - !type:SpecializationRequirement # Wormix edit
+      speciesExceptions: # Wormix edit
+      - Shadowkin
+      - IPC
       specialization: Logistics
   icon: "JobIconLavaShaftMiner" # Wizden's icon is already called shaft miner for whatever reason.
   startingGear: ShaftMinerGear

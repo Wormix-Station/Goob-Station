@@ -15,8 +15,6 @@
     - !type:SpecializationRequirement # Wormix edit
       specialization: CentralCommand
       inverted: true
-    - !type:SpecializationRequirement # Wormix edit
-      specialization: Service
   guides: [ Janitorial ] # goobstation
   access:
   - Service

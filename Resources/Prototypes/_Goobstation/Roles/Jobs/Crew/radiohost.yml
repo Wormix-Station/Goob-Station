@@ -10,6 +10,11 @@
     - !type:SpecializationRequirement # Wormix edit
       specialization: CentralCommand
       inverted: true
+    - !type:SpecializationRequirement # Wormix edit
+      speciesExceptions: # Wormix edit
+      - Shadowkin
+      - IPC
+      specialization: Service
   icon: "JobIconRadioHost"
   supervisors: job-supervisors-hop
   access:

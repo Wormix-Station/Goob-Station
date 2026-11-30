@@ -15,9 +15,15 @@
       species:
         - Abductor
     - !type:SpecializationRequirement # Wormix edit
+      speciesExceptions: # Wormix edit
+      - Shadowkin
+      - IPC
       specialization: Medical
       mainOnly: true
     - !type:SpecializationRequirement # Wormix edit
+      speciesExceptions: # Wormix edit
+      - Shadowkin
+      - IPC
       specialization: Security
       additionalOnly: true
   startingGear: BrigmedicGear

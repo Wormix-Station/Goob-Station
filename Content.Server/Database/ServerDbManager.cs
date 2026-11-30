@@ -430,6 +430,8 @@ namespace Content.Server.Database
 
         public Task<List<Profile>> GetPlayerCharacters(Guid player, CancellationToken cancel = default);
 
+        public Task<bool> ResetCharacterSpecializations(int characterId);
+
     // Wormix end
     }
 
@@ -1111,6 +1113,12 @@ namespace Content.Server.Database
         {
             DbReadOpsMetric.Inc();
             return RunDbCommand(() => _db.GetPlayerCharacters(player));
+        }
+
+        public Task<bool> ResetCharacterSpecializations(int characterId)
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.ResetCharacterSpecializations(characterId));
         }
 
         //Wormix end

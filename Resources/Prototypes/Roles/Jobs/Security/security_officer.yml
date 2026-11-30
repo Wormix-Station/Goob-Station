@@ -15,6 +15,9 @@
       species:
       - Abductor
     - !type:SpecializationRequirement # Wormix edit
+      speciesExceptions: # Wormix edit
+      - Shadowkin
+      - IPC
       specialization: Security
   startingGear: SecurityOfficerGear
   icon: "JobIconSecurityOfficer"

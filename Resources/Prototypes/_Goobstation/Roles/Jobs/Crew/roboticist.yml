@@ -9,7 +9,17 @@
     - !type:MaturityRequirement
       minAge: 21
     - !type:SpecializationRequirement # Wormix edit
+      speciesExceptions: # Wormix edit
+      - Shadowkin
+      - IPC
       specialization: Science
+      mainOnly: true
+    - !type:SpecializationRequirement # Wormix edit
+      speciesExceptions: # Wormix edit
+      - Shadowkin
+      - IPC
+      specialization: Engineering
+      additionalOnly: true
   startingGear: RoboticistGear
   skills: # CorvaxGoob-Skills
   - AdvancedBuilding

@@ -17,6 +17,8 @@ humanoid-profile-editor-pronouns-female-text = Она / Её
 humanoid-profile-editor-pronouns-epicene-text = Они / Их
 humanoid-profile-editor-pronouns-neuter-text = Оно / Его
 humanoid-profile-editor-import-button = Импорт
+# Wormix
+humanoid-profile-editor-import-duplicate-ahelp = Я импортировал персонажа, который уже у меня есть. Сейчас напишу причину.
 humanoid-profile-editor-export-button = Экспорт
 humanoid-profile-editor-export-image-button = Экспорт изображения
 humanoid-profile-editor-open-image-button = Открыть изображения

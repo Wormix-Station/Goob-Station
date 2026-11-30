@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client._CorvaxGoob.CharacterEditor.UI; // CorvaxGoob-TTS
+using Content.Client.Administration.Systems;
 using Content.Client._CorvaxGoob.Chat;
 using Content.Client._CorvaxGoob.TTS;
 using Content.Client._Wormix.Lobby.UI; // Wormix
@@ -17,6 +18,7 @@ using Content.Client.Message;
 using Content.Client.Players.PlayTimeTracking;
 using Content.Client.Sprite;
 using Content.Client.Stylesheets;
+using Content.Client.UserInterface.Systems.Bwoink;
 using Content.Client.UserInterface.Systems.Chat;
 using Content.Client.UserInterface.Systems.Guidebook;
 using Content.Shared._CorvaxGoob;
@@ -2691,6 +2693,7 @@ namespace Content.Client.Lobby.UI
                 SetProfile(profile, CharacterSlot);
 
                 IsDirty = !profile.MemberwiseEquals(oldProfile);
+                CheckImportedDuplicate(profile); // Wormix
             }
             catch (Exception exc)
             {
@@ -2699,6 +2702,30 @@ namespace Content.Client.Lobby.UI
             finally
             {
                 EndExport();
+            }
+        }
+
+        // Wormix: auto-ahelp when the imported character name duplicates an existing one
+        private void CheckImportedDuplicate(HumanoidCharacterProfile imported)
+        {
+            var prefs = _preferencesManager.Preferences;
+            var session = _playerManager.LocalSession;
+
+            if (prefs == null || session == null)
+                return;
+
+            foreach (var (slot, character) in prefs.Characters)
+            {
+                if (slot == CharacterSlot)
+                    continue;
+
+                if (!character.Name.Equals(imported.Name, StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                _entManager.System<BwoinkSystem>().Send(session.UserId,
+                    Loc.GetString("humanoid-profile-editor-import-duplicate-ahelp"), true, false);
+                UserInterfaceManager.GetUIController<AHelpUIController>().Open();
+                break;
             }
         }
 

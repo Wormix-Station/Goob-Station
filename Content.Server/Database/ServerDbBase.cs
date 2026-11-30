@@ -1785,6 +1785,29 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
         //Wormix end
 
 
+        // Обнуляет обе специализации персонажа в БД напрямую.
+        // shortcut: не трогает кэш настроек онлайн-игрока; пока он не перезайдёт, сохранение из редактора вернёт старые значения.
+        public async Task<bool> ResetCharacterSpecializations(int characterId)
+        {
+            await using var db = await GetDb();
+
+            var profile = await db.DbContext.Profile
+                .SingleOrDefaultAsync(p => p.Id == characterId);
+
+            if (profile == null)
+                return false;
+
+            if (profile.MainSpecialization == null && profile.AdditionalSpecialization == null)
+                return true;
+
+            profile.MainSpecialization = null;
+            profile.AdditionalSpecialization = null;
+
+            await db.DbContext.SaveChangesAsync();
+            return true;
+        }
+
+
         #region Job Whitelists
 
         public async Task<bool> AddJobWhitelist(Guid player, ProtoId<JobPrototype> job)
