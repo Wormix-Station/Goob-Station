@@ -30,7 +30,7 @@ public sealed class WaggingSystem : EntitySystem
         Dirty(uid, component);
     }
 
-    private void OnWaggingShutdown(EntityUid uid, WaggingComponent component, ComponentShutdown args)
+    private void OnWaggingShutdown(EntityUid uid, WaggingComponent component, ref ComponentShutdown args)
     {
         _actions.RemoveAction(uid, component.ActionEntity);
     }

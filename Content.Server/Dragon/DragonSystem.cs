@@ -135,7 +135,7 @@ public sealed partial class DragonSystem : EntitySystem
         _actions.AddAction(uid, ref component.RoarActionEntity, component.RoarAction); // Goobstation
     }
 
-    private void OnShutdown(EntityUid uid, DragonComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, DragonComponent component, ref ComponentShutdown args)
     {
         DeleteRifts(uid, false, component);
     }

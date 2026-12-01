@@ -29,7 +29,7 @@ public sealed class MindcontrolSystem : EntitySystem
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
 
-    [ValidatePrototypeId<EntityPrototype>] static EntProtoId mindRole = "MindRoleBrainwashed";
+    static EntProtoId mindRole = "MindRoleBrainwashed";
 
     public override void Initialize()
     {
@@ -44,7 +44,7 @@ public sealed class MindcontrolSystem : EntitySystem
     {
         _stun.TryUpdateParalyzeDuration(uid, TimeSpan.FromSeconds(5f)); //dont need this but, but its a still a good indicator from how Revulution and subverted silicone does it
     }
-    public void OnShutdown(EntityUid uid, MindcontrolledComponent component, ComponentShutdown arg)
+    public void OnShutdown(EntityUid uid, MindcontrolledComponent component, ref ComponentShutdown arg)
     {
         _stun.TryUpdateParalyzeDuration(uid, TimeSpan.FromSeconds(5f));
         if (_mindSystem.TryGetMind(uid, out var mindId, out _))

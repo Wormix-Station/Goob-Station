@@ -33,7 +33,7 @@ public sealed class XenomorphLarvaSystem : EntitySystem
         SubscribeLocalEvent<XenomorphLarvaComponent, LarvaBurstDoAfterEvent>(OnLarvaBurstDoAfter);
     }
 
-    private void OnShutdown(EntityUid uid, XenomorphLarvaComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, XenomorphLarvaComponent component, ref ComponentShutdown args)
     {
         if (component.Victim.HasValue)
             RemComp<XenomorphLarvaVictimComponent>(component.Victim.Value);

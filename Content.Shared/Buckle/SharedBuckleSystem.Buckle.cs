@@ -527,7 +527,12 @@ public abstract partial class SharedBuckleSystem
 
         if (buckleXform.ParentUid == strap.Owner && !Terminating(oldBuckledXform.ParentUid))
         {
-            _transform.PlaceNextTo((buckle, buckleXform), (strap.Owner, oldBuckledXform));
+            // Goobstation start
+            if (_container.IsEntityInContainer(strap))
+                _transform.PlaceNextTo((buckle, buckleXform), (strap.Owner, oldBuckledXform));
+            else
+                _transform.SetCoordinates(buckle, buckleXform, _transform.GetMoverCoordinates(strap, oldBuckledXform));
+            // Goobstation end
             buckleXform.ActivelyLerping = false;
 
             var oldBuckledToWorldRot = _transform.GetWorldRotation(strap);
