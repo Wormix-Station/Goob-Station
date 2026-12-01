@@ -12,6 +12,9 @@ using Content.Client.Message;
 using Content.Client.Playtime;
 using Content.Client.UserInterface.Systems.Chat;
 using Content.Client.Voting;
+using Content.Client._Wormix.Lobby.UI; // Wormix
+using Content.Client._Wormix.OocColor; // Wormix
+using System.Linq; // Wormix
 using Content.Goobstation.Common.ServerCurrency;
 using Content.Shared.CCVar;
 using Robust.Client;
@@ -19,6 +22,7 @@ using Robust.Client.Console;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Maths; // Wormix
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -45,6 +49,8 @@ namespace Content.Client.Lobby
         private ISawmill _sawmill = default!; // Goobstation
         private ClientGameTicker _gameTicker = default!;
         private ContentAudioSystem _contentAudioSystem = default!;
+        private OocColorClientSystem _oocColor = default!; // Wormix
+        private OocColorWindow? _oocColorWindow; // Wormix
 
         protected override Type? LinkedScreenType { get; } = typeof(LobbyGui);
         public LobbyGui? Lobby;
@@ -62,6 +68,7 @@ namespace Content.Client.Lobby
 
             var chatController = _userInterfaceManager.GetUIController<ChatUIController>();
             _gameTicker = _entityManager.System<ClientGameTicker>();
+            _oocColor = _entityManager.System<OocColorClientSystem>(); // Wormix
             _contentAudioSystem = _entityManager.System<ContentAudioSystem>();
             _contentAudioSystem.LobbySoundtrackChanged += UpdateLobbySoundtrackInfo;
             _sawmill = Logger.GetSawmill("lobby");
@@ -87,6 +94,9 @@ namespace Content.Client.Lobby
             //Lobby.CharacterPreview.PatronPerks.OnPressed += OnPatronPerksPressed; CorvaxGoob-Coins
             Lobby.ReadyButton.OnPressed += OnReadyPressed;
             Lobby.ReadyButton.OnToggled += OnReadyToggled;
+            Lobby.OocColorButton.OnPressed += OnOocColorPressed; // Wormix
+            _oocColor.Updated += UpdateOocColorUi; // Wormix
+            _oocColor.Request(); // Wormix
 
             _gameTicker.InfoBlobUpdated += UpdateLobbyUi;
             _gameTicker.LobbyStatusUpdated += LobbyStatusUpdated;
@@ -111,6 +121,11 @@ namespace Content.Client.Lobby
             //Lobby.CharacterPreview.PatronPerks.OnPressed -= OnPatronPerksPressed; CorvaxGoob-Coins
             Lobby!.ReadyButton.OnPressed -= OnReadyPressed;
             Lobby!.ReadyButton.OnToggled -= OnReadyToggled;
+            Lobby!.OocColorButton.OnPressed -= OnOocColorPressed; // Wormix
+            _oocColor.Updated -= UpdateOocColorUi; // Wormix
+
+            _oocColorWindow?.Close(); // Wormix
+            _oocColorWindow = null; // Wormix
 
             Lobby = null;
         }
@@ -127,6 +142,43 @@ namespace Content.Client.Lobby
             Lobby?.SwitchState(LobbyGui.LobbyGuiState.CharacterSetup);
             lateJoin?.Close(); // Wormix
         }
+
+        // Wormix start
+        private void OnOocColorPressed(BaseButton.ButtonEventArgs args)
+        {
+            if (_oocColorWindow == null)
+            {
+                _oocColorWindow = new OocColorWindow(_oocColor);
+                _oocColorWindow.OnClose += () => _oocColorWindow = null;
+            }
+
+            _oocColor.Request();
+            _oocColorWindow.OpenCentered();
+        }
+        // Wormix end
+
+        // Wormix start
+        private void UpdateOocColorUi()
+        {
+            if (Lobby == null)
+                return;
+
+            string? name = null;
+            Color? color = null;
+
+            if (_oocColor.SelectedColor is { } hex)
+            {
+                color = Color.FromHex(hex);
+                name = _oocColor.Rewards?.FirstOrDefault(r =>
+                    string.Equals(r.Color, hex, StringComparison.OrdinalIgnoreCase)) is { } reward
+                    ? Loc.GetString(reward.Name)
+                    : null;
+            }
+
+            Lobby.OocColorLabel.Text = name ?? Loc.GetString("ui-lobby-ooc-color-none");
+            Lobby.OocColorGhost.ModulateSelfOverride = color;
+        }
+        // Wormix end
 
         /* CorvaxGoob-Coins-start
         private void OnPatronPerksPressed(BaseButton.ButtonEventArgs obj)

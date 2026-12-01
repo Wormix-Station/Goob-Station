@@ -96,6 +96,18 @@ namespace Content.Shared.Ghost
             SetCanReturnToBody((component.Owner, component), value);
         }
 
+        /// <summary>
+        /// Wormix: sets the ghost's color (used for the personal OOC color).
+        /// </summary>
+        public void SetColor(Entity<GhostComponent?> entity, Color value)
+        {
+            if (!Resolve(entity, ref entity.Comp))
+                return;
+
+            entity.Comp.Color = value;
+            Dirty(entity);
+        }
+
 
         /// <summary>
         /// Sets whether the ghost is allowed to interact with other entities.
