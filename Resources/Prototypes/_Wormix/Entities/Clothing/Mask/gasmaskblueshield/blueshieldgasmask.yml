@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Adapted and modified by nick.nevazhnikov for Blueshield Officer
+
+- type: entity
+  parent: ClothingMaskGasSyndicate
+  id: ClothingMaskGasBlueshield
+  name: боевой противогаз офицера Синего Щита
+  description: Плотно прилегающий тактический противогаз. Является собственностью Корпуса «Синий Щит».
+  components:
+  - type: Contraband
+    severity: Restricted
+    allowedDepartments: [ CentralCommand ]
+    allowedJobs: [ BlueshieldOfficer ]
+  - type: Sprite
+    sprite: _Wormix/Clothing/Mask/gasblueshield.rsi
+  - type: Clothing
+    sprite: _Wormix/Clothing/Mask/gasblueshield.rsi
