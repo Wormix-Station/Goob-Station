@@ -42,8 +42,7 @@ namespace Content.Server.Administration.Commands
                 if (string.IsNullOrEmpty(colorArg))
                     return;
 
-                var color = Color.TryFromHex(colorArg);
-                if (!color.HasValue)
+                if (!Color.TryFromHex(colorArg, out var color))
                 {
                     shell.WriteError(Loc.GetString("shell-invalid-color-hex"));
                     return;
@@ -51,16 +50,15 @@ namespace Content.Server.Administration.Commands
 
 
                 // Save the DB
-                await _dbManager.SaveAdminOOCColorAsync(user.UserId, color.Value);
+                await _dbManager.SaveAdminOOCColorAsync(user.UserId, color);
                 // Update the cached preference
                 var prefs = _preferenceManager.GetPreferences(user.UserId);
-                prefs.AdminOOCColor = color.Value;
+                prefs.AdminOOCColor = color;
 
                 return;
             }
 
             shell.WriteError(Loc.GetString("shell-cannot-run-command-from-server"));
-
         }
 
 

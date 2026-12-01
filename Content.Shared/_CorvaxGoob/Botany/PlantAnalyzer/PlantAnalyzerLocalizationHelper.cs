@@ -28,7 +28,7 @@ public sealed class PlantAnalyzerLocalizationHelper : EntitySystem
         return ContentLocalizationManager.FormatListLocalized(gasesLoc, "plant-analyzer-and");
     }
 
-    public string ChemicalsToLocalizedStrings(List<string> ids)
+    public string ChemicalsToLocalizedStrings(List<ProtoId<ReagentPrototype>> ids)
     {
         if (ids.Count == 0)
             return "";

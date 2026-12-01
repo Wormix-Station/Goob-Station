@@ -9,18 +9,13 @@ using Robust.Shared.Serialization;
 namespace Content.Goobstation.Shared.Blob;
 
 #region BlobChemTypedStorage
-[DataDefinition, Serializable, NetSerializable]
+[Serializable, NetSerializable]
 public abstract partial class BlobChemTypedStorage<T> : IEnumerable
 {
-    [DataField]
     public virtual T BlazingOil { get; set; } = default!;
-    [DataField]
     public virtual T ReactiveSpines { get; set; }= default!;
-    [DataField]
     public virtual T RegenerativeMateria { get; set; }= default!;
-    [DataField]
     public virtual T ExplosiveLattice { get; set; }= default!;
-    [DataField]
     public virtual T ElectromagneticWeb { get; set; }= default!;
 
     // Indexer to access fields via BlobChemType enumeration

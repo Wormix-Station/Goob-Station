@@ -6,11 +6,6 @@ using Robust.Shared.Serialization.Markdown;
 using Robust.Shared.Serialization.Markdown.Mapping;
 using Robust.Shared.Serialization.Markdown.Sequence;
 using Robust.Shared.Serialization.Markdown.Value;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Dictionary;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.List;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Set;
 
 namespace Content.Server.Corvax.GuideGenerator;
 
@@ -33,7 +28,7 @@ public static class FieldStoreId
             if (!mapping.TryGet(tag, out var node))
                 continue;
 
-            ExtractIdsFromNode(field.FieldType, node, outIds, attr.CustomTypeSerializer);
+            ExtractIdsFromNode(field.FieldType, node, outIds);
         }
 
         foreach (var prop in prototypeType.GetProperties(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic))
@@ -46,17 +41,18 @@ public static class FieldStoreId
             if (!mapping.TryGet(tag, out var node))
                 continue;
 
-            ExtractIdsFromNode(prop.PropertyType, node, outIds, attr.CustomTypeSerializer);
+            ExtractIdsFromNode(prop.PropertyType, node, outIds);
         }
     }
 
-    public static void ExtractIdsFromNode(Type memberType, DataNode node, HashSet<string> outIds, Type? customTypeSerializer = null)
+    public static void ExtractIdsFromNode(Type memberType, DataNode node, HashSet<string> outIds)
     {
         var underlying = ResolveConcreteType(Nullable.GetUnderlyingType(memberType) ?? memberType, node);
 
-        if (TryGetEntityPrototypeSerializerKind(customTypeSerializer, out var serializerKind))
+        if (IsEntityProtoIdType(underlying))
         {
-            ExtractIdsFromCustomSerializer(serializerKind, node, outIds, underlying);
+            if (node is ValueDataNode v && !string.IsNullOrWhiteSpace(v.Value))
+                outIds.Add(v.Value);
             return;
         }
 
@@ -142,114 +138,10 @@ public static class FieldStoreId
         DictionaryValue
     }
 
-    private static bool TryGetEntityPrototypeSerializerKind(Type? serializerType, out EntityPrototypeSerializerKind kind)
+    private static bool IsEntityProtoIdType(Type t)
     {
-        kind = default;
-        if (serializerType == null || !serializerType.IsGenericType)
-            return false;
-
-        var def = serializerType.GetGenericTypeDefinition();
-        var args = serializerType.GetGenericArguments();
-
-        if ((def == typeof(PrototypeIdSerializer<>) || def == typeof(AbstractPrototypeIdSerializer<>)) &&
-            args[0] == typeof(EntityPrototype))
-        {
-            kind = EntityPrototypeSerializerKind.Single;
-            return true;
-        }
-
-        if ((def == typeof(PrototypeIdListSerializer<>) || def == typeof(AbstractPrototypeIdListSerializer<>)
-             || def == typeof(PrototypeIdHashSetSerializer<>) || def == typeof(AbstractPrototypeIdHashSetSerializer<>)
-             || def == typeof(PrototypeIdArraySerializer<>) || def == typeof(AbstractPrototypeIdArraySerializer<>)) &&
-            args[0] == typeof(EntityPrototype))
-        {
-            kind = EntityPrototypeSerializerKind.Sequence;
-            return true;
-        }
-
-        if ((def == typeof(PrototypeIdDictionarySerializer<,>) || def == typeof(AbstractPrototypeIdDictionarySerializer<,>)) &&
-            args[1] == typeof(EntityPrototype))
-        {
-            kind = EntityPrototypeSerializerKind.DictionaryKey;
-            return true;
-        }
-
-        if ((def == typeof(PrototypeIdValueDictionarySerializer<,>) || def == typeof(AbstractPrototypeIdValueDictionarySerializer<,>)) &&
-            args[1] == typeof(EntityPrototype))
-        {
-            kind = EntityPrototypeSerializerKind.DictionaryValue;
-            return true;
-        }
-
-        return false;
-    }
-
-    private static void ExtractIdsFromCustomSerializer(EntityPrototypeSerializerKind kind, DataNode node, HashSet<string> outIds, Type declaredType)
-    {
-        switch (kind)
-        {
-            case EntityPrototypeSerializerKind.Single:
-                ExtractIdFromNode(node, outIds);
-                return;
-            case EntityPrototypeSerializerKind.Sequence:
-                if (node is SequenceDataNode seq)
-                {
-                    foreach (var child in seq.Sequence)
-                    {
-                        ExtractIdFromNode(child, outIds);
-                    }
-                }
-                return;
-            case EntityPrototypeSerializerKind.DictionaryKey:
-            {
-                if (node is MappingDataNode mapKeys)
-                {
-                    foreach (var key in mapKeys.Keys)
-                    {
-                        if (!string.IsNullOrWhiteSpace(key))
-                            outIds.Add(key);
-                    }
-                }
-
-                if (TryGetDictionaryValueType(declaredType, out var valueType) && node is MappingDataNode mapVals)
-                {
-                    foreach (var (_, childNode) in mapVals)
-                    {
-                        ExtractIdsFromNode(valueType, childNode, outIds);
-                    }
-                }
-                return;
-            }
-            case EntityPrototypeSerializerKind.DictionaryValue:
-            {
-                if (node is MappingDataNode mapVals)
-                {
-                    foreach (var (_, child) in mapVals)
-                    {
-                        ExtractIdFromNode(child, outIds);
-                    }
-                }
-                return;
-            }
-            default:
-                return;
-        }
-    }
-
-    private static void ExtractIdFromNode(DataNode node, HashSet<string> outIds)
-    {
-        if (node is ValueDataNode v)
-        {
-            if (!string.IsNullOrWhiteSpace(v.Value))
-                outIds.Add(v.Value);
-            return;
-        }
-
-        if (node is MappingDataNode m && m.TryGet("id", out var idNode) && idNode is ValueDataNode idVal)
-        {
-            if (!string.IsNullOrWhiteSpace(idVal.Value))
-                outIds.Add(idVal.Value);
-        }
+        return t.IsGenericType && t.GetGenericTypeDefinition() == typeof(ProtoId<>) &&
+               t.GetGenericArguments()[0] == typeof(EntityPrototype);
     }
 
     private static bool IsEntProtoIdType(Type t)

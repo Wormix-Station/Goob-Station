@@ -147,7 +147,7 @@ public sealed class SurveillanceCameraSystem : SharedSurveillanceCameraSystem
         SetActive(camera, args.Powered, component);
     }
 
-    private void OnShutdown(EntityUid camera, SurveillanceCameraComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid camera, SurveillanceCameraComponent component, ref ComponentShutdown args)
     {
         Deactivate(camera, component);
     }
@@ -222,7 +222,7 @@ public sealed class SurveillanceCameraSystem : SharedSurveillanceCameraSystem
         {
             if (deviceNet.ReceiveFrequencyId != null)
             {
-                camera.AvailableNetworks.Add(deviceNet.ReceiveFrequencyId);
+                camera.AvailableNetworks.Add(deviceNet.ReceiveFrequencyId.Value);
             }
             else if (!camera.NetworkSet)
             {
