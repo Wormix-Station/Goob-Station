@@ -315,6 +315,14 @@ internal sealed partial class ChatManager : IChatManager
         }
         // CorvaxGoob-Sponsors-End
 
+        // Wormix start: personal OOC color (priority: personal > sponsor > admin)
+        if (_preferencesManager.TryGetCachedPreferences(player.UserId, out var playerPrefs) && playerPrefs.OocColor is { } personalColor)
+        {
+            wrappedMessage = Loc.GetString("chat-manager-send-ooc-patron-wrap-message-no-icon", ("patronColor", personalColor.ToHex()), ("playerName", player.Name), ("message", FormattedMessage.EscapeText(message)));
+            colorOverride = null;
+        }
+        // Wormix end
+
         //TODO: player.Name color, this will need to change the structure of the MsgChatMessage
         ChatMessageToAll(ChatChannel.OOC, message, wrappedMessage, EntityUid.Invalid, hideChat: false, recordReplay: true, colorOverride: colorOverride, author: player.UserId);
         _discordLink.SendMessage(message, player.Name, ChatChannel.OOC);

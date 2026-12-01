@@ -2,6 +2,7 @@
 
 using System.Linq;
 using Content.Server.GameTicking;
+using Content.Server.Preferences.Managers; // Wormix
 using Content.Shared.Administration;
 using Content.Shared.Ghost;
 using Content.Shared.Mind;
@@ -17,6 +18,7 @@ public sealed class AGhostCommand : LocalizedCommands
 {
     [Dependency] private readonly IEntityManager _entities = default!;
     [Dependency] private readonly ISharedPlayerManager _playerManager = default!;
+    [Dependency] private readonly IServerPreferencesManager _prefs = default!; // Wormix
 
     public override string Command => "aghost";
     public override string Help => "aghost";
@@ -118,5 +120,14 @@ public sealed class AGhostCommand : LocalizedCommands
 
         var comp = _entities.GetComponent<GhostComponent>(ghost);
         ghostSystem.SetCanReturnToBody((ghost, comp), canReturn);
+
+        // Wormix start: personal OOC color also colors the admin ghost
+        if (mind.UserId is { } aghostUserId
+            && _prefs.TryGetCachedPreferences(aghostUserId, out var aghostPrefs)
+            && aghostPrefs.OocColor is { } aghostColor)
+        {
+            ghostSystem.SetColor((ghost, comp), aghostColor);
+        }
+        // Wormix end
     }
 }
