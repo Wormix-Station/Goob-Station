@@ -1,0 +1,25 @@
+<DefaultWindow xmlns="https://spacestation14.io"
+               xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+               Title="{Loc 'ooc-color-window-title'}"
+               MinSize="300 450"
+               SetSize="300 450">
+    <BoxContainer Orientation="Vertical">
+        <controls:StripeBack>
+            <Label Text="{Loc 'ooc-color-window-title'}" HorizontalAlignment="Center" />
+        </controls:StripeBack>
+        <CheckBox Name="ShowAllCheckBox"
+                  VerticalAlignment="Center"
+                  Margin="4 2"
+                  Text="{Loc 'ooc-color-window-show-all'}" />
+        <ScrollContainer VerticalExpand="True">
+            <BoxContainer Name="RewardsBox"
+                          Orientation="Vertical"
+                          SeparationOverride="4"
+                          Margin="4" />
+        </ScrollContainer>
+        <Button Name="ClearButton"
+                Text="{Loc 'ooc-color-window-clear'}"
+                Margin="4 2"
+                HorizontalAlignment="Center" />
+    </BoxContainer>
+</DefaultWindow>

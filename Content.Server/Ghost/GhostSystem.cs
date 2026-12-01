@@ -35,6 +35,7 @@ using Content.Shared.Storage.Components;
 using Content.Shared.Tag;
 using Content.Shared.Warps;
 using Content.Shared._White.Xenomorphs.Infection;
+using Content.Server.Preferences.Managers; // Wormix
 using Robust.Server.GameObjects;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
@@ -90,6 +91,7 @@ namespace Content.Server.Ghost
         [Dependency] private readonly NameModifierSystem _nameMod = default!;
         [Dependency] private readonly GhostVisibilitySystem _ghostVisibility = default!;
         [Dependency] private readonly SharedBodySystem _bodySystem = default!; // Shitmed Change
+        [Dependency] private readonly IServerPreferencesManager _preferencesManager = default!; // Wormix
         private EntityQuery<GhostComponent> _ghostQuery;
         private EntityQuery<PhysicsComponent> _physicsQuery;
 
@@ -646,6 +648,16 @@ namespace Content.Server.Ghost
             }
 
             SetCanReturnToBody((ghost, ghostComponent), canReturn);
+
+            // Wormix start: personal OOC color also colors the ghost
+            if (mind.Comp.UserId is { } ghostUserId
+                && _preferencesManager.TryGetCachedPreferences(ghostUserId, out var ghostPrefs)
+                && ghostPrefs.OocColor is { } ghostOocColor)
+            {
+                ghostComponent.Color = ghostOocColor;
+                Dirty(ghost, ghostComponent);
+            }
+            // Wormix end
 
             if (canReturn)
                 _minds.Visit(mind.Owner, ghost, mind.Comp);

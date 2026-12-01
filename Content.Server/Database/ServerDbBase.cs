@@ -73,7 +73,7 @@ namespace Content.Server.Database
             foreach (var favorite in prefs.ConstructionFavorites)
                 constructionFavorites.Add(new ProtoId<ConstructionPrototype>(favorite));
 
-            return new PlayerPreferences(profiles, prefs.SelectedCharacterSlot, Color.FromHex(prefs.AdminOOCColor), constructionFavorites);
+            return new PlayerPreferences(profiles, prefs.SelectedCharacterSlot, Color.FromHex(prefs.AdminOOCColor), constructionFavorites, prefs.OocColor is { Length: > 0 } oocHex ? Color.FromHex(oocHex) : null);
         }
 
         public async Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index)
@@ -185,6 +185,19 @@ namespace Content.Server.Database
 
             await db.DbContext.SaveChangesAsync();
 
+        }
+
+        public async Task SaveOocColorAsync(NetUserId userId, Color? color)
+        {
+            await using var db = await GetDb();
+            // Wormix: guests without persisted preferences have no row here, nothing to save.
+            var prefs = await db.DbContext.Preference.SingleOrDefaultAsync(p => p.UserId == userId.UserId);
+            if (prefs == null)
+                return;
+
+            prefs.OocColor = color?.ToHex();
+
+            await db.DbContext.SaveChangesAsync();
         }
 
         public async Task SaveConstructionFavoritesAsync(NetUserId userId, List<ProtoId<ConstructionPrototype>> constructionFavorites)

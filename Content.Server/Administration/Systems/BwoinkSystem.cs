@@ -740,6 +740,15 @@ namespace Content.Server.Administration.Systems
             if (bwoinkParams.FromWebhook)
                 bwoinkText = $"{_config.GetCVar(GoobCVars.DiscordReplyPrefix)}{bwoinkText}";
 
+            // Wormix start: personal OOC color in ahelp — highest priority, above admin colors
+            if (!bwoinkParams.FromWebhook
+                && _preferencesManager.TryGetCachedPreferences(bwoinkParams.SenderId, out var senderPrefs)
+                && senderPrefs.OocColor is { } senderOocColor)
+            {
+                bwoinkText = $"[color={senderOocColor.ToHex()}]{adminPrefix}{bwoinkParams.SenderName}[/color]";
+            }
+            // Wormix end
+
             bwoinkText = $"{(bwoinkParams.Message.AdminOnly ? Loc.GetString("bwoink-message-admin-only") : !bwoinkParams.Message.PlaySound ? Loc.GetString("bwoink-message-silent") : "")} {bwoinkText}: {escapedText}";
 
             // If it's not an admin / admin chooses to keep the sound and message is not an admin only message, then play it.

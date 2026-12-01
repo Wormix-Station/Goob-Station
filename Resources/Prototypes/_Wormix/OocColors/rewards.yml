@@ -1,0 +1,99 @@
+# OOC color rewards. Conditions are combined with AND (all must be met).
+# Durations use the standard Robust TimeSpan format (e.g. "50m", "100h").
+
+- type: oocColorReward
+  id: OocColorHost
+  name: ooc-color-reward-host
+  color: "#71368a"
+  conditions:
+  - !type:OocColorAdminRole
+    roles:
+    - Хост
+
+- type: oocColorReward
+  id: OocColorWarden
+  name: ooc-color-reward-warden
+  color: "#3c6ca3"
+  conditions:
+  - !type:OocColorAdminRole
+    roles:
+    - Смотритель
+
+- type: oocColorReward
+  id: OocColorModerator
+  name: ooc-color-reward-moderator
+  color: "#5d93d1"
+  conditions:
+  - !type:OocColorAdminRole
+    roles:
+    - Модератор
+    - "Ивентер | Модератор"
+    - "Мл Ивентер | Модератор"
+
+- type: oocColorReward
+  id: OocColorJuniorModerator
+  name: ooc-color-reward-junior-moderator
+  color: "#93bfe6"
+  conditions:
+  - !type:OocColorAdminRole
+    roles:
+    - Мл Модератор
+    - "Ивентер | Мл Модератор"
+    - "Мл Ивентер | Мл Модератор"
+
+- type: oocColorReward
+  id: OocColorEventer
+  name: ooc-color-reward-eventer
+  color: "#9f58fd"
+  conditions:
+  - !type:OocColorAdminRole
+    roles:
+    - Ивентер
+    - "Ивентер | Модератор"
+    - "Ивентер | Мл Модератор"
+
+- type: oocColorReward
+  id: OocColorJuniorEventer
+  name: ooc-color-reward-junior-eventer
+  color: "#b474fd"
+  conditions:
+  - !type:OocColorAdminRole
+    roles:
+    - Мл Ивентер
+    - "Мл Ивентер | Модератор"
+    - "Мл Ивентер | Мл Модератор"
+
+- type: oocColorReward
+  id: OocColorDeveloper
+  name: ooc-color-reward-developer
+  color: "#84b03d"
+  conditions:
+  - !type:OocColorAdminRole
+    roles:
+    - Разработчик
+
+- type: oocColorReward
+  id: OocColorVeteran
+  name: ooc-color-reward-veteran
+  color: "#269935"
+  conditions:
+  - !type:OocColorTotalHours
+    hours: 2400h
+
+- type: oocColorReward
+  id: OocColorLinked
+  name: ooc-color-reward-linked
+  color: "#2ecc71"
+  conditions:
+  - !type:OocColorDiscordLinked
+
+- type: oocColorReward
+  id: OocColorSupporter
+  name: ooc-color-reward-supporter
+  color: "#f1c40f"
+  conditions:
+  - !type:OocColorNicknameList
+    names:
+    - CATOLODON
+    - sablerti
+    - Halo_Shifter
