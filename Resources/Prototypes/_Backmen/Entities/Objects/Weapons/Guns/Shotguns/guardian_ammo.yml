@@ -70,7 +70,7 @@
   - type: ProjectileSpread
     proto: PelletShotgunIncendiary
     count: 10
-    spread: 11
+    spread: 10
 
 - type: entity
   id: BoxShellGuardianIncendiary
