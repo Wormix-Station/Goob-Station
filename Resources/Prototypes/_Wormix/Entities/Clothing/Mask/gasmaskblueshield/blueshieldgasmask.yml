@@ -15,3 +15,12 @@
     sprite: _Wormix/Clothing/Mask/gasblueshield.rsi
   - type: Clothing
     sprite: _Wormix/Clothing/Mask/gasblueshield.rsi
+  - type: Armor
+    coverage:
+    - Head
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.8
+        Heat: 0.7
