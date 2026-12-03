@@ -1,0 +1,69 @@
+- type: entity
+  name: UTAP Mark 1
+  parent: BaseWeaponRifle
+  id: WeaponRifleUTAPM1
+  suffix: Автомат
+  description: Штурмовая винтовка 30-го калибра с повышенной пробивной способностью, состоит на вооружении офицеров "Синего Щита".
+  components:
+  - type: Contraband
+    severity: Restricted
+    allowedDepartments: [ CentralCommand ]
+    allowedJobs: [ BlueshieldOfficer ]
+  - type: Sprite
+    sprite: _Backmen/Objects/Weapons/Gunsx64/Rifles/utap-mark1/big.rsi
+    scale: 0.9, 0.9
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _Backmen/Objects/Weapons/Gunsx64/Rifles/utap-mark1/tiny.rsi
+  - type: Item
+    size: Large
+    sprite: _Backmen/Objects/Weapons/Gunsx64/Rifles/utap-mark1/tiny.rsi
+  - type: GunWieldBonus
+    minAngle: -14
+    maxAngle: -10
+    angleIncrease: -4
+  - type: Gun
+    fireRate: 5.5
+    angleDecay: 55
+    angleIncrease: 6
+    cameraRecoilScalar: 5
+    minAngle: 15
+    maxAngle: 34
+    soundGunshot:
+      path: /Audio/_Backmen/Guns64/Snipers/garand.ogg
+      priority: 2
+  - type: ChamberMagazineAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/ltrifle_cock.ogg
+    boltClosed: true
+    autoCycle: true
+    canRack: true
+    gun_magazine:
+      name: Magazine
+      startingItem: MagazineLightRifle
+      insertSound: /Audio/_Backmen/Guns64/Rifles/m4ra_reload.ogg
+      ejectSound: /Audio/_Backmen/Guns64/Rifles/m4ra_unload.ogg
+      priority: 2
+      whitelist:
+        tags:
+          - MagazineLightRifle
+    gun_chamber:
+      name: Chamber
+      startingItem: CartridgeLightRifle
+      priority: 1
+      whitelist:
+        tags:
+          - CartridgeLightRifle
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: Wieldable
+    heldPrefix: wielded
+  - type: UseDelay
+    delay: 0.4

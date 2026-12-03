@@ -1,0 +1,49 @@
+- type: entity
+  name: Guardian-17
+  parent: BaseWeaponShotgun
+  id: WeaponShotgunGuardian
+  suffix: Дробовик
+  description: Тяжелый самозарядный дробовик 10-го калибра. Корпус выполнен из композитных сплавов для компенсации высокой отдачи. Состоит на вооружении офицеров "Синего Щита".
+  components:
+  - type: Contraband
+    severity: Restricted
+    allowedDepartments: [ CentralCommand ]
+    allowedJobs: [ BlueshieldOfficer ]
+  - type: Sprite
+    sprite: _Backmen/Objects/Weapons/Gunsx64/Shotguns/guard-17/big.rsi
+    scale: 0.8, 0.8
+  - type: Item
+    size: Large
+    sprite: _Backmen/Objects/Weapons/Gunsx64/Shotguns/guard-17/tiny.rsi
+  - type: Clothing
+    sprite: _Backmen/Objects/Weapons/Gunsx64/Shotguns/guard-17/tiny.rsi
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - ShellGuardian
+    proto: ShellShotgunGuardian
+    capacity: 12
+    cycleable: true
+    soundEmpty:
+      path: /Audio/_Backmen/Guns64/Shotgun/v51_empty.ogg
+  - type: Wieldable
+    heldPrefix: wielded
+    unwieldOnUse: false
+  - type: GunRequiresWield
+  - type: Gun
+    fireRate: 1.6
+    cameraRecoilScalar: 3
+    minAngle: 8
+    maxAngle: 18
+    angleIncrease: 8
+    angleDecay: 40
+    soundGunshot:
+      collection: GuardianShot
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Blunt: 15
+        Structural: 20
+    soundHit:
+      collection: MetalThud
