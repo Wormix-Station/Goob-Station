@@ -32,12 +32,14 @@ public sealed class BeforeEmoteEvent(EntityUid source, EmotePrototype emote)
 /// Use it to play sound, change sprite or something else.
 /// </summary>
 [ByRefEvent]
-public record struct EmoteEvent(EmotePrototype Emote)
+public record struct EmoteEvent(EmotePrototype Emote, bool Voluntary) // Goob - emotespam
 {
     /// <summary>
     /// The used emote.
     /// </summary>
     public EmotePrototype Emote = Emote;
+
+    public bool Voluntary = Voluntary; // Goob - emotespam
 
     /// <summary>
     /// If this message has already been "handled" by a previous system.

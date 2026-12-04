@@ -1,26 +1,4 @@
 # Лисий хвост
-- type: marking
-  id: ADTFoxTail
-  bodyPart: Tail
-  markingCategory: Tail
-  #speciesRestriction: [Human, Felinid]
-  #sponsorOnly: false # AdventureTime-Sponsors
-  coloring:
-    default:
-      type:
-        !type:CategoryColoring
-          category: Hair
-      fallbackTypes:
-        - !type:CategoryColoring
-          category: FacialHair
-        - !type:SkinColoring
-  sprites:
-  - sprite: _ADT/Mobs/Customization/Human/fox_parts.rsi
-    state: tail_fox_wag_stripes_prime # AdventureTime-Sponsors
-  - sprite: _ADT/Mobs/Customization/Human/fox_parts.rsi
-    state: tail_fox_wag_stripes_second # AdventureTime-Sponsors
-  - sprite: _ADT/Mobs/Customization/Human/fox_parts.rsi
-    state: tail_fox_wag_stripes_third # AdventureTime-Sponsors
 
 - type: marking
   id: ADTMilkyTail

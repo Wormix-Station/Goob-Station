@@ -13,6 +13,7 @@ using Content.Shared.CCVar;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
+using Content.Shared.Damage.Systems; // Wormix EDIT: DamageableSystem
 using Content.Shared.Humanoid;
 using Content.Shared.Database;
 using Content.Shared.Silicons.Borgs.Components;
@@ -518,7 +519,8 @@ namespace Content.Server.Ghost
             foreach (var antagonist in EntityQuery<GlobalAntagonistComponent>())
             {
                 var entity = antagonist.Owner;
-                var prototype = _prototypeManager.Index<AntagonistPrototype>(antagonist.AntagonistPrototype ?? "globalAntagonistUnknown");
+                var antagId = antagonist.AntagonistPrototype.Id ?? "globalAntagonistUnknown";
+                var prototype = _prototypeManager.Index<AntagonistPrototype>(antagId);
 
                 var warp = new GhostWarpGlobalAntagonist(
                     GetNetEntity(entity),

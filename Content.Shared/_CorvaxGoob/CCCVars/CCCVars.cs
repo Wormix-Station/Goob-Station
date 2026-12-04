@@ -124,7 +124,7 @@ public sealed class CCCVars
     /// Will skills be applied to players.
     /// </summary>
     public static readonly CVarDef<bool> SkillsEnabled =
-        CVarDef.Create("skills.enabled", false, CVar.SERVERONLY);
+        CVarDef.Create("skills.enabled", false, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
     /// Show MRP-designated jobs in the lobby and late join.
@@ -176,4 +176,28 @@ public sealed class CCCVars
     /// </summary>
     public static readonly CVarDef<float> GhostGoLobbyDeathTimeMinutes =
         CVarDef.Create("ghost.go_lobby.death_time", 15f, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Использовать старый интерфейс лобби. // CorvaxGoob-SwitchLobby
+    /// </summary>
+    public static readonly CVarDef<bool> OldLobby =
+        CVarDef.Create("ccvilka.old_lobby", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Интервал (сек) между отправками грязных декальных чанков. // CorvaxGoob-DecalSendInterval
+    /// </summary>
+    public static readonly CVarDef<float> DecalSendInterval =
+        CVarDef.Create("decal.send_interval", 0.2f, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Максимальный сжатый размер записи реплея (МБ) до сплита. // CorvaxGoob-ReplaySplitter
+    /// </summary>
+    public static readonly CVarDef<long> SplitCompressedSize =
+        CVarDef.Create("replay.split_compressed_size", 500L, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Максимальный несжатый размер записи реплея (МБ) до сплита. // CorvaxGoob-ReplaySplitter
+    /// </summary>
+    public static readonly CVarDef<long> SplitUncompressedSize =
+        CVarDef.Create("replay.split_uncompressed_size", 2000L, CVar.SERVERONLY);
 }

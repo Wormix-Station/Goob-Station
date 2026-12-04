@@ -45,6 +45,7 @@ namespace Content.Client.Info
 
             AddInfoButton("rmc-ui-patreon", CCVars.InfoLinksPatreon);
 
+            /* CorvaxGoob-Coins-start
             var linkAccount = UserInterfaceManager.GetUIController<LinkAccountUIController>();
             var linkAccountButton = new Button
             {
@@ -52,6 +53,7 @@ namespace Content.Client.Info
             };
             linkAccountButton.OnPressed += _ => linkAccount.ToggleWindow();
             buttons.AddChild(linkAccountButton);
+            CorvaxGoob-Coins-end */
 
             var guidebookController = UserInterfaceManager.GetUIController<GuidebookUIController>();
             var guidebookButton = new Button() { Text = Loc.GetString("server-info-guidebook-button") };

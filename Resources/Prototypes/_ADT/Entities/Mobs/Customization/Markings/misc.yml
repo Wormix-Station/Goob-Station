@@ -1,4 +1,5 @@
 ## Аргументации конечностей
+
 - type: marking
   id: AugmentsAugArmRight
   bodyPart: RArm
@@ -81,6 +82,7 @@
       state: l_augfoot
 
 ## Робо тело
+
 - type: marking
   id: AugmentsRoboticArmRight
   bodyPart: RArm
@@ -163,30 +165,6 @@
       state: l_robofoot
 
 ## Всякое челюсти, лицо
-- type: marking
-  id: Malstrem
-  bodyPart: Eyes
-  markingCategory: Head
-  #sponsorOnly: true # Wormix edit
-  coloring:
-    default:
-      type: !type:EyeColoring
-        negative: true
-  sprites:
-    - sprite: _ADT/Mobs/Customization/augments/headaugs.rsi
-      state: malstrem
-
-- type: marking
-  id: Beholder
-  bodyPart: Eyes
-  markingCategory: Head
-  coloring:
-    default:
-      type: !type:EyeColoring
-        negative: true
-  sprites:
-    - sprite: _ADT/Mobs/Customization/augments/headaugs.rsi
-      state: beholder
 
 - type: marking
   id: Terminator

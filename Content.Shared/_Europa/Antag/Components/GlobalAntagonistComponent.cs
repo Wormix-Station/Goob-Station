@@ -1,11 +1,12 @@
-﻿using Robust.Shared.GameStates;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
+using Robust.Shared.GameObjects;
+using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Europa.Antag;
 
 [RegisterComponent, NetworkedComponent]
 public sealed partial class GlobalAntagonistComponent : Component
 {
-    [DataField(required: true, customTypeSerializer: typeof(PrototypeIdSerializer<AntagonistPrototype>))]
-    public string? AntagonistPrototype;
+    [DataField(required: true)]
+    public ProtoId<AntagonistPrototype> AntagonistPrototype = default!;
 }

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Goobstation.Common.Actions;
 using Content.Goobstation.Common.Bloodstream;
-using Content.Shared.FixedPoint;
+using Content.Shared.FixedPoint; // Wormix EDIT - Maths rebranded to Content.Common
 using Content.Goobstation.Shared.Emoting;
 using Content.Goobstation.Shared.Teleportation.Systems;
 using Content.Goobstation.Shared.Religion;
@@ -708,9 +708,9 @@ public sealed class SpellsSystem : SharedSpellsSystem
 
             Stun.KnockdownOrStun(target, stunTime, true);
 
-            if (!fart.Buttless)
+            if (!fart.SuperFarted)
             {
-                fart.Inhaled = true;
+                fart.FartInhale = true;
                 _chat.TryEmoteWithChat(target, "FartSuper", ignoreActionBlocker: true, forceEmote: true);
             }
             else

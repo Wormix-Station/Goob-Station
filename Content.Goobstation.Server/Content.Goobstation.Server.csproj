@@ -17,6 +17,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <ItemGroup>
     <PackageReference Include="JetBrains.Annotations" PrivateAssets="All" />
     <PackageReference Include="NWaves" />
+    <PackageReference Include="Concentus" />
   </ItemGroup>
 
   <Import Project="..\RobustToolbox\Imports\Shared.props" />
@@ -26,6 +27,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Content.Goobstation.Maths\Content.Goobstation.Maths.csproj" /> <!-- Wormix -->
     <ProjectReference Include="..\Content.Goobstation.Shared\Content.Goobstation.Shared.csproj" />
     <ProjectReference Include="..\Content.Server\Content.Server.csproj" />
   </ItemGroup>

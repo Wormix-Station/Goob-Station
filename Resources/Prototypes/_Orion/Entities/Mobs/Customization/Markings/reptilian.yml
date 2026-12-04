@@ -1,32 +1,4 @@
 # TAIL
-- type: marking
-  id: WesternDragonTail
-  bodyPart: Tail
-  markingCategory: Tail
-  #speciesRestriction: [Reptilian]
-  sprites:
-    - sprite: _Orion/Mobs/Customization/reptilian_64x32.rsi
-      state: western_dragon
-    - sprite: _Orion/Mobs/Customization/reptilian_64x32.rsi
-      state: western_dragon_overlay
-
-- type: marking
-  id: KangarooTail
-  bodyPart: Tail
-  markingCategory: Tail
-  #speciesRestriction: [Reptilian]
-  sprites:
-    - sprite: _Orion/Mobs/Customization/reptilian_64x32.rsi
-      state: kangaroo
-
-- type: marking
-  id: TailSnakeAnimated
-  bodyPart: Tail
-  markingCategory: Tail
-  #speciesRestriction: []
-  sprites:
-    - sprite: _Orion/Mobs/Customization/tails32x32.rsi
-      state: snake_wagging
 
 - type: marking
   id: TailSnakeStripe
@@ -60,17 +32,6 @@
       state: snake_stripe_alt
     - sprite: _Orion/Mobs/Customization/tails32x32.rsi
       state: snake_stripe_alt_secondary
-
-- type: marking
-  id: TailSnakeStripeAltAnimated
-  bodyPart: Tail
-  markingCategory: Tail
-  #speciesRestriction: []
-  sprites:
-    - sprite: _Orion/Mobs/Customization/tails32x32.rsi
-      state: snake_stripe_alt_wagging
-    - sprite: _Orion/Mobs/Customization/tails32x32.rsi
-      state: snake_stripe_alt_secondary_wagging
 
 - type: marking
   id: TailSnakeDual

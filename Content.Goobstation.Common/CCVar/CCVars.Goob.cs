@@ -467,6 +467,9 @@ public sealed partial class GoobCVars
     public static readonly CVarDef<bool> VoiceChatEnabled =
         CVarDef.Create("voice.enabled", false, CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE, "Whether proximity voice chat is enabled.");
 
+    public static readonly CVarDef<int> VoiceChatPort =
+        CVarDef.Create("voice.vc_server_port", 1213, CVar.SERVER | CVar.REPLICATED, "Port for the voice chat server.");
+
     public static readonly CVarDef<float> VoiceChatRange =
         CVarDef.Create("voice.range", 10f, CVar.SERVER | CVar.REPLICATED, "Distance in tiles at which voice chat fades out completely.");
 
@@ -532,6 +535,18 @@ public sealed partial class GoobCVars
 
     public static readonly CVarDef<bool> VoiceChatHearSelf =
         CVarDef.Create("voice.hear_self", false, CVar.CLIENTONLY | CVar.ARCHIVE, "Play your own voice back to you in game.");
+
+    public static readonly CVarDef<float> VoiceChatBufferTargetMultiplier =
+        CVarDef.Create("voice.buffer_target_multiplier", 2f, CVar.CLIENTONLY | CVar.ARCHIVE, "Adaptive buffer target multiplier for jitter tolerance.");
+
+    public static readonly CVarDef<int> VoiceChatMinBufferSize =
+        CVarDef.Create("voice.min_buffer_size", 50, CVar.CLIENTONLY | CVar.ARCHIVE, "Minimum packets queued before playback starts.");
+
+    public static readonly CVarDef<int> VoiceChatMaxBufferSize =
+        CVarDef.Create("voice.max_buffer_size", 200, CVar.CLIENTONLY | CVar.ARCHIVE, "Maximum packets queued before packets are dropped.");
+
+    public static readonly CVarDef<bool> VoiceChatDebugLogging =
+        CVarDef.Create("voice.debug_logging", false, CVar.CLIENTONLY | CVar.ARCHIVE, "Verbose voice chat buffer logging.");
 
     #endregion
 
@@ -813,6 +828,16 @@ public sealed partial class GoobCVars
     /// </summary>
     public static readonly CVarDef<float> GunLagCompRange =
         CVarDef.Create("gun.lag_comp_range", 0.6f, CVar.SERVER | CVar.SERVERONLY);
+
+    #endregion
+
+    #region Patron Support
+
+    public static readonly CVarDef<string> PatronSupportLastShown =
+        CVarDef.Create("patron.support_last_shown", "", CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<int> PatronAskSupport =
+        CVarDef.Create("patron.ask_support", 7, CVar.REPLICATED | CVar.SERVER);
 
     #endregion
 }

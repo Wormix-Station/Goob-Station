@@ -44,16 +44,7 @@ public sealed class LinkAccountManager : IPostInjectInit
         cancel.ThrowIfCancellationRequested();
 
         var tier = patron?.Tier;
-        var sharedTier = tier == null
-            ? null
-            : new SharedRMCPatronTier(
-                tier.ShowOnCredits,
-                tier.GhostColor,
-                tier.LobbyMessage,
-                tier.RoundEndShoutout,
-                tier.Name,
-                tier.Icon
-            );
+        var sharedTier = tier == null ? null : GetSharedTier(tier.Id); // Goob - patron tier prototypes
 
         SharedRMCLobbyMessage? lobbyMessage = null;
         if (patron?.LobbyMessage is { Message.Length: > 0 } patronMsg)
@@ -170,6 +161,42 @@ public sealed class LinkAccountManager : IPostInjectInit
         }
     }
 
+    // Goob start
+    private SharedRMCPatronTier? GetSharedTier(int databaseId)
+    {
+        if (_prototypes.GetPatronTierByDatabaseId(databaseId) is not { } proto)
+            return null;
+
+        return GetSharedTier(proto);
+    }
+
+    private static SharedRMCPatronTier GetSharedTier(PatronTierPrototype proto)
+    {
+        return new SharedRMCPatronTier(
+            proto.ID,
+            proto.ShowOnCredits,
+            proto.GhostColor,
+            proto.LobbyMessage,
+            proto.RoundEndShoutout,
+            Loc.GetString(proto.Name),
+            proto.Icon?.Id
+        );
+    }
+
+    private Task SyncTiers()
+    {
+        // shortcut: fork DB layer has no SyncPatronTiers; prototype tiers are read directly via GetPatronTierByDatabaseId
+        _tiersSynced = true;
+        return Task.CompletedTask;
+    }
+
+    private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
+    {
+        if (args.WasModified<PatronTierPrototype>())
+            _tiersSynced = false;
+    }
+    // Goob end
+
     public async Task RefreshAllPatrons()
     {
         if (!_tiersSynced) // Goob
@@ -192,16 +219,14 @@ public sealed class LinkAccountManager : IPostInjectInit
             _allPatrons.Add(new SharedRMCPatron(patron.Player.LastSeenUserName, tier.ID));
         }
 
-        foreach (var (message, user, tierId) in messages)
+        foreach (var (message, user) in messages)
         {
-            if (_prototypes.GetPatronTierByDatabaseId(tierId) is { LobbyMessage: true })
-                _lobbyMessages.Add((message, user));
+            _lobbyMessages.Add((message, user));
         }
 
-        foreach (var (name, tierId) in shoutouts)
+        foreach (var name in shoutouts)
         {
-            if (_prototypes.GetPatronTierByDatabaseId(tierId) is { RoundEndShoutout: true })
-                _shoutouts.Add(name);
+            _shoutouts.Add(name);
         }
         // Goob end
 

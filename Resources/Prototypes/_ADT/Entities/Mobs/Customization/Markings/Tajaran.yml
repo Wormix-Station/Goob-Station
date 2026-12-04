@@ -1,4 +1,5 @@
 #Живот.
+
 - type: marking
   id: Belly1
   bodyPart: Chest
@@ -207,6 +208,7 @@
       state: mane_head
 
 #Наложение.
+
 - type: marking
   id: BodyStripes
   bodyPart: Chest
@@ -309,6 +311,7 @@
       state: gradient_RLeg
 
 #Хвосты.
+
 - type: marking
   id: TailWingler3
   bodyPart: Tail
@@ -394,6 +397,7 @@
       state: tail_m
 
 #Хвосты Animated
+
 - type: marking
   id: TailFluffyAnimated
   bodyPart: Tail
@@ -415,6 +419,7 @@
 #Голова.
 
 ##Голова (верх)
+
 - type: marking
   id: Head1
   bodyPart: Head
@@ -644,24 +649,6 @@
       state: scar_down
 
 - type: marking
-  id: HeadScarLeft
-  bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
-  sprites:
-    - sprite: _ADT/Mobs/Customization/Tajaran/tajaran_head.rsi #Спрайты от moroz_3
-      state: scar_left
-
-- type: marking
-  id: HeadScarRight
-  bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
-  sprites:
-    - sprite: _ADT/Mobs/Customization/Tajaran/tajaran_head.rsi #Спрайты от moroz_3
-      state: scar_right
-
-- type: marking
   id: HeadSpot
   bodyPart: Head
   markingCategory: Head
@@ -843,6 +830,7 @@
   shader: unshaded
 
 #Морда.
+
 - type: marking
   id: Head4
   bodyPart: Head
@@ -862,6 +850,7 @@
       state: muzzle
 
 #Волосы.
+
 - type: marking
   id: Hair1
   bodyPart: Hair
@@ -1043,6 +1032,7 @@
       state: braid_smooth
 
 #Бороды. (которые, как бы, лицевая раст-сть)
+
 - type: marking
   id: FacialHairBeard
   bodyPart: FacialHair

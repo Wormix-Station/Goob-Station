@@ -1,3 +1,5 @@
+
+
 - type: marking
   id: EarsSylveon
   bodyPart: Head
@@ -32,34 +34,3 @@
       state: chemlight_outer
     - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_ears.rsi
       state: chemlight_inner
-
-- type: marking
-  id: EarsDragonLong
-  bodyPart: Head
-  markingCategory: HeadTop
-  speciesRestriction: [Reptilian]
-  sprites:
-    - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_ears.rsi
-      state: dragonlong
-
-- type: marking
-  id: EarsEasternD
-  bodyPart: Head
-  markingCategory: HeadTop
-  speciesRestriction: [Reptilian]
-  sprites:
-    - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_ears.rsi
-      state: easternd_ears
-    - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_ears.rsi
-      state: easternd_horns
-
-- type: marking
-  id: EarsMagus
-  bodyPart: Head
-  markingCategory: HeadTop
-  speciesRestriction: [Reptilian]
-  sprites:
-    - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_ears.rsi
-      state: magus_ears
-    - sprite: _ADT/Mobs/Customization/Reptilian/reptilian_ears.rsi
-      state: magus_neck
