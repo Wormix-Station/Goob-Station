@@ -27,28 +27,28 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                         <corvaxGoobLobby:LobbyServerHub />
                     </BoxContainer>
                     <!-- CorvaxGoob-end -->
-                    <!-- Wormix start: OOC color picker -->
-                    <BoxContainer Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Bottom" SeparationOverride="4">
-                        <PanelContainer Name="OocColorPanel" Access="Public" StyleClasses="BackgroundPanel" HorizontalAlignment="Left">
-                            <BoxContainer Orientation="Horizontal" SeparationOverride="8" Margin="6 4">
-                                <TextureRect Name="OocColorGhost" Access="Public"
-                                             TexturePath="/Textures/Mobs/Ghosts/ghost_human.rsi/icon.png"
-                                             Stretch="KeepCentered"
-                                             MinSize="32 32"
-                                             VerticalAlignment="Center" />
-                                <BoxContainer Orientation="Vertical" SeparationOverride="4" VerticalAlignment="Center">
-                                    <Label Name="OocColorLabel" Access="Public"
-                                           Text="{Loc 'ui-lobby-ooc-color-none'}"
-                                           VAlign="Center" />
-                                    <Button Name="OocColorButton" Access="Public"
-                                            Text="{Loc 'ui-lobby-ooc-color-change'}" />
-                                </BoxContainer>
-                            </BoxContainer>
-                        </PanelContainer>
-                        <!-- Wormix end -->
-                    </BoxContainer>
                     <BoxContainer Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Bottom"
                                   SeparationOverride="4" MaxWidth="520">
+                        <!-- Wormix start: OOC color picker -->
+                        <BoxContainer Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Bottom" SeparationOverride="4">
+                            <PanelContainer Name="OocColorPanel" Access="Public" StyleClasses="BackgroundPanel" HorizontalAlignment="Left">
+                                <BoxContainer Orientation="Horizontal" SeparationOverride="8" Margin="6 4">
+                                    <TextureRect Name="OocColorGhost" Access="Public"
+                                                 TexturePath="/Textures/Mobs/Ghosts/ghost_human.rsi/icon.png"
+                                                 Stretch="KeepCentered"
+                                                 MinSize="32 32"
+                                                 VerticalAlignment="Center" />
+                                    <BoxContainer Orientation="Vertical" SeparationOverride="4" VerticalAlignment="Center">
+                                        <Label Name="OocColorLabel" Access="Public"
+                                               Text="{Loc 'ui-lobby-ooc-color-none'}"
+                                               VAlign="Center" />
+                                        <Button Name="OocColorButton" Access="Public"
+                                                Text="{Loc 'ui-lobby-ooc-color-change'}" />
+                                    </BoxContainer>
+                                </BoxContainer>
+                            </PanelContainer>
+                            <!-- Wormix end -->
+                        </BoxContainer>
                         <PanelContainer Name="LobbyMessagePanel" StyleClasses="HullEdgePlate" Visible="False" Margin="0 0 0 4">
                             <RichTextLabel Name="LobbyMessageLabel" Access="Public" />
                         </PanelContainer>

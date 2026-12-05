@@ -537,7 +537,7 @@ namespace Content.Client.Lobby.UI
 
             AdditionalSpecializationButton.OnItemSelected += args => TrySelectSpecialization(false, args);
 
-            GoToSpecializationsButton.OnPressed += _ => TabContainer.CurrentTab = 2;
+            GoToSpecializationsButton.OnPressed += _ => TabContainer.CurrentTab = 3;
 
             SpecializationHelpButton.OnPressed += _ =>
             {
@@ -547,7 +547,7 @@ namespace Content.Client.Lobby.UI
 
             #region Specializations
 
-            TabContainer.SetTabTitle(2, Loc.GetString("humanoid-profile-editor-specializations-tab"));
+            TabContainer.SetTabTitle(3, Loc.GetString("humanoid-profile-editor-specializations-tab"));
 
             PopulateSpecializationInfo();
 
@@ -561,15 +561,15 @@ namespace Content.Client.Lobby.UI
 
             #endregion Jobs
 
-            TabContainer.SetTabTitle(3, Loc.GetString("humanoid-profile-editor-antags-tab")); // Wormix: shifted for specializations tab
+            TabContainer.SetTabTitle(4, Loc.GetString("humanoid-profile-editor-antags-tab")); // Wormix: shifted for specializations tab
 
             RefreshTraits();
 
-            TabContainer.SetTabTitle(4, Loc.GetString("humanoid-profile-editor-traits-tab")); // CorvaxGoob-TTS-Edit // Wormix: shifted
+            TabContainer.SetTabTitle(5, Loc.GetString("humanoid-profile-editor-traits-tab")); // CorvaxGoob-TTS-Edit // Wormix: shifted
 
             #region Markings
 
-            TabContainer.SetTabTitle(5, Loc.GetString("humanoid-profile-editor-markings-tab")); // Wormix: shifted
+            TabContainer.SetTabTitle(6, Loc.GetString("humanoid-profile-editor-markings-tab")); // Wormix: shifted
 
             Markings.OnMarkingAdded += OnMarkingChange;
             Markings.OnMarkingRemoved += OnMarkingChange;
@@ -580,7 +580,7 @@ namespace Content.Client.Lobby.UI
 
             RefreshFlavorText();
 
-            RefreshVoiceTab(); // CorvaxGoob-TTS
+            // Wormix: TTS voice tab removed (unused)
 
             #region Dummy
 
