@@ -1,0 +1,134 @@
+- type: Tag
+  id: ShellGuardian
+
+# --- ОБЫЧНАЯ КАРТЕЧЬ ---
+- type: entity
+  id: ShellShotgunGuardian
+  name: картечь 10-го калибра
+  parent: ShellShotgun
+  description: Патрон 10-го калибра, снаряженный крупной картечью. Отличается увеличенной навеской дроби и большей массой по сравнению со стандартным 12-м калибром.
+  components:
+  - type: Contraband
+    severity: Restricted
+    allowedDepartments: [ CentralCommand ]
+    allowedJobs: [ BlueshieldOfficer ]
+  - type: Tag
+    tags:
+    - ShellGuardian
+  - type: CartridgeAmmo
+    proto: PelletShotgunGuardian
+
+- type: entity
+  id: PelletShotgunGuardian
+  parent: PelletShotgunSpread
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ProjectileSpread
+    proto: PelletShotgun
+    count: 12
+    spread: 9
+
+- type: entity
+  id: BoxShellGuardian
+  name: коробка картечи 10-го калибра
+  parent: BoxLethalshot
+  description: Коробка тяжелых патронов 10-го калибра с увеличенной навеской картечи.
+  components:
+  - type: Contraband
+    severity: Restricted
+    allowedDepartments: [ CentralCommand ]
+    allowedJobs: [ BlueshieldOfficer ]
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - ShellGuardian
+    proto: ShellShotgunGuardian
+    capacity: 12
+
+# --- ЗАЖИГАТЕЛЬНАЯ КАРТЕЧЬ ---
+- type: entity
+  id: ShellShotgunGuardianIncendiary
+  name: зажигательная картечь 10-го калибра
+  parent: ShellShotgunIncendiary
+  description: Патрон 10-го калибра с увеличенной навеской зажигательной картечи.
+  components:
+  - type: Contraband
+    severity: Restricted
+    allowedDepartments: [ CentralCommand ]
+    allowedJobs: [ BlueshieldOfficer ]
+  - type: Tag
+    tags:
+    - ShellGuardian
+  - type: CartridgeAmmo
+    proto: PelletShotgunGuardianIncendiary
+
+- type: entity
+  id: PelletShotgunGuardianIncendiary
+  parent: PelletShotgunIncendiarySpread
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ProjectileSpread
+    proto: PelletShotgunIncendiary
+    count: 12
+    spread: 11
+
+- type: entity
+  id: BoxShellGuardianIncendiary
+  name: коробка зажигательной картечи 10-го калибра
+  parent: BoxShotgunIncendiary
+  description: Коробка тяжелых зажигательных патронов 10-го калибра с увеличенной навеской картечи.
+  components:
+  - type: Contraband
+    severity: Restricted
+    allowedDepartments: [ CentralCommand ]
+    allowedJobs: [ BlueshieldOfficer ]
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - ShellGuardian
+    proto: ShellShotgunGuardianIncendiary
+    capacity: 12
+
+# --- УРАНОВАЯ КАРТЕЧЬ ---
+- type: entity
+  id: ShellShotgunGuardianUranium
+  name: урановая картечь 10-го калибра
+  parent: ShellShotgunUranium
+  description: Патрон 10-го калибра с сердечниками из урана и увеличенной навеской картечи.
+  components:
+  - type: Contraband
+    severity: Restricted
+    allowedDepartments: [ CentralCommand ]
+    allowedJobs: [ BlueshieldOfficer ]
+  - type: Tag
+    tags:
+    - ShellGuardian
+  - type: CartridgeAmmo
+    proto: PelletShotgunGuardianUranium
+
+- type: entity
+  id: PelletShotgunGuardianUranium
+  parent: PelletShotgunUraniumSpread
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ProjectileSpread
+    proto: PelletShotgunUranium
+    count: 12
+    spread: 6
+
+- type: entity
+  id: BoxShellGuardianUranium
+  name: коробка урановой картечи 10-го калибра
+  parent: BoxShotgunUranium
+  description: Коробка тяжелых урановых патронов 10-го калибра с увеличенной навеской картечи.
+  components:
+  - type: Contraband
+    severity: Restricted
+    allowedDepartments: [ CentralCommand ]
+    allowedJobs: [ BlueshieldOfficer ]
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - ShellGuardian
+    proto: ShellShotgunGuardianUranium
+    capacity: 12
