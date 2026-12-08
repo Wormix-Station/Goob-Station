@@ -25,8 +25,8 @@
   components:
   - type: ProjectileSpread
     proto: PelletShotgun
-    count: 12
-    spread: 9
+    count: 10
+    spread: 8
 
 - type: entity
   id: BoxShellGuardian
@@ -69,8 +69,8 @@
   components:
   - type: ProjectileSpread
     proto: PelletShotgunIncendiary
-    count: 12
-    spread: 11
+    count: 10
+    spread: 8
 
 - type: entity
   id: BoxShellGuardianIncendiary
@@ -113,7 +113,7 @@
   components:
   - type: ProjectileSpread
     proto: PelletShotgunUranium
-    count: 12
+    count: 10
     spread: 6
 
 - type: entity

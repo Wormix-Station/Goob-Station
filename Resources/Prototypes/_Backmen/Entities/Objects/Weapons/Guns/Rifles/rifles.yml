@@ -25,16 +25,16 @@
     - 0,0,4,1
     sprite: _Backmen/Objects/Weapons/Gunsx64/Rifles/utap-mark1/tiny.rsi
   - type: GunWieldBonus
-    minAngle: -14
+    minAngle: -5
     maxAngle: -10
-    angleIncrease: -4
+    angleIncrease: -1
   - type: Gun
     fireRate: 5.5
-    angleDecay: 55
-    angleIncrease: 6
-    cameraRecoilScalar: 5
-    minAngle: 15
-    maxAngle: 34
+    angleDecay: 50
+    angleIncrease: 1.5
+    cameraRecoilScalar: 0.5
+    minAngle: 5
+    maxAngle: 12
     soundGunshot:
       path: /Audio/_Backmen/Guns64/Snipers/garand.ogg
       priority: 2

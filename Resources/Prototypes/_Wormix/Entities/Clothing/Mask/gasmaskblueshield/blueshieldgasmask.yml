@@ -4,7 +4,7 @@
 - type: entity
   parent: ClothingMaskGasSyndicate
   id: ClothingMaskGasBlueshield
-  name: боевой противогаз офицера Синего Щита
+  name: боевой противогаз офицера "Синий Щит"
   description: Плотно прилегающий тактический противогаз. Является собственностью Корпуса «Синий Щит».
   components:
   - type: Contraband

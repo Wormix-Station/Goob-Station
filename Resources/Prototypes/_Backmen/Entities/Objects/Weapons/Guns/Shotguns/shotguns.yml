@@ -11,7 +11,7 @@
     allowedJobs: [ BlueshieldOfficer ]
   - type: Sprite
     sprite: _Backmen/Objects/Weapons/Gunsx64/Shotguns/guard-17/big.rsi
-    scale: 0.8, 0.8
+    scale: 0.9, 0.85
   - type: Item
     size: Ginormous
     shape:
@@ -33,19 +33,22 @@
     unwieldOnUse: false
   - type: GunRequiresWield
   - type: Gun
-    fireRate: 1.6
-    cameraRecoilScalar: 3
-    minAngle: 8
-    maxAngle: 18
-    angleIncrease: 8
-    angleDecay: 40
+    fireRate: 2
+    angleDecay: 50
+    angleIncrease: 1.5
+    cameraRecoilScalar: 0.5
+    minAngle: 5
+    maxAngle: 12
     soundGunshot:
-      collection: GuardianShot
+      path: /Audio/_Backmen/Guns64/Snipers/garand.ogg
+      priority: 2
   - type: MeleeWeapon
-    wideAnimationRotation: -135
+    wideAnimationRotation: 90
     damage:
       types:
         Blunt: 15
-        Structural: 20
+        Structural: 40
     soundHit:
       collection: MetalThud
+  - type: StaminaDamageOnHit
+    damage: 70
