@@ -40,7 +40,7 @@
     minAngle: 5
     maxAngle: 12
     soundGunshot:
-      path: /Audio/_Backmen/Guns64/Snipers/garand.ogg
+      collection: GuardianShot
       priority: 2
   - type: MeleeWeapon
     wideAnimationRotation: 90
