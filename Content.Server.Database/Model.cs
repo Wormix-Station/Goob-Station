@@ -51,6 +51,7 @@ namespace Content.Server.Database
         public DbSet<RoleWhitelist> RoleWhitelists { get; set; } = null!;
 
         public DbSet<CharacterWhitelist> CharacterWhitelists { get; set; } = null!; // Wormix
+        public DbSet<EdisBalance> EdisBalances { get; set; } = null!; // Wormix
 
         public DbSet<BanTemplate> BanTemplate { get; set; } = null!;
         public DbSet<IPIntelCache> IPIntelCache { get; set; } = null!;
@@ -1074,6 +1075,18 @@ namespace Content.Server.Database
 
         [Required]
         public string RoleId { get; set; } = default!;
+    }
+
+    /// <summary>
+    /// Wormix economy: persistent balance of "Edis" currency, keyed by player id. Standalone table, no FK relations.
+    /// </summary>
+    [Table("edis_balance")]
+    public sealed class EdisBalance
+    {
+        [Key]
+        public Guid PlayerUserId { get; set; }
+
+        public int Balance { get; set; }
     }
     // Wormix end
 

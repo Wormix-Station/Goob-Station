@@ -1,0 +1,5 @@
+# Wormix: Edis currency guidebook entry
+- type: guideEntry
+  id: Edis
+  name: guide-entry-edis
+  text: "/ServerInfo/Guidebook/_Wormix/Edis.xml"

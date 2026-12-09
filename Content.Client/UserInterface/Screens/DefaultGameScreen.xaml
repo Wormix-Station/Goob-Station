@@ -14,6 +14,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     xmlns:inventory="clr-namespace:Content.Client.UserInterface.Systems.Inventory.Widgets"
     xmlns:targeting="clr-namespace:Content.Client._Shitmed.UserInterface.Systems.Targeting.Widgets"
+    xmlns:edis="clr-namespace:Content.Client._Wormix.Economy"
     Name="DefaultHud"
     VerticalExpand="False"
     VerticalAlignment="Bottom"
@@ -22,6 +23,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <controls:MainViewport Name="MainViewport"/>
     </LayoutContainer>
     <BoxContainer Name="TopLeft" Access="Protected" Orientation="Vertical">
+        <!-- Wormix: player Edis balance above the top menu bar -->
+        <edis:EdisBalanceWidget Name="EdisBalance" />
         <BoxContainer Orientation="Horizontal">
             <menuBar:GameTopMenuBar Name="TopBar" Access="Public" />
             <!-- Buffer so big votes don't skew it -->
