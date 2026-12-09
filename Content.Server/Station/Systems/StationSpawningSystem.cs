@@ -207,6 +207,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem 
 
         _cardSystem.TryChangeFullName(cardId, characterName, card);
         _cardSystem.TryChangeJobTitle(cardId, jobPrototype.LocalizedName, card);
+        _cardSystem.TryChangeJobDepartment(cardId, jobPrototype, card); // Wormix: needed so salary console bonuses match the card's departments
 
         if (_prototypeManager.Resolve(jobPrototype.Icon, out var jobIcon))
             _cardSystem.TryChangeJobIcon(cardId, jobIcon, card);

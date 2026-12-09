@@ -5,6 +5,7 @@ using Content.Client._durkcode.ServerCurrency; CorvaxGoob-Coins
 using Content.Client._RMC14.LinkAccount;
 CorvaxGoob-Coins-end */
 using Content.Client.Audio;
+using Content.Client._Wormix.Economy; // Wormix
 using Content.Client.GameTicking.Managers;
 using Content.Client.LateJoin;
 using Content.Client.Lobby.UI;
@@ -52,6 +53,7 @@ namespace Content.Client.Lobby
         private ContentAudioSystem _contentAudioSystem = default!;
         private OocColorClientSystem _oocColor = default!; // Wormix
         private OocColorWindow? _oocColorWindow; // Wormix
+        private EdisClientSystem? _edis; // Wormix
 
         protected override Type? LinkedScreenType => LobbyScreenType; // CorvaxGoob-SwitchLobby-edit
         public LobbyGui? Lobby;
@@ -100,6 +102,7 @@ namespace Content.Client.Lobby
             Lobby.ReadyButton.OnPressed += OnReadyPressed;
             Lobby.ReadyButton.OnToggled += OnReadyToggled;
             Lobby.OocColorButton.OnPressed += OnOocColorPressed; // Wormix
+            Lobby.EdisHelpButton.OnPressed += OnEdisHelpPressed; // Wormix
             _oocColor.Updated += UpdateOocColorUi; // Wormix
             _oocColor.Request(); // Wormix
 
@@ -108,6 +111,10 @@ namespace Content.Client.Lobby
             _gameTicker.LobbyLateJoinStatusUpdated += LobbyLateJoinStatusUpdated;
 
             // _serverCur.BalanceChange += UpdatePlayerBalance; // Goobstation - Goob Coin
+            _edis = _entityManager.System<EdisClientSystem>(); // Wormix
+            _edis.BalanceChanged += UpdatePlayerBalance; // Wormix
+            if (_edis.LastBalance is { } balance) // Wormix
+                UpdatePlayerBalance(balance); // Wormix
         }
 
         protected override void Shutdown()
@@ -122,6 +129,8 @@ namespace Content.Client.Lobby
             _gameTicker.LobbyLateJoinStatusUpdated -= LobbyLateJoinStatusUpdated;
             _contentAudioSystem.LobbySoundtrackChanged -= UpdateLobbySoundtrackInfo;
             // _serverCur.BalanceChange -= UpdatePlayerBalance; // Goobstation - Goob Coin
+            if (_edis != null) // Wormix
+                _edis.BalanceChanged -= UpdatePlayerBalance; // Wormix
 
             _voteManager.ClearPopupContainer();
 
@@ -130,6 +139,7 @@ namespace Content.Client.Lobby
             Lobby!.ReadyButton.OnPressed -= OnReadyPressed;
             Lobby!.ReadyButton.OnToggled -= OnReadyToggled;
             Lobby!.OocColorButton.OnPressed -= OnOocColorPressed; // Wormix
+            Lobby!.EdisHelpButton.OnPressed -= OnEdisHelpPressed; // Wormix
             _oocColor.Updated -= UpdateOocColorUi; // Wormix
 
             _oocColorWindow?.Close(); // Wormix
@@ -162,6 +172,11 @@ namespace Content.Client.Lobby
 
             _oocColor.Request();
             _oocColorWindow.OpenCentered();
+        }
+
+        private void OnEdisHelpPressed(BaseButton.ButtonEventArgs args) // Wormix
+        {
+            _entityManager.System<Content.Client.Guidebook.GuidebookSystem>().OpenHelp(new() { "Edis" }); // Wormix
         }
         // Wormix end
 
@@ -292,6 +307,8 @@ namespace Content.Client.Lobby
             Lobby!.UpdateReadyArt(); // Goob
             // Goob
             // UpdatePlayerBalance(); // Goobstation - Goob Coin
+            if (_edis?.LastBalance is { } balance) // Wormix
+                UpdatePlayerBalance(balance); // Wormix
 
             var minutesToday = _playtimeTracking.PlaytimeMinutesToday;
             if (minutesToday > 60)
@@ -387,5 +404,13 @@ namespace Content.Client.Lobby
         //{
         //    Lobby!.Balance.Text = _serverCur.Stringify(_serverCur.GetBalance());
         //}
+
+        private void UpdatePlayerBalance(int balance) // Wormix
+        {
+            if (Lobby == null)
+                return;
+
+            Lobby!.Balance.Text = Loc.GetString("edis-hud-balance", ("balance", balance));
+        }
     }
 }

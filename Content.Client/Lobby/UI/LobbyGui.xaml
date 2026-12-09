@@ -32,17 +32,23 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                         <!-- Wormix start: OOC color picker -->
                         <BoxContainer Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Bottom" SeparationOverride="4">
                             <PanelContainer Name="OocColorPanel" Access="Public" StyleClasses="BackgroundPanel" HorizontalAlignment="Left">
-                                <BoxContainer Orientation="Horizontal" SeparationOverride="8" Margin="6 4">
-                                    <TextureRect Name="OocColorGhost" Access="Public"
-                                                 Stretch="KeepCentered"
-                                                 MinSize="32 32"
-                                                 VerticalAlignment="Center" />
-                                    <BoxContainer Orientation="Vertical" SeparationOverride="4" VerticalAlignment="Center">
-                                        <Label Name="OocColorLabel" Access="Public"
-                                               Text="{Loc 'ui-lobby-ooc-color-none'}"
-                                               VAlign="Center" />
-                                        <Button Name="OocColorButton" Access="Public"
-                                                Text="{Loc 'ui-lobby-ooc-color-change'}" />
+                                <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="6 4">
+                                    <BoxContainer Orientation="Horizontal" SeparationOverride="4"> <!-- Wormix -->
+                                        <TextureButton Name="EdisHelpButton" Access="Public" TexturePath="/Textures/Interface/VerbIcons/information.svg.192dpi.png" Scale="0.5 0.5" VerticalAlignment="Center" /> <!-- Wormix -->
+                                        <Label Name="Balance" Margin="5" Access="Public" StyleClasses="HullFieldLabel" HorizontalAlignment="Left" />
+                                    </BoxContainer> <!-- Wormix -->
+                                    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                                        <TextureRect Name="OocColorGhost" Access="Public"
+                                                     Stretch="KeepCentered"
+                                                     MinSize="32 32"
+                                                     VerticalAlignment="Center" />
+                                        <BoxContainer Orientation="Vertical" SeparationOverride="4" VerticalAlignment="Center">
+                                            <Label Name="OocColorLabel" Access="Public"
+                                                   Text="{Loc 'ui-lobby-ooc-color-none'}"
+                                                   VAlign="Center" />
+                                            <Button Name="OocColorButton" Access="Public"
+                                                    Text="{Loc 'ui-lobby-ooc-color-change'}" />
+                                        </BoxContainer>
                                     </BoxContainer>
                                 </BoxContainer>
                             </PanelContainer>
@@ -137,7 +143,6 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     <PanelContainer StyleClasses="HullCard">
                         <BoxContainer Orientation="Vertical" Margin="6">
                             <lobbyUi:LobbyCharacterPreviewPanel Name="CharacterPreview" Access="Public" />
-                            <Label Name="Balance" Access="Public" StyleClasses="HullMuted" HorizontalAlignment="Right" />
                         </BoxContainer>
                     </PanelContainer>
 

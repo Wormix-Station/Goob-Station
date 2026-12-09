@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseComputer
+  id: EdisSalaryConsole
+  name: salary console
+  description: A console for claiming the station's salary payments in Edis.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: allocate
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      state: generic_panel_open
+  - type: GenericVisualizer
+    visuals:
+      enum.ComputerVisuals.Powered:
+        computerLayerScreen:
+          True: { visible: true, shader: unshaded }
+          False: { visible: false }
+        computerLayerKeyboard:
+          True: { visible: true, shader: unshaded }
+          False: { visible: true, shader: shaded }
+  - type: EdisSalaryConsole
+    salary: 10
+    bonuses:
+    - name: edis-salary-bonus-command
+      department: Command
+      percent: 15
+    - name: edis-salary-bonus-security
+      department: Security
+      percent: 10
+    - name: edis-salary-bonus-engineering
+      department: Engineering
+      percent: 5
+    - name: edis-salary-bonus-captain
+      department: Command
+      job: Captain
+      percent: 25
+    - name: edis-salary-bonus-blueshield
+      department: Command
+      job: BlueshieldOfficer
+      percent: 25
+    idSlot:
+      name: edis-salary-console-id-slot
+      insertSound: /Audio/Machines/id_swipe.ogg
+      ejectSound: /Audio/Machines/id_swipe.ogg
+      whitelist:
+        components:
+        - IdCard
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: Borg
+  - type: SpeechBarks
+    data:
+      proto: Mettaton
+      pitch: 0.7
+      minVar: 0.1
+      maxVar: 0.3
+  - type: ActivatableUI
+    key: enum.EdisSalaryConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.EdisSalaryConsoleUiKey.Key:
+        type: EdisSalaryConsoleBoundUserInterface
