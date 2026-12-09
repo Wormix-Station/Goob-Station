@@ -173,6 +173,8 @@ public sealed partial class StationRecordsSystem : SharedStationRecordsSystem
             DisplayPriority = jobPrototype.RealDisplayWeight,
             Fingerprint = mobFingerprint,
             DNA = dna,
+            MainSpecialization = profile.MainSpecialization?.ToString(),
+            AdditionalSpecialization = profile.AdditionalSpecialization?.ToString(),
             Visual = visualProfile
         };
 
