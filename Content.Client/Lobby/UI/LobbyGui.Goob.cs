@@ -11,11 +11,10 @@ using Content.Client.UserInterface.Systems.Guidebook;
 using Content.Client.Voting.UI;
 using Content.Goobstation.UIKit.UserInterface.Lobby;
 using Content.Shared.CCVar;
-using Robust.Client.GameObjects; // Wormix: OOC color picker ghost icon
+using Robust.Client.ResourceManagement; // Wormix: OOC color picker ghost icon
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Configuration;
-using Robust.Shared.GameObjects;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -25,7 +24,7 @@ namespace Content.Client.Lobby.UI;
 public sealed partial class LobbyGui
 {
     [Dependency] private IConfigurationManager _cfg = default!;
-    [Dependency] private IEntityManager _entManager = default!; // Wormix: OOC color picker ghost icon
+    [Dependency] private IResourceCache _resCache = default!; // Wormix: OOC color picker ghost icon
     [Dependency] private IUriOpener _uri = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ChangelogManager _changelog = default!;
@@ -41,8 +40,13 @@ public sealed partial class LobbyGui
     {
         // Wormix: raw TexturePath to a PNG inside an .rsi fails in packaged clients (raw PNGs are
         // not present in the packed VFS), so load the texture from the RSI state instead.
-        OocColorGhost.Texture = _entManager.System<SpriteSystem>().Frame0(
-            new SpriteSpecifier.Rsi(new ResPath("/Textures/Mobs/Ghosts/ghost_human.rsi"), "icon"));
+        // Resource cache is used directly: entity systems are not initialized yet when
+        // LobbyGui is constructed (UI screens build before EntityManager.Startup()).
+        if (!_resCache.TryGetResource<RSIResource>(new ResPath("/Textures/Mobs/Ghosts/ghost_human.rsi"), out var rsiRes))
+            rsiRes = _resCache.GetFallback<RSIResource>();
+        OocColorGhost.Texture = rsiRes.RSI.TryGetState("icon", out var ghostState)
+            ? ghostState.Frame0
+            : rsiRes.RSI["error"].Frame0;
 
         SetAnchorPreset(EasterEgg, LayoutPreset.Wide);
         EasterEgg.Attach(RightSide, Hatch, DefaultState);
