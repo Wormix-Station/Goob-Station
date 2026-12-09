@@ -1,5 +1,5 @@
 using System.Numerics;
-// using Content.Client._RMC14.LinkAccount; // CorvaxGoob-Coins
+using Content.Client._RMC14.LinkAccount;
 using Content.Client.Administration.UI.CustomControls;
 using Content.Client.Changelog;
 using Content.Client.Credits;
@@ -172,11 +172,9 @@ public sealed partial class LobbyGui
         AddLink("server-info-telegram-button", CCVars.InfoLinksTelegram);
         AddLink("rmc-ui-patreon", CCVars.InfoLinksPatreon);
 
-        /* CorvaxGoob-Coins-start
         var linkAccount = new Button { Text = Loc.GetString("rmc-ui-link-discord-account") };
         linkAccount.OnPressed += _ => UserInterfaceManager.GetUIController<LinkAccountUIController>().ToggleWindow();
         items.Add(linkAccount);
-        CorvaxGoob-Coins-end */
 
         AddLink("server-info-report-button", CCVars.InfoLinksBugReport);
 

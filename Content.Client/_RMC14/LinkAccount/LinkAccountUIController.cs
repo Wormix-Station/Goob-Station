@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-/* CorvaxGoob-Coins-start
 using System.Linq; // Goob - ghost cosmetics
 using Content.Client.Lobby.UI;
 using Content.Client.Message;
@@ -51,10 +50,8 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
 
     private void OnUpdated()
     {
-        if (UIManager.ActiveScreen is not LobbyGui gui)
-            return;
-
-        gui.CharacterPreview.PatronPerks.Visible = _linkAccount.CanViewPatronPerks();
+        // CorvaxGoob: new lobby has no PatronPerks button in CharacterPreview;
+        // patron-perk visibility is handled by EscapeUIController instead.
     }
 
     private void OnLobbyMessageReceived(SharedRMCDisplayLobbyMessageEvent message)
@@ -251,4 +248,3 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
         }
     }
 }
-CorvaxGoob-Coins-end */
