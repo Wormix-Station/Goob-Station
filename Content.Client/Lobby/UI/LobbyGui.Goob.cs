@@ -11,9 +11,11 @@ using Content.Client.UserInterface.Systems.Guidebook;
 using Content.Client.Voting.UI;
 using Content.Goobstation.UIKit.UserInterface.Lobby;
 using Content.Shared.CCVar;
+using Robust.Client.GameObjects; // Wormix: OOC color picker ghost icon
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Configuration;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -23,6 +25,7 @@ namespace Content.Client.Lobby.UI;
 public sealed partial class LobbyGui
 {
     [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IEntityManager _entManager = default!; // Wormix: OOC color picker ghost icon
     [Dependency] private IUriOpener _uri = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ChangelogManager _changelog = default!;
@@ -36,6 +39,11 @@ public sealed partial class LobbyGui
 
     private void InitializeGoob()
     {
+        // Wormix: raw TexturePath to a PNG inside an .rsi fails in packaged clients (raw PNGs are
+        // not present in the packed VFS), so load the texture from the RSI state instead.
+        OocColorGhost.Texture = _entManager.System<SpriteSystem>().Frame0(
+            new SpriteSpecifier.Rsi(new ResPath("/Textures/Mobs/Ghosts/ghost_human.rsi"), "icon"));
+
         SetAnchorPreset(EasterEgg, LayoutPreset.Wide);
         EasterEgg.Attach(RightSide, Hatch, DefaultState);
         Hatch.Landed += () => _shake = ShakeSeconds;
