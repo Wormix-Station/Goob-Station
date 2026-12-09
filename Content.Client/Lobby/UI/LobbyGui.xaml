@@ -39,7 +39,6 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                                     </BoxContainer> <!-- Wormix -->
                                     <BoxContainer Orientation="Horizontal" SeparationOverride="8">
                                         <TextureRect Name="OocColorGhost" Access="Public"
-                                                     TexturePath="/Textures/Mobs/Ghosts/ghost_human.rsi/icon.png"
                                                      Stretch="KeepCentered"
                                                      MinSize="32 32"
                                                      VerticalAlignment="Center" />
