@@ -74,6 +74,19 @@ public sealed partial record GeneralStationRecord
     [DataField]
     public string? DNA;
 
+    // Wormix: character specializations from the profile (specialization prototype ID, null if none)
+    /// <summary>
+    ///     Main specialization of the character, if any.
+    /// </summary>
+    [DataField]
+    public string? MainSpecialization;
+
+    /// <summary>
+    ///     Additional specialization of the character, if any.
+    /// </summary>
+    [DataField]
+    public string? AdditionalSpecialization;
+
     /// <summary>
     ///     Полное описание раундстарт внешности
     /// </summary>

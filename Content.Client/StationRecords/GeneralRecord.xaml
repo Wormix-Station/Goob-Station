@@ -17,6 +17,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <ContainerButton Name="SpeciesButton">
             <RichTextLabel Name="SpeciesLabel" Access="Public"/>
         </ContainerButton>
+        <ContainerButton Name="SpecializationButton" Visible="False">
+            <RichTextLabel Name="SpecializationLabel" Access="Public"/>
+        </ContainerButton>
         <ContainerButton Name="SexButton">
             <RichTextLabel Name="SexLabel" Access="Public"/>
         </ContainerButton>
