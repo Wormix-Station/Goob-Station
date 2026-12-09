@@ -1,3 +1,12 @@
 ﻿vending-machine-keypad-sold-out = ЗАКОНЧ
 vending-machine-keypad-clear = СБ
 vending-machine-keypad-enter = ПЛ
+vending-machine-keypad-target = ЦЕЛЬ
+vending-machine-keypad-row = РЯД
+vending-machine-keypad-col = КОЛОНКА
+vending-machine-keypad-empty = [ ОТКАЗ ]
+vending-machine-keypad-success1 = [ УСПЕХ ]
+vending-machine-keypad-success2 = [ ГОТОВО ]
+vending-machine-keypad-success3 = [ СПАСИБО! ]
+vending-machine-keypad-success4 = [ ВЫДАНО ]
+vending-machine-keypad-unavailable = [ ПУСТО ]
