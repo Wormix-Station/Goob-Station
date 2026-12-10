@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Remove only Gate map groups whose exact entity prototype IDs are absent from this build."""
+# This one-shot helper is invoked by the branch cleanup workflow.
 from __future__ import annotations
 
 import csv
