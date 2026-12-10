@@ -85,7 +85,7 @@ def main() -> int:
     if map_path.is_file():
         map_text = map_path.read_text(encoding="utf-8-sig")
         for component_name in legacy_map_components:
-            legacy_line = f"    - type: {component_name}\\n"
+            legacy_line = f"    - type: {component_name}\n"
             occurrences = map_text.count(legacy_line)
             if occurrences > 1:
                 raise ValueError(f"Unexpected duplicate legacy map component {component_name}: {occurrences}")
@@ -94,7 +94,7 @@ def main() -> int:
         map_path.write_text(map_text, encoding="utf-8")
         digest = hashlib.sha256(map_path.read_bytes()).hexdigest()
         integrated_hash_path.write_text(
-            f"{digest}  Resources/Maps/_Goobstation/gate.yml\\n",
+            f"{digest}  Resources/Maps/_Goobstation/gate.yml\n",
             encoding="utf-8",
         )
 
