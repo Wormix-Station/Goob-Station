@@ -178,9 +178,10 @@ def main() -> int:
             continue
         for marker in register_marker.finditer(source):
             excerpt = source[marker.end():marker.end() + 1800]
+            alias_match = re.search(r'\[\s*ComponentProtoName\s*\(\s*"([^"]+)"\s*\)\s*\]', excerpt)
             type_match = re.search(r"typeof\(\s*([A-Za-z_]\w*Component)\s*\)", excerpt)
             class_match = class_pattern.search(excerpt)
-            class_name = type_match.group(1) if type_match else (class_match.group(1) if class_match else None)
+            class_name = alias_match.group(1) if alias_match else (type_match.group(1) if type_match else (class_match.group(1) if class_match else None))
             if class_name:
                 component_types_registered.add(
                     class_name[:-9] if class_name.endswith("Component") else class_name
