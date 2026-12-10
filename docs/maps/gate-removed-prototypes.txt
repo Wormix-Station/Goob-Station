@@ -1,0 +1,19 @@
+# Gate map groups removed because their exact entity prototypes are absent from the target build.
+- AirlockMaintCommonLocked
+- CableApcStackLingering10
+- CapacitorStockPart
+- ClothingNeckCloakMiner
+- EZNutrientChemistryBottle
+- FoodDonutJellySlugcat
+- OmnizineChemistryBottle
+- PosterContrabandLustyExomorph
+- RipleyChassis
+- RobustHarvestChemistryBottle
+- SpawnPointZookeeper
+- SuitStorageBasic
+- ToyGriffin
+- ToyOwlman
+- ToySkeleton
+- ToySpawner
+- UnstableMutagenChemistryBottle
+- WarpPointBombing
