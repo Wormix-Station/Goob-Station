@@ -14,13 +14,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
-          fetch-depth: 0
+          fetch-depth: 1
       - name: Remove requested spawners and dirt decals
         shell: bash
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import re
 
           path = Path("Resources/Maps/_Goobstation/gate.yml")
           lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
@@ -31,14 +30,14 @@ jobs:
           removed_protos = []
           i = 0
           while i < len(lines):
-              m = re.match(r"^- proto: ([^\\r\\n]+)", lines[i])
-              if m and m.group(1) in target_protos:
-                  removed_protos.append(m.group(1))
+              line = lines[i]
+              if line.startswith("- proto: ") and line[len("- proto: "):].strip() in target_protos:
+                  removed_protos.append(line[len("- proto: "):].strip())
                   i += 1
                   while i < len(lines) and not lines[i].startswith("- proto: "):
                       i += 1
                   continue
-              out.append(lines[i])
+              out.append(line)
               i += 1
 
           lines = out
@@ -46,16 +45,21 @@ jobs:
           removed_decals = 0
           i = 0
           while i < len(lines):
-              if re.match(r"^\\s{8}- node:\\s*(?:\\r?\\n)?$", lines[i]):
+              if lines[i].strip() == "- node:" and len(lines[i]) - len(lines[i].lstrip()) == 8:
                   j = i + 1
-                  while (j < len(lines)
-                         and not re.match(r"^\\s{8}- node:\\s*(?:\\r?\\n)?$", lines[j])
-                         and not re.match(r"^\\s{4}- type:", lines[j])
-                         and not lines[j].startswith("- proto: ")):
+                  while j < len(lines):
+                      if lines[j].strip() == "- node:" and len(lines[j]) - len(lines[j].lstrip()) == 8:
+                          break
+                      if lines[j].startswith("    - type:") or lines[j].startswith("- proto: "):
+                          break
                       j += 1
                   block = lines[i:j]
-                  ids = [re.match(r"^\\s{12}id: ([^\\r\\n]+)", x) for x in block]
-                  decal_id = next((m.group(1) for m in ids if m), None)
+                  decal_id = None
+                  for item in block:
+                      stripped = item.strip()
+                      if stripped.startswith("id: "):
+                          decal_id = stripped[4:].strip()
+                          break
                   if decal_id in target_decals:
                       removed_decals += 1
                   else:
@@ -72,10 +76,10 @@ jobs:
 
           result = "".join(out)
           for proto in target_protos:
-              if re.search(r"^- proto: " + re.escape(proto) + r"$", result, re.M):
+              if any(line.rstrip("\\r\\n") == "- proto: " + proto for line in result.splitlines(keepends=True)):
                   raise SystemExit(f"Target proto remains: {proto}")
           for decal in target_decals:
-              if re.search(r"^\\s{12}id: " + re.escape(decal) + r"$", result, re.M):
+              if any(line.strip() == "id: " + decal for line in result.splitlines()):
                   raise SystemExit(f"Target dirt decal remains: {decal}")
 
           path.write_text(result, encoding="utf-8")
@@ -83,12 +87,12 @@ jobs:
           print(f"Removed dirt decal nodes: {removed_decals}")
           print(f"New map size: {len(result)} characters")
           PY
-      - name: Rebase on latest branch and commit cleanup
+      - name: Commit cleaned map and remove one-time workflow
         shell: bash
         run: |
+          rm .github/workflows/gate-cleanup.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          rm .github/workflows/gate-cleanup.yml
           git add Resources/Maps/_Goobstation/gate.yml .github/workflows/gate-cleanup.yml
           git commit -m "Remove dirt, trash and mouse spawners from Gate"
           git fetch origin "${GITHUB_REF_NAME}"
