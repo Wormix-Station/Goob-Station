@@ -203,10 +203,10 @@ def main() -> int:
             # RegisterComponent (for example [RegisterComponent, ComponentProtoName("ContainerContainer")]).
             marker_text = marker.group(0)
             excerpt = source[marker.end():marker.end() + 1800]
-            alias_match = re.search(r'\\bComponentProtoName\\s*\\(\\s*"([^"]+)"\\s*\\)', marker_text)
+            alias_match = re.search(r'\bComponentProtoName\s*\(\s*"([^"]+)"\s*\)', marker_text)
             if alias_match is None:
-                alias_match = re.search(r'\\bComponentProtoName\\s*\\(\\s*"([^"]+)"\\s*\\)', excerpt)
-            type_match = re.search(r"typeof\\(\\s*([A-Za-z_]\\w*Component)\\s*\\)", excerpt)
+                alias_match = re.search(r'\bComponentProtoName\s*\(\s*"([^"]+)"\s*\)', excerpt)
+            type_match = re.search(r"typeof\(\s*([A-Za-z_]\w*Component)\s*\)", excerpt)
             class_match = class_pattern.search(excerpt)
             class_name = alias_match.group(1) if alias_match else (type_match.group(1) if type_match else (class_match.group(1) if class_match else None))
             if class_name:
