@@ -165,7 +165,7 @@ def main() -> int:
     component_types_registered: set[str] = set()
     csharp_files = []
     for directory in root.iterdir():
-        if directory.is_dir() and directory.name.startswith("Content."):
+        if directory.is_dir() and (directory.name.startswith("Content.") or directory.name == "RobustToolbox"):
             csharp_files.extend(directory.rglob("*.cs"))
     register_marker = re.compile(r"\[[^\]]*\bRegisterComponent\b[^\]]*\]")
     class_pattern = re.compile(r"\b(?:class|struct|record)\s+([A-Za-z_]\w*)")
