@@ -1,0 +1,96 @@
+name: One-time Gate map cleanup
+on:
+  push:
+    branches:
+      - fix/gate-remove-dirt-trash-mouse-spawners
+    paths:
+      - .github/workflows/gate-cleanup.yml
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Remove requested spawners and dirt decals
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          path = Path("Resources/Maps/_Goobstation/gate.yml")
+          lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+          target_protos = {"MaintenanceFluffSpawner", "SpawnMobMouse"}
+          target_decals = {"Dirt", "DirtHeavy", "DirtHeavyMonotile", "DirtLight", "DirtMedium"}
+
+          out = []
+          removed_protos = []
+          i = 0
+          while i < len(lines):
+              m = re.match(r"^- proto: ([^\\r\\n]+)", lines[i])
+              if m and m.group(1) in target_protos:
+                  removed_protos.append(m.group(1))
+                  i += 1
+                  while i < len(lines) and not lines[i].startswith("- proto: "):
+                      i += 1
+                  continue
+              out.append(lines[i])
+              i += 1
+
+          lines = out
+          out = []
+          removed_decals = 0
+          i = 0
+          while i < len(lines):
+              if re.match(r"^\\s{8}- node:\\s*(?:\\r?\\n)?$", lines[i]):
+                  j = i + 1
+                  while (j < len(lines)
+                         and not re.match(r"^\\s{8}- node:\\s*(?:\\r?\\n)?$", lines[j])
+                         and not re.match(r"^\\s{4}- type:", lines[j])
+                         and not lines[j].startswith("- proto: ")):
+                      j += 1
+                  block = lines[i:j]
+                  ids = [re.match(r"^\\s{12}id: ([^\\r\\n]+)", x) for x in block]
+                  decal_id = next((m.group(1) for m in ids if m), None)
+                  if decal_id in target_decals:
+                      removed_decals += 1
+                  else:
+                      out.extend(block)
+                  i = j
+                  continue
+              out.append(lines[i])
+              i += 1
+
+          if sorted(removed_protos) != sorted(["MaintenanceFluffSpawner", "SpawnMobMouse"]):
+              raise SystemExit(f"Unexpected proto groups removed: {removed_protos}")
+          if removed_decals != 29:
+              raise SystemExit(f"Expected 29 dirt decal nodes, removed {removed_decals}")
+
+          result = "".join(out)
+          for proto in target_protos:
+              if re.search(r"^- proto: " + re.escape(proto) + r"$", result, re.M):
+                  raise SystemExit(f"Target proto remains: {proto}")
+          for decal in target_decals:
+              if re.search(r"^\\s{12}id: " + re.escape(decal) + r"$", result, re.M):
+                  raise SystemExit(f"Target dirt decal remains: {decal}")
+
+          path.write_text(result, encoding="utf-8")
+          print(f"Removed proto groups: {removed_protos}")
+          print(f"Removed dirt decal nodes: {removed_decals}")
+          print(f"New map size: {len(result)} characters")
+          PY
+      - name: Rebase on latest branch and commit cleanup
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm .github/workflows/gate-cleanup.yml
+          git add Resources/Maps/_Goobstation/gate.yml .github/workflows/gate-cleanup.yml
+          git commit -m "Remove dirt, trash and mouse spawners from Gate"
+          git fetch origin "${GITHUB_REF_NAME}"
+          git rebase "origin/${GITHUB_REF_NAME}"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
