@@ -2,47 +2,30 @@
 
 - Source: `Resources/Maps/_Goobstation/gate.yml` (imported from the supplied Gate map file)
 - Map serialization format: `6`
-- Prototype resource files scanned: **4914**
-- Prototype YAML files with parse errors: **1**
+- Prototype resource files scanned: **4913**
+- Prototype YAML files with parse errors: **0**
 
 ## Summary
 
 | Category | Total | Found / valid | Missing | Ambiguous / incompatible |
 |---|---:|---:|---:|---:|
-| Entity prototypes referenced by Gate | 1644 | 1626 | 18 | 1464 |
+| Entity prototypes referenced by Gate | 1626 | 1626 | 0 | 1216 |
 | Tile prototypes referenced by Gate | 86 | 86 | 0 | 0 |
 | Decal prototypes referenced by Gate | 274 | 274 | 0 | 0 |
-| Component types in Gate map entities | 70 | 14 | 0 | 441 requiring manual registration review |
+| Component types in Gate map entities | 69 | 51 | 0 | 38 requiring manual registration review |
 | Entity prototype parent dependencies | 1779 | 1779 | 0 | 0 ambiguous/cyclic |
 | Station job prototypes | 38 | 38 | 0 | 0 |
 
-- Placed entity instances: **33939**.
-- Unique non-empty map entity prototype IDs: **1644**.
+- Placed entity instances: **33880**.
+- Unique non-empty map entity prototype IDs: **1626**.
 - Parent edges checked: **1779**.
 - Distinct decal IDs in serialized DecalGrid nodes: **274**.
-- Resolved prototype IDs encountered as exact references inside serialized map components: **284**.
+- Resolved prototype IDs encountered as exact references inside serialized map components: **283**.
 - Absolute resource paths inspected in Gate entity prototypes and their parents: **241**; missing: **0**.
 
 ## Missing entity prototype IDs
 
-- `AirlockMaintCommonLocked`
-- `CableApcStackLingering10`
-- `CapacitorStockPart`
-- `ClothingNeckCloakMiner`
-- `EZNutrientChemistryBottle`
-- `FoodDonutJellySlugcat`
-- `OmnizineChemistryBottle`
-- `PosterContrabandLustyExomorph`
-- `RipleyChassis`
-- `RobustHarvestChemistryBottle`
-- `SpawnPointZookeeper`
-- `SuitStorageBasic`
-- `ToyGriffin`
-- `ToyOwlman`
-- `ToySkeleton`
-- `ToySpawner`
-- `UnstableMutagenChemistryBottle`
-- `WarpPointBombing`
+- None.
 
 ## Ambiguous entity prototype IDs
 
@@ -50,25 +33,20 @@
 
 ## Incompatible entity prototypes and inheritance
 
-- `APCBasic`: Component registration not located by the C# RegisterComponent scan: Battery
 - `APCElectronics`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `APCFrame`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `APCHighCapacity`: Component registration not located by the C# RegisterComponent scan: Battery
-- `AcousticGuitarInstrument`: Component registration not located by the C# RegisterComponent scan: IncreaseDamageOnWield, MeleeWeapon, Sprite, Wieldable
-- `ActionToggleInternals`: Component registration not located by the C# RegisterComponent scan: Action, InstantAction
-- `ActionToggleJetpack`: Component registration not located by the C# RegisterComponent scan: Action, InstantAction
-- `AirAlarm`: Component registration not located by the C# RegisterComponent scan: AccessReader, Appearance, AtmosAlertsDevice, ContainerContainer, DeviceList, Electrified, Sprite, StationAiWhitelist, Tag, UserInterface, WiredNetworkConnection, WirelessNetworkConnection, WiresPanel
-- `AirAlarmElectronics`: Component registration not located by the C# RegisterComponent scan: Sprite, Tag
-- `AirCanister`: Component registration not located by the C# RegisterComponent scan: GasCanister, Sprite
-- `AirSensor`: Component registration not located by the C# RegisterComponent scan: AccessReader, Appearance, Fixtures, GenericVisualizer, Physics, Sprite, Tag, Transform
-- `Airlock`: Component registration not located by the C# RegisterComponent scan: AccessReader, Airlock, Airtight, Anchorable, AnimationPlayer, Appearance, BlockWeather, ContainerContainer, Door, DoorBolt, Electrified, Fixtures, InteractionVerbs, LayerChangeOnWeld, LightningTarget, NavMapDoor, Occluder, Paintable, Physics, PlacementReplacement, PryUnpowered, RCDDeconstructable, Rotatable, Sprite, StationAiWhitelist, Tag, UserInterface, Weldable, WirelessNetworkConnection, WiresPanel, WiresPanelSecurity
-- `AirlockAssembly`: Component registration not located by the C# RegisterComponent scan: Anchorable, Fixtures, Physics, Pullable, RCDDeconstructable, Sprite, Transform
-- `AirlockExternal`: Component registration not located by the C# RegisterComponent scan: Door, Paintable, Sprite
-- `AirlockExternalGlass`: Component registration not located by the C# RegisterComponent scan: Door, Fixtures, Occluder, Sprite
-- `AirlockExternalGlassShuttleEscape`: Component registration not located by the C# RegisterComponent scan: GridFill
+- `AcousticGuitarInstrument`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `AirAlarm`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Sprite, UserInterface, WiredNetworkConnection, WirelessNetworkConnection
+- `AirAlarmElectronics`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `AirCanister`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `AirSensor`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, GenericVisualizer, Physics, Sprite, Transform
+- `Airlock`: Component registration not located by the C# RegisterComponent scan: AnimationPlayer, Appearance, ContainerContainer, Fixtures, Occluder, Physics, PlacementReplacement, Sprite, UserInterface, WirelessNetworkConnection
+- `AirlockAssembly`: Component registration not located by the C# RegisterComponent scan: Fixtures, Physics, Sprite, Transform
+- `AirlockExternal`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `AirlockExternalGlass`: Component registration not located by the C# RegisterComponent scan: Fixtures, Occluder, Sprite
 - `AirlockFreezer`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `AirlockGlass`: Component registration not located by the C# RegisterComponent scan: AnimationPlayer, Door, Fixtures, LayerChangeOnWeld, Occluder, Paintable, Sprite, Tag
-- `AirlockGlassShuttle`: Component registration not located by the C# RegisterComponent scan: Door, Fixtures, Occluder, Sprite
+- `AirlockGlass`: Component registration not located by the C# RegisterComponent scan: AnimationPlayer, Fixtures, Occluder, Sprite
+- `AirlockGlassShuttle`: Component registration not located by the C# RegisterComponent scan: Fixtures, Occluder, Sprite
 - `AirlockMaintBarLocked`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `AirlockMaintCargoLocked`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `AirlockMaintChapelLocked`: Component registration not located by the C# RegisterComponent scan: Sprite
@@ -80,466 +58,352 @@
 - `AirlockMaintSecLocked`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `AirlockMaintTheatreLocked`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `AirlockMedicalGlass`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `AirlockShuttle`: Component registration not located by the C# RegisterComponent scan: Airtight, Door, Fixtures, Paintable, Sprite, Tag
-- `AirlockShuttleAssembly`: Component registration not located by the C# RegisterComponent scan: Rotatable, Sprite, Transform
+- `AirlockShuttle`: Component registration not located by the C# RegisterComponent scan: Fixtures, Sprite
+- `AirlockShuttleAssembly`: Component registration not located by the C# RegisterComponent scan: Sprite, Transform
 - `AltarBananium`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `AltarSpawner`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
+- `AltarSpawner`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `AlwaysPoweredLightSodium`: Component registration not located by the C# RegisterComponent scan: PointLight
-- `AnomalyScanner`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, AnomalyScanner, Appearance, GenericVisualizer, Sprite, Tag, UserInterface
+- `AnomalyScanner`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, Sprite, UserInterface
 - `AppleSeeds`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `AppraisalTool`: Component registration not located by the C# RegisterComponent scan: Clothing, PriceGun, Sprite, Tag
-- `ArrowRegular`: Component registration not located by the C# RegisterComponent scan: Projectile, Sprite
-- `ArtifactFragment1`: Component registration not located by the C# RegisterComponent scan: Stack
-- `Ash`: Component registration not located by the C# RegisterComponent scan: Extractable, ScoopableSolution, SolutionContainerManager, SolutionSpiker, Sprite, SupermatterImmune, Tag
-- `AsteroidRock`: Component registration not located by the C# RegisterComponent scan: Fixtures, Icon, MiningScannerViewable, SmoothEdge, Sprite, Transform
-- `AtmosDeviceFanDirectional`: Component registration not located by the C# RegisterComponent scan: Airtight, Fixtures, Physics, Sprite, Tag, Transform
-- `AtmosDeviceFanTiny`: Component registration not located by the C# RegisterComponent scan: Airtight, Fixtures, Physics, Sprite, Tag, Transform
-- `AtmosFixBlockerMarker`: Component registration not located by the C# RegisterComponent scan: AtmosFixMarker, Sprite
-- `AtmosFixFreezerMarker`: Component registration not located by the C# RegisterComponent scan: AtmosFixMarker, Sprite
-- `Autolathe`: Component registration not located by the C# RegisterComponent scan: BlueprintReceiver, ContainerContainer, EmagLatheRecipes, Lathe, MaterialStorage, Sprite
-- `AutolatheMachineCircuitboard`: Component registration not located by the C# RegisterComponent scan: MachineBoard
-- `BackgammonBoard`: Component registration not located by the C# RegisterComponent scan: Sprite, TabletopGame
+- `AppraisalTool`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ArrowRegular`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Ash`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `AsteroidRock`: Component registration not located by the C# RegisterComponent scan: Fixtures, Icon, Sprite, Transform
+- `AtmosDeviceFanDirectional`: Component registration not located by the C# RegisterComponent scan: Fixtures, Physics, Sprite, Transform
+- `AtmosDeviceFanTiny`: Component registration not located by the C# RegisterComponent scan: Fixtures, Physics, Sprite, Transform
+- `AtmosFixBlockerMarker`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `AtmosFixFreezerMarker`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Autolathe`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite
+- `BackgammonBoard`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `BalloonCorgi`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `BananaPhoneInstrument`: Component registration not located by the C# RegisterComponent scan: CollisionWake, EmitSoundOnLand, Fixtures, Prayable, Slippery, Sprite, StepTrigger
+- `BananaPhoneInstrument`: Component registration not located by the C# RegisterComponent scan: CollisionWake, Fixtures, Sprite
 - `BannerCargo`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `BannerEngineering`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `BannerMedical`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `BannerScience`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `BannerSecurity`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `Barricade`: Component registration not located by the C# RegisterComponent scan: Appearance, Flammable, Tag
+- `Barricade`: Component registration not located by the C# RegisterComponent scan: Appearance
 - `BarricadeBlock`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `BarricadeDirectional`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, Flammable, Physics, Sprite, Tag
-- `BasaltRandom`: Component registration not located by the C# RegisterComponent scan: RandomSprite
-- `BaseGasCondenser`: Component registration not located by the C# RegisterComponent scan: Appearance, AtmosMonitoringConsoleDevice, AtmosPipeLayers, AutomationSlots, DrainableSolution, GenericVisualizer, MixableSolution, NodeContainer, PipeRestrictOverlap, Rotatable, SolutionContainerManager, Sprite, Transform, WiresPanel
-- `Bed`: Component registration not located by the C# RegisterComponent scan: Anchorable, Fixtures, HealOnBuckle, Physics, PlaceableSurface, Pullable, Sprite, Strap, Transform
-- `BedsheetBlack`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `BedsheetBrigmedic`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `BedsheetBrown`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `BedsheetCE`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, StealTarget
-- `BedsheetCMO`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, StealTarget
-- `BedsheetCaptain`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, StealTarget
-- `BedsheetClown`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `BedsheetGreen`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `BedsheetHOP`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, StealTarget
-- `BedsheetHOS`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, StealTarget
-- `BedsheetMedical`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `BedsheetMime`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `BedsheetQM`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, StealTarget
-- `BedsheetRD`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, StealTarget
-- `BedsheetSpawner`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `Bible`: Component registration not located by the C# RegisterComponent scan: AlternatePrayable, Bible, Clothing, EnchantingTool, Material, MeleeWeapon, ReactionMixer, Sprite, StatusEffectOnCollideGhost, StealTarget, Storage, UserInterface
-- `BlastDoor`: Component registration not located by the C# RegisterComponent scan: AccessReader, Appearance, Door, InteractionPopup, Occluder, Sprite
-- `BlastDoorBridgeOpen`: Component registration not located by the C# RegisterComponent scan: AccessReader
-- `BlastDoorOpen`: Component registration not located by the C# RegisterComponent scan: Airtight, Door, Occluder, Physics
+- `BarricadeDirectional`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, Physics, Sprite
+- `BaseGasCondenser`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, Sprite, Transform
+- `Bed`: Component registration not located by the C# RegisterComponent scan: Fixtures, Physics, Sprite, Transform
+- `BedsheetBlack`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BedsheetBrigmedic`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BedsheetBrown`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BedsheetCE`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BedsheetCMO`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BedsheetCaptain`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BedsheetClown`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BedsheetGreen`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BedsheetHOP`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BedsheetHOS`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BedsheetMedical`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BedsheetMime`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BedsheetQM`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BedsheetRD`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BedsheetSpawner`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Bible`: Component registration not located by the C# RegisterComponent scan: Sprite, UserInterface
+- `BlastDoor`: Component registration not located by the C# RegisterComponent scan: Appearance, Occluder, Sprite
+- `BlastDoorOpen`: Component registration not located by the C# RegisterComponent scan: Occluder, Physics
 - `Bonfire`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `BookAtmosAirAlarms`: Component registration not located by the C# RegisterComponent scan: Paper, Sprite
-- `BookAtmosDistro`: Component registration not located by the C# RegisterComponent scan: Paper, Sprite
-- `BookAtmosVentsMore`: Component registration not located by the C# RegisterComponent scan: Paper, Sprite
-- `BookAtmosWaste`: Component registration not located by the C# RegisterComponent scan: Paper, Sprite
+- `BookAtmosAirAlarms`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BookAtmosDistro`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BookAtmosVentsMore`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BookAtmosWaste`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `BookBartendersManual`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `BookBase`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, Edible, EmitSoundOnDrop, EmitSoundOnLand, EmitSoundOnPickup, FlavorProfile, MeleeWeapon, Paper, SolutionContainerManager, Sprite, Tag, UserInterface
+- `BookBase`: Component registration not located by the C# RegisterComponent scan: Sprite, UserInterface
 - `BookChemicalCompendium`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `BookEngineersHandbook`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `BookMorgue`: Component registration not located by the C# RegisterComponent scan: Paper, Sprite
-- `BookRandom`: Component registration not located by the C# RegisterComponent scan: RandomSprite
-- `BookRandomStory`: Component registration not located by the C# RegisterComponent scan: PaperRandomStory
-- `BookSecurity`: Component registration not located by the C# RegisterComponent scan: MeleeWeapon, Sprite
-- `BookSun`: Component registration not located by the C# RegisterComponent scan: Paper, Sprite
-- `Bookshelf`: Component registration not located by the C# RegisterComponent scan: Anchorable, Appearance, BlockWeather, ContainerContainer, Occluder, Physics, Pullable, Sprite, Storage, Tag, Transform, UserInterface
-- `BookshelfFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `BoozeDispenser`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `BoozeDispenserMachineCircuitboard`: Component registration not located by the C# RegisterComponent scan: MachineBoard, Sprite
-- `BorgCharger`: Component registration not located by the C# RegisterComponent scan: Charger, ContainerContainer, EntityStorage, GenericVisualizer, Sprite, WiresPanel
-- `BorgModuleClowning`: Component registration not located by the C# RegisterComponent scan: BorgModuleIcon, ItemBorgModule, Sprite
-- `BoxBeaker`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, Sprite, Storage
-- `BoxBeanbag`: Component registration not located by the C# RegisterComponent scan: BallisticAmmoProvider, Sprite
-- `BoxBodyBag`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, Sprite, Storage
-- `BoxCardboard`: Component registration not located by the C# RegisterComponent scan: EmitSoundOnDrop, EmitSoundOnLand, EmitSoundOnPickup, Sprite, Tag
-- `BoxDonkSoftBox`: Component registration not located by the C# RegisterComponent scan: BallisticAmmoProvider, Sprite
-- `BoxFlashbang`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, Sprite
-- `BoxForensicPad`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, Sprite
-- `BoxHandcuff`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, Sprite
-- `BoxLatexGloves`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, Sprite
-- `BoxLethalshot`: Component registration not located by the C# RegisterComponent scan: BallisticAmmoProvider, Sprite
-- `BoxLightMixed`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, Sprite
-- `BoxMRE`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, Sprite
-- `BoxMagazinePistolSubMachineGunPractice`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `BoxMagazineRiflePractice`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `BoxMousetrap`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, Sprite
-- `BoxMouthSwab`: Component registration not located by the C# RegisterComponent scan: BallisticAmmoProvider, Sprite
-- `BoxPillCanister`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, Sprite
-- `BoxShotgunFlare`: Component registration not located by the C# RegisterComponent scan: BallisticAmmoProvider, Sprite
-- `BoxShotgunPractice`: Component registration not located by the C# RegisterComponent scan: BallisticAmmoProvider, Sprite
-- `BoxShotgunSlug`: Component registration not located by the C# RegisterComponent scan: BallisticAmmoProvider, MagazineVisuals, Sprite
-- `BoxSterileMask`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, Sprite
-- `BoxSurvivalSecurity`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, Sprite
-- `BoxSyringe`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, Sprite
-- `BoxZiptie`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, Sprite
-- `BrbSign`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
+- `BookMorgue`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BookSecurity`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BookSun`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Bookshelf`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Occluder, Physics, Sprite, Transform, UserInterface
+- `BoozeDispenserMachineCircuitboard`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BorgCharger`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, GenericVisualizer, Sprite
+- `BorgModuleClowning`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxBeaker`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxBeanbag`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxBodyBag`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxCardboard`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxDonkSoftBox`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxFlashbang`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxForensicPad`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxHandcuff`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxLatexGloves`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxLethalshot`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxLightMixed`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxMRE`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxMousetrap`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxMouthSwab`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxPillCanister`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxShotgunFlare`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxShotgunPractice`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxShotgunSlug`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxSterileMask`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxSurvivalSecurity`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxSyringe`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BoxZiptie`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `BrbSign`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `BriefcaseBrown`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `BrigTimer`: Component registration not located by the C# RegisterComponent scan: AccessReader
-- `BrokenBottle`: Component registration not located by the C# RegisterComponent scan: Execution, MeleeWeapon, Sharp, SpaceGarbage, Sprite, Tag, ThrowableBlocked, ToolRefinable
-- `Brutepack`: Component registration not located by the C# RegisterComponent scan: Healing, Sprite, Stack, Tag
-- `Brutepack1`: Component registration not located by the C# RegisterComponent scan: Stack
-- `Bucket`: Component registration not located by the C# RegisterComponent scan: Armor, Clothing, Edible, SolutionContainerManager, SolutionTransfer, Sprite, Tag
-- `ButchCleaver`: Component registration not located by the C# RegisterComponent scan: BoneSaw, Fixtures, MeleeWeapon, Scalpel, Sprite, Tag
-- `CableApcExtension`: Component registration not located by the C# RegisterComponent scan: Icon, NodeContainer, PowerProvider, Sprite
-- `CableApcStack`: Component registration not located by the C# RegisterComponent scan: Appearance, Extractable, SolutionContainerManager, Sprite, Stack
-- `CableApcStack1`: Component registration not located by the C# RegisterComponent scan: Sprite, Stack
-- `CableApcStack10`: Component registration not located by the C# RegisterComponent scan: Sprite, Stack
-- `CableHV`: Component registration not located by the C# RegisterComponent scan: Icon, NodeContainer, Sprite
-- `CableHVStack`: Component registration not located by the C# RegisterComponent scan: Appearance, Extractable, SolutionContainerManager, Sprite, Stack
-- `CableHVStack1`: Component registration not located by the C# RegisterComponent scan: Sprite, Stack
-- `CableHVStack10`: Component registration not located by the C# RegisterComponent scan: Sprite, Stack
-- `CableMV`: Component registration not located by the C# RegisterComponent scan: Icon, NodeContainer, Sprite
-- `CableMVStack1`: Component registration not located by the C# RegisterComponent scan: Sprite, Stack
-- `CableTerminal`: Component registration not located by the C# RegisterComponent scan: Appearance, CollideOnAnchor, NodeContainer, RCDDeconstructable, Sprite, Transform, Visibility
+- `BrokenBottle`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Brutepack`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Bucket`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ButchCleaver`: Component registration not located by the C# RegisterComponent scan: Fixtures, Sprite
+- `CableApcExtension`: Component registration not located by the C# RegisterComponent scan: Icon, PowerProvider, Sprite
+- `CableApcStack`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `CableApcStack1`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `CableApcStack10`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `CableHV`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `CableHVStack`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `CableHVStack1`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `CableHVStack10`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `CableMV`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `CableMVStack1`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `CableTerminal`: Component registration not located by the C# RegisterComponent scan: Appearance, CollideOnAnchor, Sprite, Transform, Visibility
 - `CandleRedInfinite`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `CannabisSeeds`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `CaptainIDCard`: Component registration not located by the C# RegisterComponent scan: Sprite, StealTarget, SupermatterImmune, Tag
-- `CarbonDioxideCanister`: Component registration not located by the C# RegisterComponent scan: GasCanister, Lock, Sprite
+- `CaptainIDCard`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `CarbonDioxideCanister`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `Carpet`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
 - `CarpetBlack`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
 - `CarpetBlue`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
-- `CarpetChapel`: Component registration not located by the C# RegisterComponent scan: Fixtures, Icon, Physics, Sprite, Tag, TrayScanReveal
+- `CarpetChapel`: Component registration not located by the C# RegisterComponent scan: Fixtures, Icon, Physics, Sprite
 - `CarpetGreen`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
 - `CarpetPink`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
 - `CarpetPurple`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
 - `CarpetSBlue`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
-- `CartridgePistol`: Component registration not located by the C# RegisterComponent scan: CartridgeAmmo
-- `Catwalk`: Component registration not located by the C# RegisterComponent scan: Anchorable, FootstepModifier, Icon, RCDDeconstructable, Rotatable, Sprite, Tag, Transform, TrayScanReveal
+- `Catwalk`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite, Transform
 - `CelloInstrument`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `Chair`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `ChairBrass`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `ChairFolding`: Component registration not located by the C# RegisterComponent scan: Appearance, DamageExaminable, MeleeWeapon, Rotatable, Sprite
-- `ChairFoldingSpawnFolded`: Component registration not located by the C# RegisterComponent scan: Foldable, Strap
+- `ChairFolding`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
 - `ChairGreyscale`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `ChairOfficeDark`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `ChairOfficeLight`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `ChairPilotSeat`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `ChairRitual`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `ChairWood`: Component registration not located by the C# RegisterComponent scan: Sprite, Tag
-- `CheapLighter`: Component registration not located by the C# RegisterComponent scan: RandomSprite, SolutionContainerManager, Sprite
-- `CheckerBoard`: Component registration not located by the C# RegisterComponent scan: Sprite, TabletopGame
-- `ChemDispenser`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ChemDispenserMachineCircuitboard`: Component registration not located by the C# RegisterComponent scan: MachineBoard, Sprite
-- `ChemMaster`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, ActivatableUIRequiresPower, Appearance, AutomationSlots, ContainerContainer, DumpableSolution, Fixtures, GenericVisualizer, Icon, Physics, SolutionContainerManager, Sprite, UserInterface, WiresPanel
-- `ChemicalMedipen`: Component registration not located by the C# RegisterComponent scan: Injector, SolutionContainerManager, SpaceGarbage, Sprite, Tag
-- `ChemistryHotplate`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, ItemPlacer, PlaceableSurface, Sprite
-- `ChessBoard`: Component registration not located by the C# RegisterComponent scan: Sprite, TabletopGame
+- `ChairWood`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `CheapLighter`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `CheckerBoard`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ChemDispenserMachineCircuitboard`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ChemMaster`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Fixtures, GenericVisualizer, Icon, Physics, Sprite, UserInterface
+- `ChemicalMedipen`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ChemistryHotplate`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, Sprite
+- `ChessBoard`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `ChurchOrganInstrument`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `CigCartonGreen`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, SpaceGarbage, Sprite, Storage, Tag
+- `CigCartonGreen`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `CigPackBlack`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `Cigar`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, Tag
-- `CigarGold`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, Tag
-- `CigarGoldCase`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `Cigarette`: Component registration not located by the C# RegisterComponent scan: Clothing, SpaceGarbage, Sprite, Tag
-- `CigaretteOmnizine`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager
-- `CigaretteSpent`: Component registration not located by the C# RegisterComponent scan: Smokable, SolutionContainerManager, Sprite, Tag
-- `CigaretteSyndicate`: Component registration not located by the C# RegisterComponent scan: Extractable, SolutionContainerManager
-- `CircuitImprinter`: Component registration not located by the C# RegisterComponent scan: Lathe, MaterialStorage, OreSiloClient, RequireProjectileTarget, Sprite
-- `ClosetBombFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ClosetChefFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
+- `Cigar`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `CigarGold`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Cigarette`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `CigaretteSpent`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `CircuitImprinter`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `ClosetEmergency`: Component registration not located by the C# RegisterComponent scan: Appearance
-- `ClosetEmergencyFilledRandom`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ClosetEmergencyN2FilledRandom`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ClosetFireFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ClosetJanitorFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ClosetL3Filled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ClosetL3JanitorFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ClosetL3SecurityFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ClosetL3VirologyFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ClosetLegalFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
 - `ClosetMaintenance`: Component registration not located by the C# RegisterComponent scan: Appearance
-- `ClosetMaintenanceFilledRandom`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, Tag
-- `ClosetRadiationSuitFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ClosetToolFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ClosetWallEmergencyFilledRandom`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ClosetWallFireFilledRandom`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ClosetWallMaintenanceFilledRandom`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
 - `ClothingBackpackDuffelCargo`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `ClothingBackpackDuffelGenetics`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `ClothingBackpackDuffelSurgeryFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ClothingBeltMedicalFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ClothingBeltMercWebbing`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingBeltPlantFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ClothingBeltUtility`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, Tag
-- `ClothingBeltUtilityFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ClothingEyesBlindfold`: Component registration not located by the C# RegisterComponent scan: Clothing, FlashImmunity, Sprite
-- `ClothingEyesGlasses`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, Tag
-- `ClothingEyesGlassesChemical`: Component registration not located by the C# RegisterComponent scan: Clothing, IdentityBlocker, SolutionScanner, Sprite, Tag
-- `ClothingEyesGlassesSecurity`: Component registration not located by the C# RegisterComponent scan: Armor, Clothing, EyeProtection, FlashImmunity, IdentityBlocker, Sprite, Tag
-- `ClothingEyesGlassesSunglasses`: Component registration not located by the C# RegisterComponent scan: EyeProtection, FlashImmunity, Tag
-- `ClothingEyesHudMedical`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, Tag
-- `ClothingEyesHudSecurity`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, Tag
-- `ClothingHandsGlovesColorBlack`: Component registration not located by the C# RegisterComponent scan: Butcherable, Clothing, Sprite
-- `ClothingHandsGlovesColorBrown`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingHandsGlovesColorGray`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingHandsGlovesColorWhite`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingHandsGlovesColorYellowBudget`: Component registration not located by the C# RegisterComponent scan: Armor, Tag
-- `ClothingHandsGlovesFingerlessInsulated`: Component registration not located by the C# RegisterComponent scan: Clothing, DamageOnInteractProtection, Sprite
-- `ClothingHandsGlovesLatex`: Component registration not located by the C# RegisterComponent scan: Clothing, FingerprintMask, Sprite
-- `ClothingHandsGlovesLeather`: Component registration not located by the C# RegisterComponent scan: Clothing, DamageOnInteractProtection, FingerprintMask, Sprite
-- `ClothingHandsGlovesNitrile`: Component registration not located by the C# RegisterComponent scan: Clothing, FingerprintMask, Sprite
-- `ClothingHandsGlovesPowerglove`: Component registration not located by the C# RegisterComponent scan: Clothing, FingerprintMask, Sprite
-- `ClothingHeadHatAnimalCat`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingHeadHatAnimalCatBlack`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingHeadHatAnimalHeadslime`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingHeadHatAnimalMonkey`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingHeadHatBeretBrigmedic`: Component registration not located by the C# RegisterComponent scan: Armor, Clothing, Sprite, Tag
-- `ClothingHeadHatBeretEngineering`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, Tag
-- `ClothingHeadHatBeretMerc`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, Tag
-- `ClothingHeadHatBeretRND`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, Tag
-- `ClothingHeadHatCargosoft`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, Tag
-- `ClothingHeadHatChef`: Component registration not located by the C# RegisterComponent scan: Clothing, ContainerContainer, PilotedClothing, Sprite, Storage, Tag, UserInterface
-- `ClothingHeadHatHardhatYellow`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingHeadHatHardhatYellowDark`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingHeadHatHoodMoth`: Component registration not located by the C# RegisterComponent scan: Clothing, HideLayerClothing, IdentityBlocker, Sprite, Tag
-- `ClothingHeadHatHoodNunHood`: Component registration not located by the C# RegisterComponent scan: Clothing, HideLayerClothing, Sprite, Tag
-- `ClothingHeadHatHopcap`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, Tag
-- `ClothingHeadHatPirate`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, Tag
-- `ClothingHeadHatRichard`: Component registration not located by the C# RegisterComponent scan: Clothing, HideLayerClothing, IdentityBlocker, IngestionBlocker, Sprite
-- `ClothingHeadHatSecsoft`: Component registration not located by the C# RegisterComponent scan: Armor, Clothing, Sprite
-- `ClothingHeadHatShrineMaidenWig`: Component registration not located by the C# RegisterComponent scan: Clothing, HideLayerClothing, Sprite, Tag
-- `ClothingHeadHatSombrero`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, Tag
-- `ClothingHeadHatTacticalMaidHeadband`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingHeadHatUshanka`: Component registration not located by the C# RegisterComponent scan: Appearance, Clothing, Foldable, FoldableClothing, Sprite, Tag
-- `ClothingHeadHatVioletwizard`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, Tag
-- `ClothingHeadHatWatermelon`: Component registration not located by the C# RegisterComponent scan: Armor, Clothing, Sprite
-- `ClothingHeadHatWelding`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, Tag
-- `ClothingHeadHatWeldingMaskFlameBlue`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingHeadHatWeldingMaskPainted`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingHeadHatWitch1`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, Tag
-- `ClothingHeadHelmetBasic`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, Tag
-- `ClothingHeadHelmetCosmonaut`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingHeadHelmetEVALarge`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, Tag
-- `ClothingHeadHelmetRiot`: Component registration not located by the C# RegisterComponent scan: Armor, Clothing, IngestionBlocker, Sprite
-- `ClothingHeadHelmetTemplar`: Component registration not located by the C# RegisterComponent scan: Clothing, IdentityBlocker, IngestionBlocker, Sprite, Tag
-- `ClothingHeadPyjamaSyndicateRed`: Component registration not located by the C# RegisterComponent scan: Clothing, HideLayerClothing, Sprite
-- `ClothingHeadsetCargo`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingHeadsetSecurity`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingHeadsetService`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingMaskBandGreen`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingMaskBandRed`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingMaskBear`: Component registration not located by the C# RegisterComponent scan: Clothing, HideLayerClothing, IdentityBlocker, Sprite, Tag
-- `ClothingMaskBee`: Component registration not located by the C# RegisterComponent scan: Clothing, HideLayerClothing, IdentityBlocker, Sprite, Tag
-- `ClothingMaskBreath`: Component registration not located by the C# RegisterComponent scan: BreathMask, Clothing, IngestionBlocker, Sprite, Tag
-- `ClothingMaskBreathMedical`: Component registration not located by the C# RegisterComponent scan: BreathMask, Clothing, IngestionBlocker, Sprite, Tag
-- `ClothingMaskFox`: Component registration not located by the C# RegisterComponent scan: Clothing, HideLayerClothing, IdentityBlocker, Sprite, Tag
-- `ClothingMaskGas`: Component registration not located by the C# RegisterComponent scan: BreathMask, Clothing, HideLayerClothing, IdentityBlocker, IngestionBlocker, Sprite, Tag
-- `ClothingMaskGasAtmos`: Component registration not located by the C# RegisterComponent scan: Armor, Clothing, Sprite, Tag
-- `ClothingMaskGasMerc`: Component registration not located by the C# RegisterComponent scan: Armor, Clothing, IngestionBlocker, Sprite, Tag
-- `ClothingMaskGasSecurity`: Component registration not located by the C# RegisterComponent scan: Armor, Clothing, Hailer, IngestionBlocker, Sprite, Tag
-- `ClothingMaskJoy`: Component registration not located by the C# RegisterComponent scan: BreathMask, Clothing, HideLayerClothing, IdentityBlocker, Sprite, Tag
-- `ClothingMaskMuzzle`: Component registration not located by the C# RegisterComponent scan: Clothing, EmoteBlocker, IngestionBlocker, Sprite, Tag
-- `ClothingMaskPlague`: Component registration not located by the C# RegisterComponent scan: BreathMask, Clothing, HideLayerClothing, IdentityBlocker, IngestionBlocker, Sprite
-- `ClothingMaskRat`: Component registration not located by the C# RegisterComponent scan: Clothing, HideLayerClothing, IdentityBlocker, Sprite, Tag
-- `ClothingMaskRaven`: Component registration not located by the C# RegisterComponent scan: Clothing, HideLayerClothing, IdentityBlocker, Sprite, Tag
-- `ClothingMaskSexyMime`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingMaskSterile`: Component registration not located by the C# RegisterComponent scan: Clothing, IdentityBlocker, IngestionBlocker, Sprite
-- `ClothingNeckCloakVoid`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite, ToggleableClothing, TypingIndicatorClothing, UserInterface
-- `ClothingNeckScarfStripedBlue`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingNeckScarfStripedGreen`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingNeckScarfStripedLightBlue`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingNeckScarfStripedSyndieRed`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingNeckScarfStripedZebra`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingOuterArmorBulletproof`: Component registration not located by the C# RegisterComponent scan: Armor, Clothing, ExplosionResistance, Sprite
-- `ClothingOuterArmorRiot`: Component registration not located by the C# RegisterComponent scan: Armor, Clothing, ExplosionResistance, Sprite, StaminaResistance
-- `ClothingOuterCoatBomber`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingOuterCoatLab`: Component registration not located by the C# RegisterComponent scan: Armor, Clothing, Sprite
-- `ClothingOuterCoatLabGene`: Component registration not located by the C# RegisterComponent scan: Armor, Clothing, Sprite
-- `ClothingOuterHardsuitAtmos`: Component registration not located by the C# RegisterComponent scan: Armor, Clothing, ClothingSpeedModifier, ExplosionResistance, FireProtection, HeldSpeedModifier, Sprite, Tag, ToggleableClothing
-- `ClothingOuterHardsuitEVAPrisoner`: Component registration not located by the C# RegisterComponent scan: Clothing, ClothingSpeedModifier, HeldSpeedModifier, Sprite, Tag
-- `ClothingOuterHardsuitSalvage`: Component registration not located by the C# RegisterComponent scan: Armor, Clothing, ClothingSpeedModifier, ExplosionResistance, HeldSpeedModifier, Sprite, StaminaResistance, Tag, ToggleableClothing
-- `ClothingOuterNunRobe`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingOuterStraightjacket`: Component registration not located by the C# RegisterComponent scan: Handcuff, Sprite
-- `ClothingOuterSuitEmergency`: Component registration not located by the C# RegisterComponent scan: Clothing, ClothingSpeedModifier, HeldSpeedModifier, Sprite, Tag, ToggleableClothing
-- `ClothingOuterSuitFire`: Component registration not located by the C# RegisterComponent scan: Armor, Clothing, ClothingSpeedModifier, FireProtection, HeldSpeedModifier, ProtectedFromStepTriggers, Sprite, ZombificationResistance
-- `ClothingOuterSuitShrineMaiden`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingOuterWinterClown`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingOuterWinterMime`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, ToggleableClothing
-- `ClothingOuterWinterMiner`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, ToggleableClothing
-- `ClothingOuterWinterMusician`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingOuterWinterPara`: Component registration not located by the C# RegisterComponent scan: Armor, Clothing, Sprite, ToggleableClothing
-- `ClothingOuterWinterSyndie`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, ToggleableClothing
-- `ClothingOuterWinterWeb`: Component registration not located by the C# RegisterComponent scan: Butcherable, Clothing, FlavorProfile, SolutionContainerManager, Sprite, ToggleableClothing
-- `ClothingOuterWizardViolet`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, Tag
-- `ClothingShoeSlippersDuck`: Component registration not located by the C# RegisterComponent scan: Clothing, FootstepModifier, Sprite, WaddleWhenWorn
-- `ClothingShoesBootsWinter`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingUniformJumpskirtJanimaidmini`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingUniformJumpskirtTacticalMaid`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingUniformJumpsuitHawaiBlack`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingUniformJumpsuitPyjamaSyndicateBlack`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingUniformJumpsuitPyjamaSyndicatePink`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingUniformJumpsuitPyjamaSyndicateRed`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `ClothingUniformJumpsuitSecGrey`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `CluwneHorn`: Component registration not located by the C# RegisterComponent scan: Clothing, EmitSoundOnActivate, EmitSoundOnCollide, EmitSoundOnLand, EmitSoundOnTrigger, EmitSoundOnUse, MeleeWeapon, Sprite, Tag
+- `ClothingBeltMercWebbing`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingBeltUtility`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingEyesBlindfold`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingEyesGlasses`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingEyesGlassesChemical`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingEyesGlassesSecurity`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingEyesHudMedical`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingEyesHudSecurity`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHandsGlovesColorBlack`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHandsGlovesColorBrown`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHandsGlovesColorGray`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHandsGlovesColorWhite`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHandsGlovesFingerlessInsulated`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHandsGlovesLatex`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHandsGlovesLeather`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHandsGlovesNitrile`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHandsGlovesPowerglove`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatAnimalCat`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatAnimalCatBlack`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatAnimalHeadslime`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatAnimalMonkey`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatBeretBrigmedic`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatBeretEngineering`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatBeretMerc`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatBeretRND`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatCargosoft`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatChef`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite, UserInterface
+- `ClothingHeadHatHardhatYellow`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatHardhatYellowDark`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatHoodMoth`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatHoodNunHood`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatHopcap`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatPirate`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatRichard`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatSecsoft`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatShrineMaidenWig`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatSombrero`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatTacticalMaidHeadband`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatUshanka`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `ClothingHeadHatVioletwizard`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatWatermelon`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatWelding`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatWeldingMaskFlameBlue`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatWeldingMaskPainted`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHatWitch1`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHelmetBasic`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHelmetCosmonaut`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHelmetEVALarge`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHelmetRiot`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadHelmetTemplar`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadPyjamaSyndicateRed`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadsetCargo`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadsetSecurity`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingHeadsetService`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingMaskBandGreen`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingMaskBandRed`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingMaskBear`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingMaskBee`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingMaskBreath`: Component registration not located by the C# RegisterComponent scan: BreathMask, Sprite
+- `ClothingMaskBreathMedical`: Component registration not located by the C# RegisterComponent scan: BreathMask, Sprite
+- `ClothingMaskFox`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingMaskGas`: Component registration not located by the C# RegisterComponent scan: BreathMask, Sprite
+- `ClothingMaskGasAtmos`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingMaskGasMerc`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingMaskGasSecurity`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingMaskJoy`: Component registration not located by the C# RegisterComponent scan: BreathMask, Sprite
+- `ClothingMaskMuzzle`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingMaskPlague`: Component registration not located by the C# RegisterComponent scan: BreathMask, Sprite
+- `ClothingMaskRat`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingMaskRaven`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingMaskSexyMime`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingMaskSterile`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingNeckCloakVoid`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite, UserInterface
+- `ClothingNeckScarfStripedBlue`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingNeckScarfStripedGreen`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingNeckScarfStripedLightBlue`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingNeckScarfStripedSyndieRed`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingNeckScarfStripedZebra`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterArmorBulletproof`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterArmorRiot`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterCoatBomber`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterCoatLab`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterCoatLabGene`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterHardsuitAtmos`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterHardsuitEVAPrisoner`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterHardsuitSalvage`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterNunRobe`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterStraightjacket`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterSuitEmergency`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterSuitFire`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterSuitShrineMaiden`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterWinterClown`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterWinterMime`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterWinterMiner`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterWinterMusician`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterWinterPara`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterWinterSyndie`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterWinterWeb`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingOuterWizardViolet`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingShoeSlippersDuck`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingShoesBootsWinter`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingUniformJumpskirtJanimaidmini`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingUniformJumpskirtTacticalMaid`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingUniformJumpsuitHawaiBlack`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingUniformJumpsuitPyjamaSyndicateBlack`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingUniformJumpsuitPyjamaSyndicatePink`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingUniformJumpsuitPyjamaSyndicateRed`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ClothingUniformJumpsuitSecGrey`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `CluwneHorn`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `Cobweb1`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite, Transform
 - `Cobweb2`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
-- `CombatKnife`: Component registration not located by the C# RegisterComponent scan: DisarmMalus, EmbeddableProjectile, Fixtures, GunUpgradeBayonet, ItemUpgrade, LandAtCursor, MeleeWeapon, Sprite, Tag, ThrowableBlocked, ThrowingAngle
+- `CombatKnife`: Component registration not located by the C# RegisterComponent scan: Fixtures, Sprite
 - `ComfyChair`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `CommsComputerCircuitboard`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `ComputerAlert`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, AtmosAlertsComputer, Computer, GenericVisualizer, Sprite, UserInterface
-- `ComputerAnalysisConsole`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, AnalysisConsole, Computer, DeviceList, PointLight, Sprite, UserInterface
+- `ComputerAlert`: Component registration not located by the C# RegisterComponent scan: GenericVisualizer, Sprite, UserInterface
+- `ComputerAnalysisConsole`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, UserInterface
 - `ComputerBroken`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `ComputerCargoBounty`: Component registration not located by the C# RegisterComponent scan: AccessReader, ActivatableUI, CargoBountyConsole, Computer, PointLight, Sprite, UserInterface
-- `ComputerCargoOrders`: Component registration not located by the C# RegisterComponent scan: AccessReader, ActivatableUI, ActiveRadio, CargoOrderConsole, Computer, PointLight, Sprite, UserInterface, WirelessNetworkConnection
-- `ComputerCloningConsole`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, Computer, DeviceList, PointLight, Speech, Sprite, UserInterface
-- `ComputerComms`: Component registration not located by the C# RegisterComponent scan: AccessReader, ActivatableUI, Computer, PointLight, Sprite, UserInterface
-- `ComputerCrewMonitoring`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, Computer, PointLight, Sprite, UserInterface, WirelessNetworkConnection
-- `ComputerCriminalRecords`: Component registration not located by the C# RegisterComponent scan: AccessReader, ActivatableUI, Computer, CriminalRecordsConsole, PointLight, Sprite, UserInterface
+- `ComputerCargoBounty`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, UserInterface
+- `ComputerCargoOrders`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, UserInterface, WirelessNetworkConnection
+- `ComputerCloningConsole`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, UserInterface
+- `ComputerComms`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, UserInterface
+- `ComputerCrewMonitoring`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, UserInterface, WirelessNetworkConnection
+- `ComputerCriminalRecords`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, UserInterface
 - `ComputerFrame`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, Sprite
-- `ComputerId`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, Computer, ContainerContainer, IdCardConsole, PointLight, Speech, Sprite, UserInterface
-- `ComputerMassMedia`: Component registration not located by the C# RegisterComponent scan: AccessReader, ActivatableUI, Computer, NewsWriter, Sprite, Transform, UserInterface
-- `ComputerMedicalRecords`: Component registration not located by the C# RegisterComponent scan: Computer, PointLight, Sprite
-- `ComputerPowerMonitoring`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, Computer, NodeContainer, PointLight, PowerMonitoringCableNetworks, PowerMonitoringConsole, Sprite, UserInterface
-- `ComputerRadar`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, Computer, PointLight, RadarConsole, Sprite, UserInterface
-- `ComputerResearchAndDevelopment`: Component registration not located by the C# RegisterComponent scan: AccessReader, ActivatableUI, ActiveRadio, Computer, PointLight, Sprite, TechnologyDatabase, UserInterface
-- `ComputerSalvageExpedition`: Component registration not located by the C# RegisterComponent scan: AccessReader, ActivatableUI, ActivatableUIRequiresPower, Appearance, Computer, GenericVisualizer, PointLight, SalvageExpeditionConsole, Sprite, UserInterface
-- `ComputerShuttle`: Component registration not located by the C# RegisterComponent scan: Computer, Sprite
-- `ComputerShuttleCargo`: Component registration not located by the C# RegisterComponent scan: Computer, PointLight, RadarConsole, Sprite, StealTarget
-- `ComputerSolarControl`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, Computer, PointLight, Sprite, Tag, UserInterface
-- `ComputerStationRecords`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, Computer, GeneralStationRecordConsole, PointLight, UserInterface
-- `ComputerSurveillanceCameraMonitor`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, Computer, Sprite, Transform, UserInterface, WiredNetworkConnection
-- `ComputerTelevision`: Component registration not located by the C# RegisterComponent scan: Computer, Fixtures, PointLight, Sprite
-- `ContainmentFieldGenerator`: Component registration not located by the C# RegisterComponent scan: Anchorable, Appearance, ContainmentFieldGenerator, Fixtures, GenericVisualizer, Icon, PointLight, Sprite
-- `ConveyorBelt`: Component registration not located by the C# RegisterComponent scan: Appearance, Conveyor, Fixtures, GenericVisualizer, Physics, Rotatable, Sprite, Transform, WirelessNetworkConnection
-- `CowToolboxFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `CrateArtifactContainer`: Component registration not located by the C# RegisterComponent scan: AccessReader, Appearance, ContainerContainer, EntityStorage, Fixtures, GenericVisualizer, Icon, Lock, Physics, PlaceableSurface, Sprite, SuppressArtifactContainer, Transform, Weldable
-- `CrateEngineeringAMEControl`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `CrateEngineeringAMEJar`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `CrateEngineeringAMEShielding`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `CrateEngineeringCableBulk`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `CrateFilledSpawner`: Component registration not located by the C# RegisterComponent scan: EntityTableSpawner, Sprite
-- `CrateFreezer`: Component registration not located by the C# RegisterComponent scan: ExplosionResistance, Icon, Paintable, Sprite
-- `CrateFunBoardGames`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `CrateGenericSteel`: Component registration not located by the C# RegisterComponent scan: Icon, Paintable, Reflect, Sprite
-- `CrateMedicalSurgery`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `CrateNPCHamlet`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `CratePlastic`: Component registration not located by the C# RegisterComponent scan: Icon, Paintable, Sprite
-- `CrateServiceJanitorialSupplies`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `CrateServicePersonnel`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
+- `ComputerId`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, PointLight, Sprite, UserInterface
+- `ComputerMassMedia`: Component registration not located by the C# RegisterComponent scan: Sprite, Transform, UserInterface
+- `ComputerMedicalRecords`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `ComputerPowerMonitoring`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, UserInterface
+- `ComputerRadar`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, UserInterface
+- `ComputerResearchAndDevelopment`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, UserInterface
+- `ComputerSalvageExpedition`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, PointLight, Sprite, UserInterface
+- `ComputerShuttle`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ComputerShuttleCargo`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `ComputerSolarControl`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, UserInterface
+- `ComputerStationRecords`: Component registration not located by the C# RegisterComponent scan: PointLight, UserInterface
+- `ComputerSurveillanceCameraMonitor`: Component registration not located by the C# RegisterComponent scan: Sprite, Transform, UserInterface, WiredNetworkConnection
+- `ComputerTelevision`: Component registration not located by the C# RegisterComponent scan: Fixtures, PointLight, Sprite
+- `ContainmentFieldGenerator`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, GenericVisualizer, Icon, PointLight, Sprite
+- `ConveyorBelt`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, GenericVisualizer, Physics, Sprite, Transform, WirelessNetworkConnection
+- `CrateArtifactContainer`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Fixtures, GenericVisualizer, Icon, Physics, Sprite, Transform
+- `CrateFilledSpawner`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `CrateFreezer`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `CrateGenericSteel`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `CratePlastic`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
 - `CrateStoneGrave`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
-- `CrateTrashCart`: Component registration not located by the C# RegisterComponent scan: Icon, Paintable, Sprite
-- `CrateTrashCartFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `CrateTrashCartJani`: Component registration not located by the C# RegisterComponent scan: AccessReader, Icon, Paintable, Sprite
-- `CrateVendingMachineRestockDonutFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `CrateWoodenGrave`: Component registration not located by the C# RegisterComponent scan: EntityStorage, Grave, Icon, Physics, ProRottingContainer, Sprite
-- `CrayonBox`: Component registration not located by the C# RegisterComponent scan: Appearance, EntityTableContainerFill, Sprite, Storage
-- `CrayonMime`: Component registration not located by the C# RegisterComponent scan: Crayon, Sprite, Tag
-- `Crematorium`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Crematorium, EntityStorage, EntityStorageLayingDownOverride, Fixtures, GenericVisualizer, Physics, Sprite, Transform
-- `CrewMonitoringServer`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, GenericVisualizer, Sprite, WirelessNetworkConnection, WiresPanel
+- `CrateTrashCart`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `CrateTrashCartJani`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `CrateWoodenGrave`: Component registration not located by the C# RegisterComponent scan: Icon, Physics, Sprite
+- `CrayonBox`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `CrayonMime`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Crematorium`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Fixtures, GenericVisualizer, Physics, Sprite, Transform
+- `CrewMonitoringServer`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, GenericVisualizer, Sprite, WirelessNetworkConnection
 - `Crowbar`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `CrowbarRed`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite, Tag
-- `CryoPod`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, ActivatableUIRequiresPower, Appearance, AtmosMonitoringConsoleDevice, Climbable, ContainerContainer, CryoPod, Fixtures, HealthAnalyzer, NodeContainer, PointLight, Sprite, Transform, UserInterface, WiresPanel
-- `CryoxadoneBeakerSmall`: Component registration not located by the C# RegisterComponent scan: Label, SolutionContainerManager
+- `CrowbarRed`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `CryoPod`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Fixtures, PointLight, Sprite, Transform, UserInterface
 - `CrystalBlue`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
 - `CrystalCyan`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
-- `CrystalGreen`: Component registration not located by the C# RegisterComponent scan: Anchorable, Fixtures, Physics, PointLight, Reflect, Sprite
+- `CrystalGreen`: Component registration not located by the C# RegisterComponent scan: Fixtures, Physics, PointLight, Sprite
 - `CrystalGrey`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
 - `CrystalOrange`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
 - `CrystalPink`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
-- `CrystalSpawner`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
+- `CrystalSpawner`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `CurtainsOrange`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `CyborgEndoskeleton`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Fixtures, Physics, Pullable, Sprite
-- `DefaultStationBeaconAISatellite`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconAME`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconAnomalyGenerator`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconArmory`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconArrivals`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon, Tag
-- `DefaultStationBeaconArtifactLab`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconAtmospherics`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconBar`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconBotany`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconBridge`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconCERoom`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconCMORoom`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconCaptainsQuarters`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconCargoBay`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconCargoReception`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconChapel`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconChemistry`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconCourtroom`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconCryonics`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconCryosleep`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon, Tag
-- `DefaultStationBeaconDetectiveRoom`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconDisposals`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconDorms`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconEVAStorage`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconEvac`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconGravGen`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconHOPOffice`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconHOSRoom`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconJanitorsCloset`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconKitchen`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconLawOffice`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconLibrary`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconMedbay`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconMorgue`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconQMRoom`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconRDRoom`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconRobotics`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconSalvage`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconSecurityCheckpoint`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconServerRoom`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconSingularity`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconSolars`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon, Tag
-- `DefaultStationBeaconSurgery`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconTechVault`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconTheater`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconToolRoom`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconVault`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `DefaultStationBeaconWardensOffice`: Component registration not located by the C# RegisterComponent scan: NavMapBeacon
-- `Defibrillator`: Component registration not located by the C# RegisterComponent scan: MultiHandedItem, PowerCellDraw, ToggleCellDraw
-- `DeployableBarrier`: Component registration not located by the C# RegisterComponent scan: AccessReader, Appearance, DeployableBarrier, Fixtures, Lock, Physics, PointLight, Sprite, Transform
-- `DeskBell`: Component registration not located by the C# RegisterComponent scan: EmitSoundOnLand, EmitSoundOnTrigger, EmitSoundOnUse, InteractionPopup, MeleeWeapon, Sprite, Tag
+- `CyborgEndoskeleton`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Fixtures, Physics, Sprite
+- `DeployableBarrier`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, Physics, PointLight, Sprite, Transform
+- `DeskBell`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `DiseaseDiagnoser`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, GenericVisualizer, Sprite
-- `DiseaseSwab`: Component registration not located by the C# RegisterComponent scan: DiseaseSwab, Sprite, Tag
+- `DiseaseSwab`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `DisposalBend`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Fixtures, GenericVisualizer, Sprite
-- `DisposalJunction`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Fixtures, Flippable, GenericVisualizer, Sprite
-- `DisposalJunctionFlipped`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Fixtures, Flippable, GenericVisualizer, Sprite
+- `DisposalJunction`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Fixtures, GenericVisualizer, Sprite
+- `DisposalJunctionFlipped`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Fixtures, GenericVisualizer, Sprite
 - `DisposalPipe`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, GenericVisualizer, Sprite
 - `DisposalPipeBroken`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `DisposalRouterFlipped`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Fixtures, Flippable, GenericVisualizer, Sprite
+- `DisposalRouterFlipped`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Fixtures, GenericVisualizer, Sprite
 - `DisposalTrunk`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Fixtures, GenericVisualizer, Sprite
-- `DisposalUnit`: Component registration not located by the C# RegisterComponent scan: DisposalUnit, RequireProjectileTarget, Rummageable, Sprite, UserInterface
+- `DisposalUnit`: Component registration not located by the C# RegisterComponent scan: Sprite, UserInterface
 - `DisposalYJunction`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Fixtures, GenericVisualizer, Sprite
-- `DogBed`: Component registration not located by the C# RegisterComponent scan: Sprite, Strap
-- `DonkpocketBoxSpawner`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `DoorElectronics`: Component registration not located by the C# RegisterComponent scan: AccessReader, ActivatableUI, DoorElectronics, Sprite, Tag, UserInterface
-- `DoubleEmergencyNitrogenTankFilled`: Component registration not located by the C# RegisterComponent scan: GasTank
-- `DoubleEmergencyOxygenTankFilled`: Component registration not located by the C# RegisterComponent scan: GasTank
-- `Dresser`: Component registration not located by the C# RegisterComponent scan: Anchorable, ContainerContainer, Rotatable, Sprite, Storage, Tag, UserInterface
-- `DresserCaptainFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `DresserChiefEngineerFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `DresserChiefMedicalOfficerFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `DresserFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `DresserHeadOfPersonnelFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `DresserHeadOfSecurityFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `DresserQuarterMasterFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `DresserResearchDirectorFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `DresserWardenFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `DrinkAleBottleFull`: Component registration not located by the C# RegisterComponent scan: Label, Openable, Sealable, SolutionContainerManager, Sprite
-- `DrinkAntifreeze`: Component registration not located by the C# RegisterComponent scan: Icon, SolutionContainerManager
-- `DrinkBeerBottleFull`: Component registration not located by the C# RegisterComponent scan: Label, Openable, Sealable, SolutionContainerManager, Sprite, Tag
-- `DrinkBottleOfNothingFull`: Component registration not located by the C# RegisterComponent scan: Label, SolutionContainerManager, Sprite
-- `DrinkCanPack`: Component registration not located by the C# RegisterComponent scan: Appearance, EntityTableContainerFill, Sprite, Storage
-- `DrinkCarrotJuice`: Component registration not located by the C# RegisterComponent scan: Icon, SolutionContainerManager
-- `DrinkChangelingStingCan`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite
-- `DrinkCognacBottleFull`: Component registration not located by the C# RegisterComponent scan: Label, SolutionContainerManager, Sprite
-- `DrinkColaCan`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite, Tag
-- `DrinkCreamCarton`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite
-- `DrinkDoctorsDelightGlass`: Component registration not located by the C# RegisterComponent scan: Icon, SolutionContainerManager
-- `DrinkGlass`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite, TransformableContainer
+- `DogBed`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DonkpocketBoxSpawner`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DoorElectronics`: Component registration not located by the C# RegisterComponent scan: Sprite, UserInterface
+- `Dresser`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite, UserInterface
+- `DrinkAleBottleFull`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkAntifreeze`: Component registration not located by the C# RegisterComponent scan: Icon
+- `DrinkBeerBottleFull`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkBottleOfNothingFull`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkCanPack`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `DrinkCarrotJuice`: Component registration not located by the C# RegisterComponent scan: Icon
+- `DrinkChangelingStingCan`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkCognacBottleFull`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkColaCan`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkCreamCarton`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkDoctorsDelightGlass`: Component registration not located by the C# RegisterComponent scan: Icon
+- `DrinkGlass`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `DrinkGoldenCup`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `DrinkGrapeCan`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite
+- `DrinkGrapeCan`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `DrinkHosFlask`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `DrinkHotCoco`: Component registration not located by the C# RegisterComponent scan: Icon, SolutionContainerManager, Sprite
-- `DrinkHotCoffee`: Component registration not located by the C# RegisterComponent scan: Icon, SolutionContainerManager, Sprite
-- `DrinkIceCreamGlass`: Component registration not located by the C# RegisterComponent scan: Icon, SolutionContainerManager
-- `DrinkIcedTeaCan`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite
-- `DrinkMREFlask`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite
-- `DrinkManlyDorfGlass`: Component registration not located by the C# RegisterComponent scan: Icon, SolutionContainerManager
+- `DrinkHotCoco`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `DrinkHotCoffee`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `DrinkIceCreamGlass`: Component registration not located by the C# RegisterComponent scan: Icon
+- `DrinkIcedTeaCan`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkMREFlask`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkManlyDorfGlass`: Component registration not located by the C# RegisterComponent scan: Icon
 - `DrinkMug`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `DrinkMugBlack`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `DrinkMugBlue`: Component registration not located by the C# RegisterComponent scan: Sprite
@@ -549,388 +413,324 @@
 - `DrinkMugMoebius`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `DrinkMugOne`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `DrinkMugRed`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `DrinkNukieCan`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite
-- `DrinkPatronBottleFull`: Component registration not located by the C# RegisterComponent scan: Label, SolutionContainerManager, Sprite
-- `DrinkPoisonWineGlass`: Component registration not located by the C# RegisterComponent scan: Icon, SolutionContainerManager
-- `DrinkPoisonWinebottleFull`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite, Tag
-- `DrinkRootBeerFloatGlass`: Component registration not located by the C# RegisterComponent scan: Icon, SolutionContainerManager
-- `DrinkRumBottleFull`: Component registration not located by the C# RegisterComponent scan: Label, SolutionContainerManager, Sprite
-- `DrinkScrewdriverCocktailGlass`: Component registration not located by the C# RegisterComponent scan: Icon, SolutionContainerManager
-- `DrinkShaker`: Component registration not located by the C# RegisterComponent scan: ReactionMixer, Shakeable, SolutionContainerManager, Sprite
-- `DrinkShotGlass`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite
-- `DrinkSilencerGlass`: Component registration not located by the C# RegisterComponent scan: Icon, SolutionContainerManager
-- `DrinkSpaceMountainWindCan`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite
-- `DrinkTequilaBottleFull`: Component registration not located by the C# RegisterComponent scan: Label, SolutionContainerManager, Sprite
-- `DrinkVermouthBottleFull`: Component registration not located by the C# RegisterComponent scan: Label, SolutionContainerManager, Sprite
-- `DrinkVodkaBottleFull`: Component registration not located by the C# RegisterComponent scan: Label, SolutionContainerManager, Sprite
-- `DrinkVodkaGlass`: Component registration not located by the C# RegisterComponent scan: Icon, SolutionContainerManager
-- `DrinkWaterBottleFull`: Component registration not located by the C# RegisterComponent scan: Label, Sealable, SolutionContainerManager, Sprite, Tag
-- `DrinkWaterCup`: Component registration not located by the C# RegisterComponent scan: Appearance, Clothing, SolutionContainerManager, Sprite, Tag
-- `DrinkWhiskeyBottleFull`: Component registration not located by the C# RegisterComponent scan: Label, SolutionContainerManager, Sprite
-- `DrinkWhiskeyGlass`: Component registration not located by the C# RegisterComponent scan: Icon, SolutionContainerManager
-- `DrinkWineBottleFull`: Component registration not located by the C# RegisterComponent scan: Label, SolutionContainerManager, Sprite, Tag
-- `Dropper`: Component registration not located by the C# RegisterComponent scan: Appearance, Injector, SolutionContainerManager, Sprite, Tag, UserInterface
+- `DrinkNukieCan`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkPatronBottleFull`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkPoisonWineGlass`: Component registration not located by the C# RegisterComponent scan: Icon
+- `DrinkPoisonWinebottleFull`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkRootBeerFloatGlass`: Component registration not located by the C# RegisterComponent scan: Icon
+- `DrinkRumBottleFull`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkScrewdriverCocktailGlass`: Component registration not located by the C# RegisterComponent scan: Icon
+- `DrinkShaker`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkShotGlass`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkSilencerGlass`: Component registration not located by the C# RegisterComponent scan: Icon
+- `DrinkSpaceMountainWindCan`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkTequilaBottleFull`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkVermouthBottleFull`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkVodkaBottleFull`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkVodkaGlass`: Component registration not located by the C# RegisterComponent scan: Icon
+- `DrinkWaterBottleFull`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkWaterCup`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `DrinkWhiskeyBottleFull`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `DrinkWhiskeyGlass`: Component registration not located by the C# RegisterComponent scan: Icon
+- `DrinkWineBottleFull`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Dropper`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite, UserInterface
 - `EggplantSeeds`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `EmergencyLight`: Component registration not located by the C# RegisterComponent scan: Appearance, Battery, PointLight, RotatingLight, Sprite
-- `EmergencyMedipen`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite, Tag
-- `EmergencyOxygenTankFilled`: Component registration not located by the C# RegisterComponent scan: GasTank
+- `EmergencyLight`: Component registration not located by the C# RegisterComponent scan: Appearance, PointLight, Sprite
+- `EmergencyMedipen`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `EmergencyRollerBed`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `Emitter`: Component registration not located by the C# RegisterComponent scan: AccessReader, Anchorable, Appearance, Emitter, Fixtures, Gun, Lock, LockedAnchorable, LockedWiresPanel, NodeContainer, Physics, Pullable, Rotatable, Sprite, Transform, WirelessNetworkConnection
-- `ExosuitFabricator`: Component registration not located by the C# RegisterComponent scan: BlueprintReceiver, ContainerContainer, EmagLatheRecipes, Lathe, MaterialStorage, OreSiloClient, Sprite
+- `Emitter`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, Physics, Sprite, Transform, WirelessNetworkConnection
+- `ExosuitFabricator`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite
 - `ExplosivesSignMed`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `ExtinguisherCabinet`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `ExtinguisherCabinetOpen`: Component registration not located by the C# RegisterComponent scan: Openable
-- `FaxMachineBase`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, ActivatableUIRequiresPower, Appearance, AutomationSlots, ContainerContainer, FaxMachine, Faxecute, Fixtures, GenericVisualizer, Icon, Physics, RequireProjectileTarget, Sprite, StationAiWhitelist, UserInterface
-- `FaxMachineCaptain`: Component registration not located by the C# RegisterComponent scan: FaxMachine, StealTarget
+- `FaxMachineBase`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Fixtures, GenericVisualizer, Icon, Physics, Sprite, UserInterface
 - `FenceMetalBroken`: Component registration not located by the C# RegisterComponent scan: Fixtures, Physics, Sprite
 - `FenceMetalCorner`: Component registration not located by the C# RegisterComponent scan: Fixtures, Sprite
-- `FenceMetalGate`: Component registration not located by the C# RegisterComponent scan: Door, Fixtures, Sprite
+- `FenceMetalGate`: Component registration not located by the C# RegisterComponent scan: Fixtures, Sprite
 - `FenceMetalStraight`: Component registration not located by the C# RegisterComponent scan: Fixtures, Icon, Sprite
-- `FireAlarm`: Component registration not located by the C# RegisterComponent scan: Appearance, AtmosAlertsDevice, ContainerContainer, DeviceList, Electrified, LightningTarget, Sprite, StationAiWhitelist, Tag, Transform, UserInterface, WiredNetworkConnection, WiresPanel
-- `FireExtinguisher`: Component registration not located by the C# RegisterComponent scan: Appearance, DrainableSolution, GenericVisualizer, ItemToggle, MeleeWeapon, RefillableSolution, SolutionContainerManager, SolutionTransfer, SpraySafety, Sprite, Tag, Tool
-- `Firelock`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, StationAiWhitelist
-- `FirelockEdge`: Component registration not located by the C# RegisterComponent scan: Airtight, Door, Fixtures, Occluder, Physics, Sprite, StationAiWhitelist, Tag
-- `FirelockElectronics`: Component registration not located by the C# RegisterComponent scan: Sprite, Tag
-- `FirelockGlass`: Component registration not located by the C# RegisterComponent scan: Door, Fixtures, Occluder, Sprite, StationAiWhitelist
-- `Fireplace`: Component registration not located by the C# RegisterComponent scan: AlwaysHot, Appearance, GenericVisualizer, PointLight, Sprite
-- `Flare`: Component registration not located by the C# RegisterComponent scan: Appearance, Extractable, Icon, PointLight, SolutionContainerManager, SpaceGarbage, Sprite, Tag
-- `Flash`: Component registration not located by the C# RegisterComponent scan: Appearance, EmitSoundOnDrop, EmitSoundOnLand, EmitSoundOnPickup, Flash, GenericVisualizer, LimitedCharges, MeleeWeapon, Sprite, Tag, UseDelayOnMeleeHit
-- `FlashlightLantern`: Component registration not located by the C# RegisterComponent scan: Appearance, Clothing, ContainerContainer, GunUpgradeFlashlight, HandheldLight, ItemTogglePointLight, ItemUpgrade, PointLight, PowerCellSlot, Sprite, StealTarget, Tag
-- `FlashlightSeclite`: Component registration not located by the C# RegisterComponent scan: Clothing, HandheldLight, MeleeWeapon, PointLight, Sprite, Tag
-- `Floodlight`: Component registration not located by the C# RegisterComponent scan: Anchorable, Fixtures, HandheldLight, Physics, PointLight, Sprite
-- `FloodlightBroken`: Component registration not located by the C# RegisterComponent scan: Anchorable, Fixtures, Physics, Sprite
-- `FloorDrain`: Component registration not located by the C# RegisterComponent scan: Appearance, Drain, DumpableSolution, Physics, SolutionContainerManager, Sprite, Transform
-- `FloorLavaEntity`: Component registration not located by the C# RegisterComponent scan: Fixtures, Icon, Physics, Sprite, StepTrigger, SyncSprite, Tag, TileEmission, TileEntityEffect, Transform
-- `FloorTileItemDark`: Component registration not located by the C# RegisterComponent scan: FloorTile, Sprite, Stack
-- `FloorTileItemSteel`: Component registration not located by the C# RegisterComponent scan: EmbeddableProjectile, FloorTile, Sprite, Stack
-- `FloorTileItemWhite`: Component registration not located by the C# RegisterComponent scan: FloorTile, Sprite, Stack
-- `FloorWaterEntity`: Component registration not located by the C# RegisterComponent scan: DrainableSolution, Fixtures, FloorOccluder, FootstepModifier, Physics, SolutionContainerManager, SolutionRegeneration, SpeedModifierContacts, Sprite, StepTrigger, SyncSprite, TileEntityEffect, Transform
-- `FloraRockSolid`: Component registration not located by the C# RegisterComponent scan: RandomSprite, Sprite
-- `FloraTree`: Component registration not located by the C# RegisterComponent scan: RandomSprite, Sprite
-- `FloraTreeChristmas02`: Component registration not located by the C# RegisterComponent scan: Fixtures, LimitedItemGiver, Sprite
-- `FloraTreeConifer`: Component registration not located by the C# RegisterComponent scan: RandomSprite, Sprite
-- `FloraTreeLarge`: Component registration not located by the C# RegisterComponent scan: RandomSprite, Sprite
-- `FloraTreeSnow`: Component registration not located by the C# RegisterComponent scan: RandomSprite, Sprite
+- `FireAlarm`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Sprite, Transform, UserInterface, WiredNetworkConnection
+- `FireExtinguisher`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, Sprite
+- `Firelock`: Component registration not located by the C# RegisterComponent scan: ContainerContainer
+- `FirelockEdge`: Component registration not located by the C# RegisterComponent scan: Fixtures, Occluder, Physics, Sprite
+- `FirelockElectronics`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FirelockGlass`: Component registration not located by the C# RegisterComponent scan: Fixtures, Occluder, Sprite
+- `Fireplace`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, PointLight, Sprite
+- `Flare`: Component registration not located by the C# RegisterComponent scan: Appearance, Icon, PointLight, Sprite
+- `Flash`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, Sprite
+- `FlashlightLantern`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, PointLight, Sprite
+- `FlashlightSeclite`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `Floodlight`: Component registration not located by the C# RegisterComponent scan: Fixtures, Physics, PointLight, Sprite
+- `FloodlightBroken`: Component registration not located by the C# RegisterComponent scan: Fixtures, Physics, Sprite
+- `FloorDrain`: Component registration not located by the C# RegisterComponent scan: Appearance, Physics, Sprite, Transform
+- `FloorLavaEntity`: Component registration not located by the C# RegisterComponent scan: Fixtures, Icon, Physics, Sprite, SyncSprite, Transform
+- `FloorTileItemDark`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FloorTileItemSteel`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FloorTileItemWhite`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FloorWaterEntity`: Component registration not located by the C# RegisterComponent scan: Fixtures, Physics, Sprite, SyncSprite, Transform
+- `FloraRockSolid`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FloraTree`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FloraTreeChristmas02`: Component registration not located by the C# RegisterComponent scan: Fixtures, Sprite
+- `FloraTreeConifer`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FloraTreeLarge`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FloraTreeSnow`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `FloraTreeStump`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `FloraTreeStumpConifer`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `FluteInstrument`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `FoamCutlass`: Component registration not located by the C# RegisterComponent scan: MeleeWeapon, Sprite
-- `FoodApple`: Component registration not located by the C# RegisterComponent scan: Extractable, FlavorProfile, FoodSequenceElement, SolutionContainerManager, Sprite, Tag
-- `FoodBakedNugget`: Component registration not located by the C# RegisterComponent scan: RandomSprite, SolutionContainerManager, Sprite, Tag
-- `FoodBowlBig`: Component registration not located by the C# RegisterComponent scan: Appearance, Edible, MixableSolution, SolutionContainerManager, SolutionTransfer, Sprite, Tag, ThrowableBlocked, UserInterface
-- `FoodBoxDonkpocketHonk`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, Sprite
-- `FoodBoxDonkpocketPizza`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, Sprite
-- `FoodBoxDonkpocketSpicy`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, Sprite
-- `FoodBoxDonut`: Component registration not located by the C# RegisterComponent scan: Appearance, EntityTableContainerFill, Sprite, Storage
-- `FoodBreadBananaSlice`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, Sprite, Tag
-- `FoodBreadMimanaSlice`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, SolutionContainerManager, Sprite
-- `FoodBreadMoldySlice`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite, Tag
-- `FoodBurgerBacon`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, SolutionContainerManager, Sprite, Tag
-- `FoodBurgerCarp`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, Sprite, Tag
-- `FoodBurgerCheese`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, SolutionContainerManager, Sprite, Tag
-- `FoodBurgerChicken`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, SolutionContainerManager, Sprite, Tag
-- `FoodBurgerCrab`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, SolutionContainerManager, Sprite, Tag
-- `FoodBurgerEmpowered`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, SolutionContainerManager, Sprite
-- `FoodBurgerFive`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, SolutionContainerManager, Sprite, Tag
-- `FoodBurgerPlain`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, SolutionContainerManager, Sprite, Tag
-- `FoodBurgerSuper`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, SolutionContainerManager, Sprite, Tag
-- `FoodCakeVanilla`: Component registration not located by the C# RegisterComponent scan: SliceableFood, SolutionContainerManager, Sprite
+- `FoamCutlass`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodApple`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodBakedNugget`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodBowlBig`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite, UserInterface
+- `FoodBoxDonkpocketHonk`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodBoxDonkpocketPizza`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodBoxDonkpocketSpicy`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodBoxDonut`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `FoodBreadBananaSlice`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodBreadMimanaSlice`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodBreadMoldySlice`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodBurgerBacon`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodBurgerCarp`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodBurgerCheese`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodBurgerChicken`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodBurgerCrab`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodBurgerEmpowered`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodBurgerFive`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodBurgerPlain`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodBurgerSuper`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodCakeVanilla`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `FoodCartCold`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite
-- `FoodCartHot`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite, Storage
-- `FoodCondimentBottleColdsauce`: Component registration not located by the C# RegisterComponent scan: Icon, SolutionContainerManager, Sprite, Tag
-- `FoodDonkpocketHonk`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, SolutionContainerManager, Sprite
-- `FoodDonutApple`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, Sprite
+- `FoodCartHot`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite
+- `FoodCondimentBottleColdsauce`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `FoodDonkpocketHonk`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodDonutApple`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `FoodDonutCaramel`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `FoodDonutChocolate`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, SolutionContainerManager, Sprite
-- `FoodDonutJelly`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite
-- `FoodDonutJellyHomer`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite
+- `FoodDonutChocolate`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodDonutJelly`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodDonutJellyHomer`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `FoodDonutSpaceman`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `FoodDough`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, SliceableFood, Sprite
-- `FoodEggChickenFertilized`: Component registration not located by the C# RegisterComponent scan: TimedDespawn, TimedSpawner, Timer
+- `FoodDough`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodEggChickenFertilized`: Component registration not located by the C# RegisterComponent scan: TimedDespawn, Timer
 - `FoodFrozenFreezy`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `FoodFrozenPopsicleBerry`: Component registration not located by the C# RegisterComponent scan: Edible, Sprite, Tag
-- `FoodFrozenPopsicleJumbo`: Component registration not located by the C# RegisterComponent scan: Edible, SolutionContainerManager, Sprite
-- `FoodFrozenPopsicleOrange`: Component registration not located by the C# RegisterComponent scan: Edible, Sprite, Tag
-- `FoodFrozenPopsicleTrash`: Component registration not located by the C# RegisterComponent scan: RandomSprite, SpaceGarbage, Sprite, Tag
+- `FoodFrozenPopsicleBerry`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodFrozenPopsicleJumbo`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodFrozenPopsicleOrange`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodFrozenPopsicleTrash`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `FoodFrozenSandwich`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `FoodFrozenSandwichStrawberry`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `FoodFrozenSundae`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `FoodGarlic`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, FoodSequenceElement, SolutionContainerManager, Sprite, Tag
-- `FoodGrape`: Component registration not located by the C# RegisterComponent scan: Extractable, FlavorProfile, SolutionContainerManager, Sprite, Tag
-- `FoodKebabSkewer`: Component registration not located by the C# RegisterComponent scan: Edible, EmbeddableProjectile, Fixtures, FoodSequenceStartPoint, LandAtCursor, MeleeWeapon, SolutionContainerManager, Sprite, Tag, ThrowingAngle
-- `FoodMealEggplantParm`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, SolutionContainerManager, Sprite, Tag
-- `FoodMealFriesCarrot`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, SolutionContainerManager, Sprite, Tag
-- `FoodMealFriesCheesy`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, Sprite
-- `FoodMeatChicken`: Component registration not located by the C# RegisterComponent scan: InternalTemperature, SliceableFood, SolutionContainerManager, Sprite
-- `FoodMeatChickenFried`: Component registration not located by the C# RegisterComponent scan: FoodSequenceElement, RandomSprite, SolutionContainerManager, Sprite, Tag
-- `FoodMeatClown`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, SliceableFood, Sprite, Tag
-- `FoodMeatCrabCooked`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, FoodSequenceElement, SolutionContainerManager, Sprite, Tag
+- `FoodGarlic`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodGrape`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodKebabSkewer`: Component registration not located by the C# RegisterComponent scan: Fixtures, Sprite
+- `FoodMealEggplantParm`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodMealFriesCarrot`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodMealFriesCheesy`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodMeatChicken`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodMeatChickenFried`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodMeatClown`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodMeatCrabCooked`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `FoodMeatPlant`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `FoodMeatSlime`: Component registration not located by the C# RegisterComponent scan: Extractable, FlavorProfile, Sprite, Tag
-- `FoodMeatSpiderLeg`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite
-- `FoodMeatTomato`: Component registration not located by the C# RegisterComponent scan: SliceableFood, Sprite
-- `FoodPieAppleSlice`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, Sprite, Tag
-- `FoodPieBaklava`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, SliceableFood, Sprite
-- `FoodPieBananaCream`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, FlavorProfile, LandAtCursor, SliceableFood, Sprite, Tag, ThrowableBlocked, ThrowingAngle
-- `FoodPineapple`: Component registration not located by the C# RegisterComponent scan: Extractable, FlavorProfile, SliceableFood, SolutionContainerManager, Sprite, Tag
-- `FoodPizzaMushroom`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, SliceableFood, Sprite
-- `FoodPlate`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, SpaceGarbage, Sprite, Tag, ThrowableBlocked
-- `FoodPlateTrash`: Component registration not located by the C# RegisterComponent scan: SpaceGarbage, Sprite, Tag
-- `FoodSnackCheesie`: Component registration not located by the C# RegisterComponent scan: Edible, FlavorProfile, Sprite
-- `FoodSnackChocolate`: Component registration not located by the C# RegisterComponent scan: Sprite, Tag
-- `FoodSnackCookieFortune`: Component registration not located by the C# RegisterComponent scan: Edible, FlavorProfile, SolutionContainerManager, Sprite
+- `FoodMeatSlime`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodMeatSpiderLeg`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodMeatTomato`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodPieAppleSlice`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodPieBaklava`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodPieBananaCream`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite
+- `FoodPineapple`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodPizzaMushroom`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodPlate`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite
+- `FoodPlateTrash`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodSnackCheesie`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodSnackChocolate`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodSnackCookieFortune`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `FoodSnackEnergy`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `FoodSnackNutribrick`: Component registration not located by the C# RegisterComponent scan: Sprite, Tag
-- `FoodSnackSyndi`: Component registration not located by the C# RegisterComponent scan: Edible, FlavorProfile, Sprite
-- `FoodTartGapple`: Component registration not located by the C# RegisterComponent scan: FlavorProfile, Sprite, Tag
-- `FoodTinBeans`: Component registration not located by the C# RegisterComponent scan: Edible, FlavorProfile, Sprite
-- `FoodTinMRE`: Component registration not located by the C# RegisterComponent scan: Edible, FlavorProfile, Openable, Sprite, Tag
-- `FoodTinPeaches`: Component registration not located by the C# RegisterComponent scan: Edible, FlavorProfile, Sprite, Tag
-- `FoodWatermelonSlice`: Component registration not located by the C# RegisterComponent scan: Extractable, FlavorProfile, FoodSequenceElement, SolutionContainerManager, Sprite, Tag
-- `Fork`: Component registration not located by the C# RegisterComponent scan: MeleeWeapon, Sprite, Tag, Tweezers, Utensil
-- `ForkPlastic`: Component registration not located by the C# RegisterComponent scan: Sprite, Tweezers, Utensil
+- `FoodSnackNutribrick`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodSnackSyndi`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodTartGapple`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodTinBeans`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodTinMRE`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodTinPeaches`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `FoodWatermelonSlice`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Fork`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ForkPlastic`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `GasCanisterBrokenBase`: Component registration not located by the C# RegisterComponent scan: Fixtures, Physics, Sprite
-- `GasFilter`: Component registration not located by the C# RegisterComponent scan: Flippable
-- `GasMixer`: Component registration not located by the C# RegisterComponent scan: Appearance, AtmosMonitoringConsoleDevice, ContainerContainer, Flippable, GenericVisualizer, Sprite, UserInterface, VentCrawlerJunction
-- `GasMixerFlipped`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Flippable, GenericVisualizer, NodeContainer, Sprite, VentCrawlerJunction
-- `GasOutletInjector`: Component registration not located by the C# RegisterComponent scan: Appearance, AtmosMonitoringConsoleDevice, ContainerContainer, GenericVisualizer, Sprite, VentCrawlerJunction
-- `GasPassiveVent`: Component registration not located by the C# RegisterComponent scan: Appearance, AtmosMonitoringConsoleDevice, ContainerContainer, Sprite, Weldable
-- `GasPipeBend`: Component registration not located by the C# RegisterComponent scan: AtmosPipeLayers, ContainerContainer, MeleeWeapon, NodeContainer, Sprite, ThrowableBlocked
-- `GasPipeFourway`: Component registration not located by the C# RegisterComponent scan: AtmosPipeLayers, ContainerContainer, MeleeWeapon, NodeContainer, Sprite, Transform, VentCrawlerJunction
-- `GasPipeHalf`: Component registration not located by the C# RegisterComponent scan: AtmosPipeLayers, NodeContainer, Sprite
-- `GasPipeStraight`: Component registration not located by the C# RegisterComponent scan: AtmosPipeLayers, ContainerContainer, MeleeWeapon, NodeContainer, Sprite, VentCrawlerTransit
-- `GasPipeTJunction`: Component registration not located by the C# RegisterComponent scan: AtmosPipeLayers, ContainerContainer, MeleeWeapon, NodeContainer, Sprite, VentCrawlerJunction
-- `GasPort`: Component registration not located by the C# RegisterComponent scan: Appearance, AtmosMonitoringConsoleDevice, AtmosPipeLayers, ContainerContainer, NodeContainer, Sprite, VentCrawlerJunction
-- `GasPressurePump`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, ActivatableUIRequiresAnchor, Appearance, AtmosMonitoringConsoleDevice, AtmosPipeLayers, ContainerContainer, GasPressurePump, GenericVisualizer, LightningTarget, Rotatable, Sprite, Transform, UserInterface, VentCrawlerTransit
-- `GasRecyclerMachineCircuitboard`: Component registration not located by the C# RegisterComponent scan: MachineBoard, Sprite
-- `GasThermoMachineFreezer`: Component registration not located by the C# RegisterComponent scan: GasThermoMachine, GenericVisualizer, Sprite, StationAiWhitelist, StealTarget
-- `GasThermoMachineHeater`: Component registration not located by the C# RegisterComponent scan: GasThermoMachine, GenericVisualizer, Sprite, StationAiWhitelist, StealTarget
-- `GasValve`: Component registration not located by the C# RegisterComponent scan: Appearance, AtmosMonitoringConsoleDevice, AtmosPipeLayers, ContainerContainer, GasValve, GenericVisualizer, NodeContainer, Sprite, VentCrawlerTransit
-- `GasVentPump`: Component registration not located by the C# RegisterComponent scan: Appearance, AtmosMonitoringConsoleDevice, ContainerContainer, GenericVisualizer, Sprite, Tag, VentCritterSpawnLocation, Weldable
-- `GasVentScrubber`: Component registration not located by the C# RegisterComponent scan: Appearance, AtmosMonitoringConsoleDevice, ContainerContainer, GenericVisualizer, Sprite, Tag, VentCritterSpawnLocation, Weldable
-- `Gateway`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, Gateway, UserInterface
-- `Gauze1`: Component registration not located by the C# RegisterComponent scan: Stack
-- `GeigerCounter`: Component registration not located by the C# RegisterComponent scan: Appearance, Geiger, GenericVisualizer, Sprite, Tag
-- `GeneratorRTG`: Component registration not located by the C# RegisterComponent scan: PowerMonitoringDevice, Sprite
-- `GeneratorRTGDamaged`: Component registration not located by the C# RegisterComponent scan: PowerMonitoringDevice, Sprite
+- `GasMixer`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, GenericVisualizer, Sprite, UserInterface
+- `GasMixerFlipped`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, GenericVisualizer, Sprite
+- `GasOutletInjector`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, GenericVisualizer, Sprite
+- `GasPassiveVent`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Sprite
+- `GasPipeBend`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite
+- `GasPipeFourway`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite, Transform
+- `GasPipeHalf`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `GasPipeStraight`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite
+- `GasPipeTJunction`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite
+- `GasPort`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Sprite
+- `GasPressurePump`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, GenericVisualizer, Sprite, Transform, UserInterface
+- `GasRecyclerMachineCircuitboard`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `GasThermoMachineFreezer`: Component registration not located by the C# RegisterComponent scan: GenericVisualizer, Sprite
+- `GasThermoMachineHeater`: Component registration not located by the C# RegisterComponent scan: GenericVisualizer, Sprite
+- `GasValve`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, GenericVisualizer, Sprite
+- `GasVentPump`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, GenericVisualizer, Sprite
+- `GasVentScrubber`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, GenericVisualizer, Sprite
+- `Gateway`: Component registration not located by the C# RegisterComponent scan: UserInterface
+- `GeigerCounter`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, Sprite
+- `GeneratorRTG`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `GeneratorRTGDamaged`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `GeneratorWallmountAPU`: Component registration not located by the C# RegisterComponent scan: ContainerContainer
 - `GeneratorWallmountBasic`: Component registration not located by the C# RegisterComponent scan: ContainerContainer
 - `Girder`: Component registration not located by the C# RegisterComponent scan: Fixtures, Physics, Sprite, Transform
-- `GlowstickBase`: Component registration not located by the C# RegisterComponent scan: Appearance, PointLight, SpaceGarbage, Sprite, Tag
-- `GoldOre1`: Component registration not located by the C# RegisterComponent scan: Stack
+- `GlowstickBase`: Component registration not located by the C# RegisterComponent scan: Appearance, PointLight, Sprite
 - `GoldRingDiamond`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `GravityGenerator`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, ActivatableUIRequiresPower, Appearance, Fixtures, GravityGenerator, Physics, PointLight, Repairable, Sprite, StationAiWhitelist, Tag, Transform, UserInterface
-- `GravityGeneratorMini`: Component registration not located by the C# RegisterComponent scan: Fixtures, GravityGenerator, Sprite, StationAiWhitelist, Tag, WiresPanel
-- `GrenadeFlashBang`: Component registration not located by the C# RegisterComponent scan: Appearance, DeleteOnTrigger, EmitSoundOnTrigger, FlashOnTrigger, SpawnOnTrigger, Sprite, Tag
-- `Grille`: Component registration not located by the C# RegisterComponent scan: AnimationPlayer, Appearance, CanBuildWindowOnTop, Electrified, Fixtures, GenericVisualizer, Icon, NodeContainer, Physics, RCDDeconstructable, Sprite
-- `GrilleBroken`: Component registration not located by the C# RegisterComponent scan: Fixtures, Icon, Physics, RCDDeconstructable, Sprite, Tag
-- `GrilleDiagonal`: Component registration not located by the C# RegisterComponent scan: Fixtures, Icon, Sprite, Tag
-- `GrilleSpawner`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `GroundCannabis`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite, Stack, Tag
-- `GunSafeDisabler`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `GunSafePistolMk58`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `GunSafeRifleLecter`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `GunSafeSubMachineGunDrozd`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `Gyroscope`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, Thruster
-- `GyroscopeMachineCircuitboard`: Component registration not located by the C# RegisterComponent scan: MachineBoard, Sprite
-- `HandLabeler`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, HandLabeler, Sprite, UserInterface
-- `Handcuffs`: Component registration not located by the C# RegisterComponent scan: EmitSoundOnDrop, EmitSoundOnPickup, Handcuff, MeleeWeapon, Sprite, Tag
-- `HandheldGPSBasic`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, GPS, Sprite, Tag, UserInterface
-- `HandheldHealthAnalyzer`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, HealthAnalyzer, ItemToggle, Sprite, Tag, UserInterface
-- `HappyHonk`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, Sprite, Storage, Tag
-- `HarmonicaInstrument`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `HeadSkeleton`: Component registration not located by the C# RegisterComponent scan: Actions, DoAfter, Emoting, Grammar, Icon, Input, Speech, Sprite, Tag, Vocal
-- `HolofanProjector`: Component registration not located by the C# RegisterComponent scan: ChargeHolosignProjector, ContainerContainer, LimitedCharges, Sprite, Tag
-- `Holopad`: Component registration not located by the C# RegisterComponent scan: AccessReader, ActivatableUI, ActivatableUIRequiresPower, Appearance, Fixtures, GenericVisualizer, Holopad, PointLight, Speech, Sprite, StationAiVision, StationAiWhitelist, Telephone, Transform, UserInterface, WiresPanel
-- `HolopadLongRange`: Component registration not located by the C# RegisterComponent scan: Telephone
-- `Holoprojector`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, PowerCellSlot, Sprite, Tag
+- `GravityGenerator`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, Physics, PointLight, Sprite, Transform, UserInterface
+- `GravityGeneratorMini`: Component registration not located by the C# RegisterComponent scan: Fixtures, Sprite
+- `GrenadeFlashBang`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `Grille`: Component registration not located by the C# RegisterComponent scan: AnimationPlayer, Appearance, CanBuildWindowOnTop, Fixtures, GenericVisualizer, Icon, Physics, Sprite
+- `GrilleBroken`: Component registration not located by the C# RegisterComponent scan: Fixtures, Icon, Physics, Sprite
+- `GrilleDiagonal`: Component registration not located by the C# RegisterComponent scan: Fixtures, Icon, Sprite
+- `GrilleSpawner`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `GroundCannabis`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Gyroscope`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `GyroscopeMachineCircuitboard`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `HandLabeler`: Component registration not located by the C# RegisterComponent scan: Sprite, UserInterface
+- `Handcuffs`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `HandheldGPSBasic`: Component registration not located by the C# RegisterComponent scan: Sprite, UserInterface
+- `HandheldHealthAnalyzer`: Component registration not located by the C# RegisterComponent scan: Sprite, UserInterface
+- `HappyHonk`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `HarmonicaInstrument`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `HeadSkeleton`: Component registration not located by the C# RegisterComponent scan: Grammar, Icon, Input, Sprite
+- `HolofanProjector`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite
+- `Holopad`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, GenericVisualizer, PointLight, Sprite, Transform, UserInterface
+- `Holoprojector`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite
 - `HospitalCurtains`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `HospitalCurtainsOpen`: Component registration not located by the C# RegisterComponent scan: Door, Occluder, Physics
-- `HydroponicsToolClippers`: Component registration not located by the C# RegisterComponent scan: Hemostat, MeleeWeapon, Retractor, Sprite, SurgeryTool, Tag, Tool
-- `HydroponicsToolHatchet`: Component registration not located by the C# RegisterComponent scan: BoneSaw, MeleeWeapon, Sharp, Sprite, SurgeryTool, Tag
-- `HydroponicsToolMiniHoe`: Component registration not located by the C# RegisterComponent scan: MeleeWeapon, Sprite, Tag
-- `HydroponicsToolSpade`: Component registration not located by the C# RegisterComponent scan: MeleeWeapon, Shovel, Sprite, Tag
-- `InflatableDoor`: Component registration not located by the C# RegisterComponent scan: DisassembleOnAltVerb, Door, Fixtures, Occluder, Physics, Sprite
-- `InflatableDoorStack`: Component registration not located by the C# RegisterComponent scan: Sprite, Stack, Tag
-- `InflatableWall`: Component registration not located by the C# RegisterComponent scan: Airtight, DisassembleOnAltVerb, Fixtures, Physics, Sprite, Transform
-- `InflatableWallStack`: Component registration not located by the C# RegisterComponent scan: Sprite, Stack, Tag
-- `InflatableWallStack5`: Component registration not located by the C# RegisterComponent scan: Sprite, Stack
-- `IngotGold`: Component registration not located by the C# RegisterComponent scan: Appearance, Extractable, Material, SolutionContainerManager, Sprite, Stack
-- `IngotSilver`: Component registration not located by the C# RegisterComponent scan: Appearance, Extractable, Material, SolutionContainerManager, Sprite, Stack
-- `JanitorialTrolley`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, DrainableSolution, Edible, Fixtures, RefillableSolution, Rotatable, SolutionContainerManager, Sprite, UserInterface
-- `JetpackBlueFilled`: Component registration not located by the C# RegisterComponent scan: GasTank
-- `JetpackMiniFilled`: Component registration not located by the C# RegisterComponent scan: GasTank
-- `JetpackSecurityFilled`: Component registration not located by the C# RegisterComponent scan: GasTank
-- `KitchenElectricGrill`: Component registration not located by the C# RegisterComponent scan: Appearance, EntityHeater, GenericVisualizer, ItemPlacer, PlaceableSurface, Sprite
-- `KitchenKnife`: Component registration not located by the C# RegisterComponent scan: EmbeddableProjectile, Fixtures, LandAtCursor, Sprite, Tag
-- `KitchenMicrowave`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, Appearance, AutomationSlots, ContainerContainer, DamageExaminable, EmitSoundOnLand, Explosive, Fixtures, GenericVisualizer, HeldSpeedModifier, MeleeWeapon, MultiHandedItem, Physics, Sprite, UserInterface, WirelessNetworkConnection
-- `KitchenReagentGrinder`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, Appearance, AutomationSlots, ContainerContainer, Fixtures, GenericVisualizer, Physics, ReagentGrinder, Sprite, UserInterface
-- `KitchenSpike`: Component registration not located by the C# RegisterComponent scan: Anchorable, Appearance, ContainerContainer, GenericVisualizer, KitchenSpike, Pullable, Sprite, Transform
-- `KnifePlastic`: Component registration not located by the C# RegisterComponent scan: Fixtures, Sprite, Tag, Utensil
+- `HospitalCurtainsOpen`: Component registration not located by the C# RegisterComponent scan: Occluder, Physics
+- `HydroponicsToolClippers`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `HydroponicsToolHatchet`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `HydroponicsToolMiniHoe`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `HydroponicsToolSpade`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `InflatableDoor`: Component registration not located by the C# RegisterComponent scan: Fixtures, Occluder, Physics, Sprite
+- `InflatableDoorStack`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `InflatableWall`: Component registration not located by the C# RegisterComponent scan: Fixtures, Physics, Sprite, Transform
+- `InflatableWallStack`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `InflatableWallStack5`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `IngotGold`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `IngotSilver`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `JanitorialTrolley`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Fixtures, Sprite, UserInterface
+- `KitchenElectricGrill`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, Sprite
+- `KitchenKnife`: Component registration not located by the C# RegisterComponent scan: Fixtures, Sprite
+- `KitchenMicrowave`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Fixtures, GenericVisualizer, Physics, Sprite, UserInterface, WirelessNetworkConnection
+- `KitchenReagentGrinder`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Fixtures, GenericVisualizer, Physics, Sprite, UserInterface
+- `KitchenSpike`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, GenericVisualizer, Sprite, Transform
+- `KnifePlastic`: Component registration not located by the C# RegisterComponent scan: Fixtures, Sprite
 - `Lamp`: Component registration not located by the C# RegisterComponent scan: GenericVisualizer, Sprite
 - `LampBanana`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `LampGold`: Component registration not located by the C# RegisterComponent scan: GenericVisualizer, Sprite
-- `LampInterrogator`: Component registration not located by the C# RegisterComponent scan: AutoRecharge, Flash, GenericVisualizer, LimitedCharges, MeleeWeapon, PointLight, Sprite
-- `LandMineExplosive`: Component registration not located by the C# RegisterComponent scan: Armable, ItemToggle
-- `Lantern`: Component registration not located by the C# RegisterComponent scan: Appearance, Clothing, ContainerContainer, HandheldLight, ItemTogglePointLight, PointLight, PowerCellSlot, Sprite, StealTarget, Tag
-- `LargeBeaker`: Component registration not located by the C# RegisterComponent scan: Appearance, SolutionContainerManager, Sprite
-- `LauncherCreamPie`: Component registration not located by the C# RegisterComponent scan: Clothing, ContainerContainer, Gun, Sprite, Storage
-- `LeavesCannabis`: Component registration not located by the C# RegisterComponent scan: Edible, SolutionContainerManager, Sprite
-- `LeavesCannabisDried`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite, Stack
-- `LeftArmBorg`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite, Tag
-- `LightBulbBroken`: Component registration not located by the C# RegisterComponent scan: LightBulb
-- `LightHeadBorg`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite, Tag
-- `LightReplacer`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, LightReplacer, Sprite, Tag
-- `LightTubeBroken`: Component registration not located by the C# RegisterComponent scan: LightBulb
-- `Lighter`: Component registration not located by the C# RegisterComponent scan: Appearance, Cautery, GenericVisualizer, IgnitionSource, ItemToggle, ItemToggleHot, ItemToggleMeleeWeapon, ItemTogglePointLight, ItemToggleSize, MeleeWeapon, PointLight, RandomSprite, RefillableSolution, SolutionContainerManager, Sprite, SurgeryTool, Tag, Tool, Welder
-- `LiquidNitrogenCanister`: Component registration not located by the C# RegisterComponent scan: AccessReader, GasCanister
-- `LiquidOxygenCanister`: Component registration not located by the C# RegisterComponent scan: AccessReader, GasCanister
-- `LockerAtmosphericsFilledHardsuit`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerBoozeFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerBotanistFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerBotanistLoot`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerCaptainFilledNoLaser`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerChemistryFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerChiefEngineerFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerChiefMedicalOfficerFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerClown`: Component registration not located by the C# RegisterComponent scan: AccessReader, Appearance, StorageFill
-- `LockerDetectiveFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerElectricalSuppliesFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerEngineerFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerEngineerFilledHardsuit`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerEvidence`: Component registration not located by the C# RegisterComponent scan: AccessReader
-- `LockerFreezer`: Component registration not located by the C# RegisterComponent scan: AccessReader
-- `LockerFreezerVaultFilled`: Component registration not located by the C# RegisterComponent scan: AccessReader, EntityTableContainerFill
-- `LockerHeadOfPersonnelFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerHeadOfSecurityFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerMedicineFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerMime`: Component registration not located by the C# RegisterComponent scan: AccessReader, Appearance
-- `LockerParamedicFilled`: Component registration not located by the C# RegisterComponent scan: StorageFill
-- `LockerQuarterMasterFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerResearchDirectorFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerSalvageSpecialistFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerScienceFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerSecurityFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerWallMedicalFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerWardenFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LockerWeldingSupplies`: Component registration not located by the C# RegisterComponent scan: AccessReader, Appearance
-- `LockerWeldingSuppliesFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `LootSpawnerArmoryGunsOnly`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `MachineAPE`: Component registration not located by the C# RegisterComponent scan: AccessReader, Appearance, Emitter, Fixtures, GenericVisualizer, Gun, Lock, LockedAnchorable, LockedWiresPanel, Rotatable, Sprite, Transform, WirelessNetworkConnection, WiresPanel
-- `MachineAnomalyGenerator`: Component registration not located by the C# RegisterComponent scan: AccessReader, ActivatableUI, ActivatableUIRequiresAccess, ActivatableUIRequiresPower, ActiveRadio, AnomalyGenerator, Appearance, Fixtures, GenericVisualizer, MaterialStorage, OreSiloClient, Physics, Repairable, Sprite, SpriteFade, StationAiWhitelist, Transform, UserInterface, WiresPanel
-- `MachineAnomalyVessel`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, ActivatableUIRequiresPower, AnomalyVessel, Appearance, Explosive, GenericVisualizer, PointLight, Sprite, Transform, UserInterface, WiresPanel
-- `MachineArtifactAnalyzer`: Component registration not located by the C# RegisterComponent scan: Appearance, ArtifactAnalyzer, DeviceList, Fixtures, GenericVisualizer, ItemPlacer, LitOnPowered, Physics, PointLight, Sprite, Transform
-- `MachineFrame`: Component registration not located by the C# RegisterComponent scan: Anchorable, Appearance, ContainerContainer, Fixtures, Physics, Pullable, Rotatable, Sprite, Transform
+- `LampInterrogator`: Component registration not located by the C# RegisterComponent scan: GenericVisualizer, PointLight, Sprite
+- `Lantern`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, PointLight, Sprite
+- `LargeBeaker`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `LauncherCreamPie`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite
+- `LeavesCannabis`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `LeavesCannabisDried`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `LeftArmBorg`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `LightHeadBorg`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `LightReplacer`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite
+- `Lighter`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, PointLight, Sprite
+- `LockerClown`: Component registration not located by the C# RegisterComponent scan: Appearance
+- `LockerMime`: Component registration not located by the C# RegisterComponent scan: Appearance
+- `LockerWeldingSupplies`: Component registration not located by the C# RegisterComponent scan: Appearance
+- `LootSpawnerArmoryGunsOnly`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `MachineAPE`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, GenericVisualizer, Sprite, Transform, WirelessNetworkConnection
+- `MachineAnomalyGenerator`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, GenericVisualizer, Physics, Sprite, Transform, UserInterface
+- `MachineAnomalyVessel`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, PointLight, Sprite, Transform, UserInterface
+- `MachineArtifactAnalyzer`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, GenericVisualizer, Physics, PointLight, Sprite, Transform
+- `MachineFrame`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Fixtures, Physics, Sprite, Transform
 - `MachineFrameDestroyed`: Component registration not located by the C# RegisterComponent scan: Physics, Sprite, Transform
-- `MagazineBoxMagnumPractice`: Component registration not located by the C# RegisterComponent scan: BallisticAmmoProvider, Sprite
-- `MagazineLightRifle`: Component registration not located by the C# RegisterComponent scan: BallisticAmmoProvider, Sprite
-- `MagazinePistolPractice`: Component registration not located by the C# RegisterComponent scan: BallisticAmmoProvider, Sprite
-- `MagazinePistolSubMachineGunTopMounted`: Component registration not located by the C# RegisterComponent scan: Appearance, BallisticAmmoProvider, ContainerContainer, MagazineVisuals, Sprite, Tag
-- `MagicDiceBag`: Component registration not located by the C# RegisterComponent scan: Sprite, Storage
-- `MagicalLamp`: Component registration not located by the C# RegisterComponent scan: AccessReader
-- `MaintenanceFluffSpawner`: Component registration not located by the C# RegisterComponent scan: EntityTableSpawner, Sprite
-- `MaintenancePlantSpawner`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `MaintenanceToolSpawner`: Component registration not located by the C# RegisterComponent scan: EntityTableSpawner, Sprite
-- `MaintenanceWeaponSpawner`: Component registration not located by the C# RegisterComponent scan: EntityTableSpawner, Sprite
+- `MagazineBoxMagnumPractice`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `MagazineLightRifle`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `MagazinePistolPractice`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `MagazinePistolSubMachineGunTopMounted`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Sprite
+- `MagicDiceBag`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `MaintenanceFluffSpawner`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `MaintenancePlantSpawner`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `MaintenanceToolSpawner`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `MaintenanceWeaponSpawner`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `MarimbaInstrument`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `MatchstickSpent`: Component registration not located by the C# RegisterComponent scan: Matchstick, Sprite
-- `MaterialBananium1`: Component registration not located by the C# RegisterComponent scan: Sprite, Stack
-- `MaterialCloth`: Component registration not located by the C# RegisterComponent scan: Appearance, Edible, Extractable, FlavorProfile, Healing, Material, SolutionContainerManager, Sprite, Stack, Tag, UserInterface
-- `MaterialCloth1`: Component registration not located by the C# RegisterComponent scan: Sprite, Stack
-- `MaterialCloth10`: Component registration not located by the C# RegisterComponent scan: Sprite, Stack
-- `MaterialDiamond1`: Component registration not located by the C# RegisterComponent scan: Stack
-- `MaterialDurathread`: Component registration not located by the C# RegisterComponent scan: Appearance, Edible, Material, SolutionContainerManager, Sprite, Stack, Tag, UserInterface
-- `MedicalBed`: Component registration not located by the C# RegisterComponent scan: HealOnBuckle, Sprite
-- `MedicalTechFab`: Component registration not located by the C# RegisterComponent scan: BlueprintReceiver, ContainerContainer, EmagLatheRecipes, Lathe, MaterialStorage, OreSiloClient, Sprite, StealTarget
-- `MedkitAdvancedFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `MedkitBruteFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `MedkitBurnFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `MedkitCombatFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `MedkitFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `MedkitOxygenFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `MedkitRadiationFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `MedkitToxinFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `MicroManipulatorStockPart`: Component registration not located by the C# RegisterComponent scan: Sprite, Stack
+- `MatchstickSpent`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `MaterialBananium1`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `MaterialCloth`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite, UserInterface
+- `MaterialCloth1`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `MaterialCloth10`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `MaterialDurathread`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite, UserInterface
+- `MedicalBed`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `MedicalTechFab`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite
+- `MicroManipulatorStockPart`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `MicrophoneInstrument`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `MicrowaveMachineCircuitboard`: Component registration not located by the C# RegisterComponent scan: MachineBoard, Sprite, Tag
-- `Mirror`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, MagicMirror, Sprite, UserInterface
-- `MopBucket`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, DrainableSolution, Edible, Fixtures, RefillableSolution, SolutionContainerManager, Sprite, Transform
-- `MopItem`: Component registration not located by the C# RegisterComponent scan: Absorbent, Appearance, DrainableSolution, FloorCleaner, IncreaseDamageOnWield, MeleeWeapon, SolutionContainerManager, Sprite, Tag, Wieldable
-- `Morgue`: Component registration not located by the C# RegisterComponent scan: Anchorable, Appearance, ContainerContainer, EntityStorage, EntityStorageLayingDownOverride, Fixtures, GenericVisualizer, Morgue, Physics, Pullable, Sprite, Transform
-- `Multitool`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, Clothing, EmitSoundOnDrop, EmitSoundOnLand, EmitSoundOnPickup, NetworkConfigurator, Sprite, Tag, Tool, UserInterface
+- `MicrowaveMachineCircuitboard`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Mirror`: Component registration not located by the C# RegisterComponent scan: Sprite, UserInterface
+- `MopBucket`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Fixtures, Sprite, Transform
+- `MopItem`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `Morgue`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Fixtures, GenericVisualizer, Physics, Sprite, Transform
+- `Multitool`: Component registration not located by the C# RegisterComponent scan: Sprite, UserInterface
 - `MusicBoxInstrument`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `Nettle`: Component registration not located by the C# RegisterComponent scan: Extractable, MeleeWeapon, SolutionContainerManager, Sprite
-- `NitrogenCanister`: Component registration not located by the C# RegisterComponent scan: GasCanister, Sprite
-- `NitrogenTank`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `NitrogenTankFilled`: Component registration not located by the C# RegisterComponent scan: GasTank
-- `NitrousOxideCanister`: Component registration not located by the C# RegisterComponent scan: GasCanister, Lock, Sprite
-- `NitrousOxideTankFilled`: Component registration not located by the C# RegisterComponent scan: GasTank
-- `NoticeBoard`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Sprite, Storage, Tag, UserInterface
+- `Nettle`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `NitrogenCanister`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `NitrogenTank`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `NitrousOxideCanister`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `NoticeBoard`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Sprite, UserInterface
 - `NuclearBombUnanchored`: Component registration not located by the C# RegisterComponent scan: Physics, Transform
-- `OatBushel`: Component registration not located by the C# RegisterComponent scan: Extractable, SolutionContainerManager, Sprite
-- `Ointment`: Component registration not located by the C# RegisterComponent scan: Healing, Sprite, Stack, Tag
-- `Ointment1`: Component registration not located by the C# RegisterComponent scan: Stack
-- `OperatingTable`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, DeviceList, Icon, OperatingTable, Sprite
-- `OreBag`: Component registration not located by the C# RegisterComponent scan: Appearance, Clothing, Dumpable, GenericVisualizer, ItemToggle, MagnetPickup, OreBag, Sprite, Storage
-- `OreBox`: Component registration not located by the C# RegisterComponent scan: Anchorable, Appearance, Climbable, ContainerContainer, Fixtures, GenericVisualizer, OreBag, Sprite, Storage, UserInterface
-- `OreProcessor`: Component registration not located by the C# RegisterComponent scan: Lathe, MaterialStorage, MiningPoints, MiningPointsLathe, OreSiloClient, Sprite
-- `OrganHumanEyes`: Component registration not located by the C# RegisterComponent scan: Organ, Sprite, Tag
-- `OrganHumanKidneys`: Component registration not located by the C# RegisterComponent scan: Metabolizer, Organ, Sprite, Tag
-- `OxygenCanister`: Component registration not located by the C# RegisterComponent scan: GasCanister, Sprite
-- `OxygenTankFilled`: Component registration not located by the C# RegisterComponent scan: GasTank
+- `OatBushel`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Ointment`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `OperatingTable`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Icon, Sprite
+- `OreBag`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, Sprite
+- `OreBox`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Fixtures, GenericVisualizer, Sprite, UserInterface
+- `OreProcessor`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `OrganHumanEyes`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `OrganHumanKidneys`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `OxygenCanister`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `PaintingMonkey`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `PaintingSkeletonCigarette`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `PanFluteInstrument`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `Paper`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, FaxableObject, Paper, PaperLabelType, Sprite, StationAiWhitelist, UserInterface
-- `PaperBin10`: Component registration not located by the C# RegisterComponent scan: Bin
-- `PaperBin5`: Component registration not located by the C# RegisterComponent scan: Bin
-- `ParchisBoard`: Component registration not located by the C# RegisterComponent scan: Sprite, TabletopGame
-- `PartRodMetal1`: Component registration not located by the C# RegisterComponent scan: Sprite, Stack, Tag
-- `PartRodMetal10`: Component registration not located by the C# RegisterComponent scan: Sprite, Stack, Tag
+- `Paper`: Component registration not located by the C# RegisterComponent scan: Sprite, UserInterface
+- `ParchisBoard`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PartRodMetal1`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PartRodMetal10`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `ParticleAcceleratorControlBoxUnfinished`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `ParticleAcceleratorEmitterFore`: Component registration not located by the C# RegisterComponent scan: MultipartMachinePart, Sprite
-- `ParticleAcceleratorEmitterPortUnfinished`: Component registration not located by the C# RegisterComponent scan: MultipartMachinePart, Sprite
-- `ParticleAcceleratorEmitterStarboard`: Component registration not located by the C# RegisterComponent scan: MultipartMachinePart, Sprite
-- `ParticleAcceleratorEndCap`: Component registration not located by the C# RegisterComponent scan: MultipartMachinePart, Sprite
-- `ParticleAcceleratorFuelChamber`: Component registration not located by the C# RegisterComponent scan: MultipartMachinePart, Sprite
-- `ParticleAcceleratorPowerBoxUnfinished`: Component registration not located by the C# RegisterComponent scan: MultipartMachinePart, Sprite
-- `Pen`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, EmitSoundOnUse, Fixtures, Pen, Sprite, SurgeryTool, Tag, Tending, ThrowableBlocked, UserInterface
-- `PersonalAI`: Component registration not located by the C# RegisterComponent scan: ActionGrant, Actions, ActiveRadio, Appearance, BlockMovement, ChangeVoiceInContainer, CollectiveMind, DoAfter, GenericVisualizer, Input, IntellicardableMind, IntrinsicRadioReceiver, PAI, RadarConsole, Speech, Sprite, StationMap, Store, TTS, Tag, ToggleableGhostRole, TypingIndicator, UserInterface, Vocal
-- `PestSpray`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite
-- `PetCarrier`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, EntityStorage, Fixtures, Icon, MultiHandedItem, Physics, PlaceableSurface, Sprite, Weldable
-- `PhoneInstrument`: Component registration not located by the C# RegisterComponent scan: EmitSoundOnDrop, EmitSoundOnLand, EmitSoundOnPickup, Prayable, Sprite
-- `PianoInstrument`: Component registration not located by the C# RegisterComponent scan: Climbable, Sprite
-- `Pickaxe`: Component registration not located by the C# RegisterComponent scan: IncreaseDamageOnWield, MeleeWeapon, Sprite, Tag, Wieldable
+- `ParticleAcceleratorEmitterFore`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ParticleAcceleratorEmitterPortUnfinished`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ParticleAcceleratorEmitterStarboard`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ParticleAcceleratorEndCap`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ParticleAcceleratorFuelChamber`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ParticleAcceleratorPowerBoxUnfinished`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Pen`: Component registration not located by the C# RegisterComponent scan: Fixtures, Sprite, UserInterface
+- `PersonalAI`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, Input, Sprite, UserInterface
+- `PestSpray`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PetCarrier`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Fixtures, Icon, Physics, Sprite
+- `PhoneInstrument`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PianoInstrument`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Pickaxe`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `PineappleSeeds`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `PlantBag`: Component registration not located by the C# RegisterComponent scan: Clothing, Dumpable, Sprite, Storage
-- `PlaqueAtmos`: Component registration not located by the C# RegisterComponent scan: EntityTableSpawner, Sprite
-- `PlasmaCanister`: Component registration not located by the C# RegisterComponent scan: GasCanister, Lock, Sprite
-- `PlasmaOre1`: Component registration not located by the C# RegisterComponent scan: Stack
+- `PlantBag`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PlaqueAtmos`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PlasmaCanister`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `PlasmaReinforcedWindowDirectional`: Component registration not located by the C# RegisterComponent scan: Appearance, Icon, Sprite
 - `PlasmaWindow`: Component registration not located by the C# RegisterComponent scan: Appearance, Icon, Sprite
-- `PlasticFlapsAirtightClear`: Component registration not located by the C# RegisterComponent scan: Airtight
-- `PlushieAtmosian`: Component registration not located by the C# RegisterComponent scan: Clothing, FoodSequenceElement, Sprite
-- `PlushieBee`: Component registration not located by the C# RegisterComponent scan: Clothing, Extractable, FoodSequenceElement, SolutionContainerManager, Sprite
-- `PlushieCarp`: Component registration not located by the C# RegisterComponent scan: Edible, EmitSoundOnActivate, EmitSoundOnCollide, EmitSoundOnLand, EmitSoundOnTrigger, EmitSoundOnUse, FoodSequenceElement, MeleeWeapon, Sprite, Tag
-- `PlushieDiona`: Component registration not located by the C# RegisterComponent scan: Appearance, Clothing, CollisionWake, Edible, EmitSoundOnActivate, EmitSoundOnCollide, EmitSoundOnLand, EmitSoundOnTrigger, EmitSoundOnUse, Fixtures, FoodSequenceElement, MeleeWeapon, RefillableSolution, SolutionContainerManager, Sprite
-- `PlushieHampter`: Component registration not located by the C# RegisterComponent scan: Clothing, Edible, EmitSoundOnActivate, EmitSoundOnCollide, EmitSoundOnLand, EmitSoundOnTrigger, EmitSoundOnUse, FoodSequenceElement, MeleeWeapon, Sprite
-- `PlushieLamp`: Component registration not located by the C# RegisterComponent scan: FoodSequenceElement, PointLight, Sprite
-- `PlushieLizard`: Component registration not located by the C# RegisterComponent scan: Clothing, Edible, EmitSoundOnActivate, EmitSoundOnCollide, EmitSoundOnLand, EmitSoundOnTrigger, EmitSoundOnUse, Extractable, FoodSequenceElement, MeleeWeapon, SolutionContainerManager, Speech, Sprite, Tag
-- `PlushieMoth`: Component registration not located by the C# RegisterComponent scan: Clothing, Edible, EmitSoundOnActivate, EmitSoundOnCollide, EmitSoundOnLand, EmitSoundOnTrigger, EmitSoundOnUse, FoodSequenceElement, MeleeWeapon, Sprite
-- `PlushieNuke`: Component registration not located by the C# RegisterComponent scan: Clothing, FoodSequenceElement, Sprite
-- `PlushieRatvar`: Component registration not located by the C# RegisterComponent scan: Clothing, FoodSequenceElement, MultiHandedItem, Sprite
-- `PlushieRouny`: Component registration not located by the C# RegisterComponent scan: Clothing, FoodSequenceElement, Rotatable, Sprite
-- `PlushieSharkBlue`: Component registration not located by the C# RegisterComponent scan: Edible, EmitSoundOnActivate, EmitSoundOnCollide, EmitSoundOnLand, EmitSoundOnTrigger, EmitSoundOnUse, FoodSequenceElement, MeleeWeapon, Sprite, Tag
-- `PlushieSlime`: Component registration not located by the C# RegisterComponent scan: Clothing, Edible, EmitSoundOnActivate, EmitSoundOnCollide, EmitSoundOnLand, EmitSoundOnTrigger, EmitSoundOnUse, FoodSequenceElement, MeleeWeapon, Sprite
-- `PlushieSnake`: Component registration not located by the C# RegisterComponent scan: Clothing, Edible, EmitSoundOnActivate, EmitSoundOnCollide, EmitSoundOnLand, EmitSoundOnTrigger, EmitSoundOnUse, FoodSequenceElement, MeleeWeapon, Speech, Sprite
-- `PlushieSpaceLizard`: Component registration not located by the C# RegisterComponent scan: Clothing, Edible, EmitSoundOnActivate, EmitSoundOnCollide, EmitSoundOnLand, EmitSoundOnTrigger, EmitSoundOnUse, FoodSequenceElement, MeleeWeapon, Sprite
-- `PlushieVox`: Component registration not located by the C# RegisterComponent scan: Clothing, Edible, EmitSoundOnActivate, EmitSoundOnCollide, EmitSoundOnLand, EmitSoundOnTrigger, EmitSoundOnUse, FoodSequenceElement, MeleeWeapon, Sprite
-- `PortableFlasher`: Component registration not located by the C# RegisterComponent scan: AnimationPlayer, Appearance, EmitSoundOnTrigger, Fixtures, FlashOnTrigger, PointLight, Sprite, TriggerOnProximity
-- `PortableGeneratorJrPacman`: Component registration not located by the C# RegisterComponent scan: ChemicalFuelGeneratorAdapter, Explosive, Fixtures, FuelGenerator, GenericVisualizer, NodeContainer, PowerMonitoringDevice, RefillableSolution, SolutionContainerManager, Sprite
-- `PortableGeneratorPacman`: Component registration not located by the C# RegisterComponent scan: FuelGenerator, GenericVisualizer, MaterialStorage, PowerMonitoringDevice, SolidFuelGeneratorAdapter, Sprite
-- `PortableGeneratorPacmanMachineCircuitboard`: Component registration not located by the C# RegisterComponent scan: MachineBoard, Sprite
-- `PortableScrubber`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, GenericVisualizer, NodeContainer, Physics, Sprite, Transform
-- `PortalArtifact`: Component registration not located by the C# RegisterComponent scan: PointLight, Portal, Sprite, TimedDespawn
+- `PlushieAtmosian`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PlushieBee`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PlushieCarp`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PlushieDiona`: Component registration not located by the C# RegisterComponent scan: Appearance, CollisionWake, Fixtures, Sprite
+- `PlushieHampter`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PlushieLamp`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `PlushieLizard`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PlushieMoth`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PlushieNuke`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PlushieRatvar`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PlushieRouny`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PlushieSharkBlue`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PlushieSlime`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PlushieSnake`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PlushieSpaceLizard`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PlushieVox`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PortableFlasher`: Component registration not located by the C# RegisterComponent scan: AnimationPlayer, Appearance, Fixtures, PointLight, Sprite
+- `PortableGeneratorJrPacman`: Component registration not located by the C# RegisterComponent scan: Fixtures, GenericVisualizer, Sprite
+- `PortableGeneratorPacman`: Component registration not located by the C# RegisterComponent scan: GenericVisualizer, Sprite
+- `PortableGeneratorPacmanMachineCircuitboard`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PortableScrubber`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, GenericVisualizer, Physics, Sprite, Transform
+- `PortalArtifact`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, TimedDespawn
 - `PortalGatewayBlue`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
 - `PortalGatewayOrange`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
 - `PosterBroken`: Component registration not located by the C# RegisterComponent scan: Sprite
@@ -971,107 +771,104 @@
 - `PottedPlant5`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `PottedPlant7`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `PottedPlantBioluminscent`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
-- `PottedPlantRD`: Component registration not located by the C# RegisterComponent scan: Sprite, StealTarget
-- `PottedPlantRandom`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `PottedPlantRandomPlastic`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `PowerCageMedium`: Component registration not located by the C# RegisterComponent scan: Battery, Sprite
-- `PowerCageRecharger`: Component registration not located by the C# RegisterComponent scan: Charger, Fixtures, LitOnPowered, PointLight, PowerCellSlot, Sprite
-- `PowerCellHigh`: Component registration not located by the C# RegisterComponent scan: Battery, BatteryAmmoProvider, Sprite
-- `PowerCellHyper`: Component registration not located by the C# RegisterComponent scan: Battery, BatteryAmmoProvider, Sprite
-- `PowerCellMedium`: Component registration not located by the C# RegisterComponent scan: Battery, BatteryAmmoProvider, Sprite
-- `PowerCellRecharger`: Component registration not located by the C# RegisterComponent scan: Charger, GenericVisualizer, PowerCellSlot, Sprite, WiresPanel
-- `PowerCellSmall`: Component registration not located by the C# RegisterComponent scan: Battery, BatteryAmmoProvider, Sprite, Tag
-- `PoweredLightPostSmall`: Component registration not located by the C# RegisterComponent scan: DamageOnInteract, PointLight, PoweredLight, Sprite
-- `PoweredSmallLight`: Component registration not located by the C# RegisterComponent scan: DamageOnInteract, PointLight, PoweredLight, Sprite
-- `PoweredSmallLightEmpty`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, DamageOnInteract, PointLight, PoweredLight, Sprite, WirelessNetworkConnection
-- `Poweredlight`: Component registration not located by the C# RegisterComponent scan: DamageOnInteract, PointLight, PoweredLight, Sprite
-- `PoweredlightEmpty`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, DamageOnInteract, PointLight, PoweredLight, Sprite, WirelessNetworkConnection
-- `PoweredlightExterior`: Component registration not located by the C# RegisterComponent scan: DamageOnInteract, PoweredLight
-- `PoweredlightLED`: Component registration not located by the C# RegisterComponent scan: DamageOnInteract, PointLight, PoweredLight
-- `PoweredlightOrange`: Component registration not located by the C# RegisterComponent scan: DamageOnInteract, PointLight, PoweredLight
-- `PoweredlightSodium`: Component registration not located by the C# RegisterComponent scan: DamageOnInteract, PointLight, PoweredLight
-- `Protolathe`: Component registration not located by the C# RegisterComponent scan: EmagLatheRecipes, Lathe, MaterialStorage, OreSiloClient, Sprite
-- `PsychBed`: Component registration not located by the C# RegisterComponent scan: HealOnBuckle, Sprite
-- `Rack`: Component registration not located by the C# RegisterComponent scan: Anchorable, Climbable, Fixtures, PlaceableSurface, Sprite
+- `PottedPlantRD`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PottedPlantRandom`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PottedPlantRandomPlastic`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PowerCageMedium`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PowerCageRecharger`: Component registration not located by the C# RegisterComponent scan: Fixtures, PointLight, Sprite
+- `PowerCellHigh`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PowerCellHyper`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PowerCellMedium`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PowerCellRecharger`: Component registration not located by the C# RegisterComponent scan: GenericVisualizer, Sprite
+- `PowerCellSmall`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PoweredLightPostSmall`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `PoweredSmallLight`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `PoweredSmallLightEmpty`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, PointLight, Sprite, WirelessNetworkConnection
+- `Poweredlight`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `PoweredlightEmpty`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, PointLight, Sprite, WirelessNetworkConnection
+- `PoweredlightLED`: Component registration not located by the C# RegisterComponent scan: PointLight
+- `PoweredlightOrange`: Component registration not located by the C# RegisterComponent scan: PointLight
+- `PoweredlightSodium`: Component registration not located by the C# RegisterComponent scan: PointLight
+- `Protolathe`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `PsychBed`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Rack`: Component registration not located by the C# RegisterComponent scan: Fixtures, Sprite
 - `RadarConsoleCircuitboard`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `RadiationCollector`: Component registration not located by the C# RegisterComponent scan: Anchorable, AnimationPlayer, Appearance, AutomationSlots, ContainerContainer, Fixtures, GenericVisualizer, LightningTarget, NodeContainer, Physics, PowerMonitoringDevice, Pullable, RadCollectorSignal, Rotatable, Sprite, Transform
+- `RadiationCollector`: Component registration not located by the C# RegisterComponent scan: AnimationPlayer, Appearance, ContainerContainer, Fixtures, GenericVisualizer, Physics, Sprite, Transform
 - `Railing`: Component registration not located by the C# RegisterComponent scan: Fixtures, Icon, Sprite
 - `RailingCorner`: Component registration not located by the C# RegisterComponent scan: Fixtures, Icon, Sprite
 - `RailingCornerSmall`: Component registration not located by the C# RegisterComponent scan: Fixtures, Icon, Sprite
-- `RandomArcade`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `RandomArtifactSpawner`: Component registration not located by the C# RegisterComponent scan: EntityTableSpawner, Sprite
-- `RandomDrinkBottle`: Component registration not located by the C# RegisterComponent scan: EntityTableSpawner, Sprite
-- `RandomDrinkGlass`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `RandomFoodBakedSingle`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `RandomFoodMeal`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `RandomFoodSingle`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `RandomInstruments`: Component registration not located by the C# RegisterComponent scan: EntityTableSpawner, Sprite
-- `RandomPainting`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `RandomPosterAny`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `RandomPosterContraband`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `RandomPosterLegit`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `RandomSnacks`: Component registration not located by the C# RegisterComponent scan: EntityTableSpawner, Sprite
-- `RandomSoap`: Component registration not located by the C# RegisterComponent scan: EntityTableSpawner, Sprite
-- `RandomVending`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `RandomVendingDrinks`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `RandomVendingSnacks`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `Recycler`: Component registration not located by the C# RegisterComponent scan: Appearance, Conveyor, Fixtures, InteractionPopup, MaterialReclaimer, MaterialStorage, Repairable, Rotatable, Speech, SpookySpeaker, Sprite, Transform
+- `RandomArcade`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RandomArtifactSpawner`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RandomDrinkBottle`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RandomDrinkGlass`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RandomFoodBakedSingle`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RandomFoodMeal`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RandomFoodSingle`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RandomInstruments`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RandomPainting`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RandomPosterAny`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RandomPosterContraband`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RandomPosterLegit`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RandomSnacks`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RandomSoap`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RandomVending`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RandomVendingDrinks`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RandomVendingSnacks`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Recycler`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, Sprite, Transform
 - `ReinforcedGirder`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `ReinforcedPlasmaWindow`: Component registration not located by the C# RegisterComponent scan: Appearance, Icon, Sprite
-- `ReinforcedWindow`: Component registration not located by the C# RegisterComponent scan: Appearance, Icon, RCDDeconstructable, Repairable, Sprite
-- `ReinforcedWindowDiagonal`: Component registration not located by the C# RegisterComponent scan: Airtight, Fixtures, Icon, Sprite, Tag
-- `RemoteSignaller`: Component registration not located by the C# RegisterComponent scan: EmitSoundOnDrop, EmitSoundOnLand, EmitSoundOnPickup, SignalOnTrigger, Sprite, Tag, UseDelayOnTrigger, UseDelayTriggerCondition, WirelessNetworkConnection
-- `ResearchAndDevelopmentServer`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, LitOnPowered, PointLight, ResearchServer, Sprite, TechnologyDatabase, WiresPanel
-- `Retractor`: Component registration not located by the C# RegisterComponent scan: Retractor, Sprite, SurgeryTool, Tag
-- `RevolverCapGun`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Gun, RevolverAmmoProvider, Sprite, Tag
-- `RiceBushel`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite
-- `RightArmBorg`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite, Tag
-- `RightLegArachnid`: Component registration not located by the C# RegisterComponent scan: MovementBodyPart, Sprite
-- `RightLegBorg`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite, Tag
-- `RipleyCentralElectronics`: Component registration not located by the C# RegisterComponent scan: Sprite, Tag
-- `RipleyPeripheralsElectronics`: Component registration not located by the C# RegisterComponent scan: Sprite, Tag
-- `RollerBed`: Component registration not located by the C# RegisterComponent scan: Appearance, DamageOnHighSpeedImpact, Fixtures, GenericVisualizer, Physics, Pullable, Sprite, Strap, Transform
-- `RollerBedSpawnFolded`: Component registration not located by the C# RegisterComponent scan: Foldable, Strap
-- `RubberStampApproved`: Component registration not located by the C# RegisterComponent scan: Sprite, Stamp
-- `RubberStampDenied`: Component registration not located by the C# RegisterComponent scan: Sprite, Stamp
-- `SMESBasic`: Component registration not located by the C# RegisterComponent scan: Battery
-- `SMESMachineCircuitboard`: Component registration not located by the C# RegisterComponent scan: MachineBoard, Sprite
+- `ReinforcedWindow`: Component registration not located by the C# RegisterComponent scan: Appearance, Icon, Sprite
+- `ReinforcedWindowDiagonal`: Component registration not located by the C# RegisterComponent scan: Fixtures, Icon, Sprite
+- `RemoteSignaller`: Component registration not located by the C# RegisterComponent scan: Sprite, WirelessNetworkConnection
+- `ResearchAndDevelopmentServer`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, PointLight, Sprite
+- `Retractor`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RevolverCapGun`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite
+- `RiceBushel`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RightArmBorg`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `RightLegArachnid`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RightLegBorg`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `RipleyCentralElectronics`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RipleyPeripheralsElectronics`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RollerBed`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, GenericVisualizer, Physics, Sprite, Transform
+- `RubberStampApproved`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `RubberStampDenied`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SMESMachineCircuitboard`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `SS13Memorial`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `SalvageCanisterSpawner`: Component registration not located by the C# RegisterComponent scan: EntityTableSpawner, Sprite
-- `SalvageLootSpawner`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `SalvageMagnet`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, ActivatableUIRequiresPower, ActiveRadio, Appearance, IntrinsicRadioReceiver, Rotatable, Sprite, Transform, UserInterface
-- `SalvageMaterialCrateSpawner`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `SalvageMobSpawner`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `Saw`: Component registration not located by the C# RegisterComponent scan: BoneSaw, Sharp, Sprite, SurgeryTool, Tool, Utensil
-- `SawElectric`: Component registration not located by the C# RegisterComponent scan: BoneSaw, MeleeWeapon, Sprite, SurgeryTool, Tag, Tool
-- `Scalpel`: Component registration not located by the C# RegisterComponent scan: MeleeWeapon, Scalpel, Sharp, Sprite, SurgeryTool, Tag, Tool, Utensil
+- `SalvageCanisterSpawner`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SalvageLootSpawner`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SalvageMagnet`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite, Transform, UserInterface
+- `SalvageMaterialCrateSpawner`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SalvageMobSpawner`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Saw`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SawElectric`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Scalpel`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `ScrapPAIGold`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `Screwdriver`: Component registration not located by the C# RegisterComponent scan: EmitSoundOnDrop, EmitSoundOnLand, EmitSoundOnPickup, MeleeWeapon, RandomSprite, Retractor, Sprite, SurgeryTool, Tag, Tending, Tool
-- `SecurityTechFab`: Component registration not located by the C# RegisterComponent scan: BlueprintReceiver, ContainerContainer, EmagLatheRecipes, Lathe, MaterialStorage, OreSiloClient, Sprite
+- `Screwdriver`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SecurityTechFab`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite
 - `SeedExtractor`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, GenericVisualizer, Physics, Sprite
-- `ShardCrystalPink`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, Tag
-- `ShardGlass`: Component registration not located by the C# RegisterComponent scan: DamageOnTrigger, Extractable, SolutionContainerManager, Sprite, Tag, ToolRefinable
-- `ShardGlassReinforced`: Component registration not located by the C# RegisterComponent scan: DamageOnTrigger, Extractable, MeleeWeapon, SolutionContainerManager, Sprite, Tag, ToolRefinable
-- `ShardGlassUranium`: Component registration not located by the C# RegisterComponent scan: DamageOnTrigger, Extractable, MeleeWeapon, SolutionContainerManager, Sprite, Tag, ToolRefinable
-- `SheetGlass`: Component registration not located by the C# RegisterComponent scan: Extractable, FloorTile, SolutionContainerManager, Sprite, Stack
-- `SheetPlasma`: Component registration not located by the C# RegisterComponent scan: Appearance, Extractable, Material, SolutionContainerManager, Sprite, Stack, Tag
-- `SheetPlasma1`: Component registration not located by the C# RegisterComponent scan: Sprite, Stack
-- `SheetPlasteel`: Component registration not located by the C# RegisterComponent scan: Appearance, Extractable, Material, SolutionContainerManager, Sprite, Stack
-- `SheetPlasteel10`: Component registration not located by the C# RegisterComponent scan: Sprite, Stack
-- `SheetPlastic`: Component registration not located by the C# RegisterComponent scan: Appearance, Extractable, Material, SolutionContainerManager, Sprite, Stack, Tag
-- `SheetPlastic10`: Component registration not located by the C# RegisterComponent scan: Sprite, Stack
-- `SheetSteel`: Component registration not located by the C# RegisterComponent scan: Appearance, Extractable, Material, SolutionContainerManager, Sprite, Stack, Tag
-- `SheetSteel10`: Component registration not located by the C# RegisterComponent scan: Sprite, Stack
-- `ShellShotgunBeanbag`: Component registration not located by the C# RegisterComponent scan: CartridgeAmmo, SpentAmmoVisuals, Sprite, Tag
-- `ShipBattlemap`: Component registration not located by the C# RegisterComponent scan: Sprite, TabletopGame
-- `Shiv`: Component registration not located by the C# RegisterComponent scan: DisarmMalus, Fixtures, MeleeWeapon, Sprite, Tag
-- `Shovel`: Component registration not located by the C# RegisterComponent scan: MeleeWeapon, Shovel, Sprite
+- `ShardCrystalPink`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `ShardGlass`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ShardGlassReinforced`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ShardGlassUranium`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SheetGlass`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SheetPlasma`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `SheetPlasma1`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SheetPlasteel`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `SheetPlasteel10`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SheetPlastic`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `SheetPlastic10`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SheetSteel`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `SheetSteel10`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ShellShotgunBeanbag`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ShipBattlemap`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Shiv`: Component registration not located by the C# RegisterComponent scan: Fixtures, Sprite
+- `Shovel`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `ShowcaseRobot`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `ShuttersNormalOpen`: Component registration not located by the C# RegisterComponent scan: Airtight, Door, Occluder, Physics
+- `ShuttersNormalOpen`: Component registration not located by the C# RegisterComponent scan: Occluder, Physics
 - `ShuttleConsoleCircuitboard`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `ShuttleGunPerforator`: Component registration not located by the C# RegisterComponent scan: BatteryAmmoProvider, ContainerContainer, Gun, MagazineVisuals, PowerCellSlot, Sprite
-- `ShuttleWindow`: Component registration not located by the C# RegisterComponent scan: Appearance, Icon, Repairable, Sprite
-- `ShuttleWindowDiagonal`: Component registration not located by the C# RegisterComponent scan: Airtight, Fixtures, Icon, Sprite, Tag
+- `ShuttleGunPerforator`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite
+- `ShuttleWindow`: Component registration not located by the C# RegisterComponent scan: Appearance, Icon, Sprite
+- `ShuttleWindowDiagonal`: Component registration not located by the C# RegisterComponent scan: Fixtures, Icon, Sprite
 - `SignAi`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `SignAiUpload`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `SignAnomaly`: Component registration not located by the C# RegisterComponent scan: Sprite
@@ -1141,50 +938,45 @@
 - `SignSomethingOld2`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `SignSpace`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `SignSurgery`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `SignTheater`: Component registration not located by the C# RegisterComponent scan: RandomSprite, Sprite
+- `SignTheater`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `SignToolStorage`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `SignVirology`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `SignalButton`: Component registration not located by the C# RegisterComponent scan: Rotatable, SignalSwitch, Sprite, StationAiWhitelist, Transform, WallMount, WirelessNetworkConnection
-- `SignalButtonDirectional`: Component registration not located by the C# RegisterComponent scan: WallMount
-- `SilverOre1`: Component registration not located by the C# RegisterComponent scan: Stack
-- `SingularityGenerator`: Component registration not located by the C# RegisterComponent scan: Anchorable, Fixtures, Physics, Pullable, SingularityGenerator, Sprite, Transform
-- `Sink`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager
+- `SignalButton`: Component registration not located by the C# RegisterComponent scan: Sprite, Transform, WirelessNetworkConnection
+- `SingularityGenerator`: Component registration not located by the C# RegisterComponent scan: Fixtures, Physics, Sprite, Transform
 - `SinkWide`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `SmartFridge`: Component registration not located by the C# RegisterComponent scan: AccessReader, ActivatableUI, ActivatableUIRequiresPower, Airtight, Anchorable, Appearance, ContainerContainer, DamageOnHighSpeedImpact, ExplosionResistance, Fixtures, LitOnPowered, Physics, PointLight, SmartFridge, Speech, Sprite, StationAiWhitelist, Transform, UserInterface, WiresPanel
-- `SmokingPipeFilledCannabis`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, SmokingPipe
-- `SmokingPipeFilledTobacco`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, SmokingPipe
+- `SmartFridge`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Fixtures, Physics, PointLight, Sprite, Transform, UserInterface
+- `SmokingPipeFilledCannabis`: Component registration not located by the C# RegisterComponent scan: ContainerContainer
+- `SmokingPipeFilledTobacco`: Component registration not located by the C# RegisterComponent scan: ContainerContainer
 - `Soap`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `SodaDispenser`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `SolarPanel`: Component registration not located by the C# RegisterComponent scan: Tag
 - `SolarPanelBroken`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `SolarTracker`: Component registration not located by the C# RegisterComponent scan: Anchorable, Fixtures, Physics, Pullable, RequireProjectileTarget, Sprite, Transform
-- `SpaceCash10`: Component registration not located by the C# RegisterComponent scan: Icon, Stack
-- `SpaceCash500`: Component registration not located by the C# RegisterComponent scan: Icon, Stack
-- `SpawnMobAlexander`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobBandito`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobBee`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobButterfly`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobCatBingus`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobCatGeneric`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `SpawnMobCorgi`: Component registration not located by the C# RegisterComponent scan: EntityTableSpawner, Sprite
-- `SpawnMobCow`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobCrabAtmos`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobFoxRenault`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobLizard`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobMcGriff`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobMedibot`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobMonkey`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobMonkeyPunpun`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobMouse`: Component registration not located by the C# RegisterComponent scan: RandomSpawner, Sprite
-- `SpawnMobParrot`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobPenguin`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobPossumMorty`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobShiva`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobSlothPaperwork`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobSlug`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobSmile`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobSpaceSpider`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpawnMobWalter`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
+- `SolarTracker`: Component registration not located by the C# RegisterComponent scan: Fixtures, Physics, Sprite, Transform
+- `SpaceCash10`: Component registration not located by the C# RegisterComponent scan: Icon
+- `SpaceCash500`: Component registration not located by the C# RegisterComponent scan: Icon
+- `SpawnMobAlexander`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobBandito`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobBee`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobButterfly`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobCatBingus`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobCatGeneric`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobCorgi`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobCow`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobCrabAtmos`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobFoxRenault`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobLizard`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobMcGriff`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobMedibot`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobMonkey`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobMonkeyPunpun`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobMouse`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobParrot`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobPenguin`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobPossumMorty`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobShiva`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobSlothPaperwork`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobSlug`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobSmile`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobSpaceSpider`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpawnMobWalter`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `SpawnPointAtmos`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `SpawnPointBartender`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `SpawnPointBorg`: Component registration not located by the C# RegisterComponent scan: Sprite
@@ -1224,197 +1016,161 @@
 - `SpawnPointStationEngineer`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `SpawnPointTechnicalAssistant`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `SpawnPointWarden`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `SpawnVendingMachineRestockFoodDrink`: Component registration not located by the C# RegisterComponent scan: ConditionalSpawner, Sprite
-- `SpeedLoaderMagnum`: Component registration not located by the C# RegisterComponent scan: Appearance, BallisticAmmoProvider, MagazineVisuals, Sprite
-- `SpeedLoaderMagnumPractice`: Component registration not located by the C# RegisterComponent scan: Appearance, BallisticAmmoProvider, MagazineVisuals, Sprite
-- `SpiderWeb`: Component registration not located by the C# RegisterComponent scan: Fixtures, SpeedModifierContacts, Sprite
-- `SprayBottleSpaceCleaner`: Component registration not located by the C# RegisterComponent scan: Label, SolutionContainerManager, Tag
-- `Stairs`: Component registration not located by the C# RegisterComponent scan: Anchorable, Rotatable, Sprite
-- `StasisBed`: Component registration not located by the C# RegisterComponent scan: AntiRotOnBuckle, Appearance, Fixtures, GenericVisualizer, HealOnBuckle, Physics, Sprite, StasisBed, Strap
-- `StationAiBrain`: Component registration not located by the C# RegisterComponent scan: Access, ActionGrant, Actions, BlockMovement, ComplexInteraction, Eye, GhostOnMove, HolographicAvatar, InputMover, NameIdentifier, SiliconLawBound, Speech, Sprite, StartingMindRole, StationAiCustomization, TTS, Tag, ToggleableGhostRole, UserInterface
+- `SpawnVendingMachineRestockFoodDrink`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `SpeedLoaderMagnum`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `SpeedLoaderMagnumPractice`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `SpiderWeb`: Component registration not located by the C# RegisterComponent scan: Fixtures, Sprite
+- `Stairs`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `StasisBed`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, GenericVisualizer, Physics, Sprite
+- `StationAiBrain`: Component registration not located by the C# RegisterComponent scan: Eye, Sprite, UserInterface
 - `StationAiUploadCircuitboard`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `StationAiUploadComputer`: Component registration not located by the C# RegisterComponent scan: AccessReader, ActivatableUI, ActivatableUIRequiresPower, ActiveRadio, Computer, ContainerContainer, ItemSlotRequiresPower, ItemSlotsLock, Lock, SiliconLawUpdater, Speech, Sprite, UserInterface
-- `StationAnchor`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, ActivatableUIRequiresPower, Anchorable, ContainerContainer, Repairable, StationAiWhitelist, Tag, UserInterface
-- `StationMap`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, ActivatableUIRequiresPower, Appearance, ContainerContainer, EmitSoundOnUIOpen, Icon, Sprite, StationMap, UserInterface, WallMount
-- `StationMapAssembly`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, Sprite, WallMount
+- `StationAiUploadComputer`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Sprite, UserInterface
+- `StationAnchor`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, UserInterface
+- `StationMap`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Icon, Sprite, UserInterface
+- `StationMapAssembly`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, Sprite
 - `StationMapBroken`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `StatueBananiumClown`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `StatueVenusBlue`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `StatueVenusRed`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `SteelBench`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `SteelOre1`: Component registration not located by the C# RegisterComponent scan: Stack
 - `Stool`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `StoolBar`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `StorageCanister`: Component registration not located by the C# RegisterComponent scan: GasCanister, Sprite
-- `StrangePill`: Component registration not located by the C# RegisterComponent scan: RandomFillSolution, SolutionContainerManager
-- `Stunbaton`: Component registration not located by the C# RegisterComponent scan: Appearance, Battery, Clothing, DisarmMalus, Explosive, GenericVisualizer, ItemToggle, ItemToggleMeleeWeapon, ItemTogglePrefix, LandAtCursor, MeleeWeapon, SolutionContainerManager, Sprite, Stunbaton, Tag, UseDelayBlockMelee
-- `SubstationBasic`: Component registration not located by the C# RegisterComponent scan: Battery
-- `SubstationBasicEmpty`: Component registration not located by the C# RegisterComponent scan: Battery
-- `SubstationMachineCircuitboard`: Component registration not located by the C# RegisterComponent scan: MachineBoard
-- `SubstationWallBasic`: Component registration not located by the C# RegisterComponent scan: Battery, ContainerContainer
-- `SuitStorageBase`: Component registration not located by the C# RegisterComponent scan: AccessReader, Anchorable, Appearance, ContainerContainer, DamageOnHighSpeedImpact, EntityStorage, Fixtures, Lock, Physics, PlaceableSurface, Sprite, Transform, Weldable
-- `SuitStorageCE`: Component registration not located by the C# RegisterComponent scan: AccessReader, EntityTableContainerFill
-- `SuitStorageCMO`: Component registration not located by the C# RegisterComponent scan: AccessReader, EntityTableContainerFill
-- `SuitStorageCaptain`: Component registration not located by the C# RegisterComponent scan: AccessReader, EntityTableContainerFill
-- `SuitStorageEVA`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `SuitStorageEVAAlternate`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `SuitStorageEVAEmergency`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `SuitStorageEngi`: Component registration not located by the C# RegisterComponent scan: AccessReader, EntityTableContainerFill
-- `SuitStorageHOS`: Component registration not located by the C# RegisterComponent scan: AccessReader, EntityTableContainerFill
-- `SuitStorageRD`: Component registration not located by the C# RegisterComponent scan: AccessReader, EntityTableContainerFill
-- `SuitStorageSalv`: Component registration not located by the C# RegisterComponent scan: AccessReader, StorageFill
-- `SuitStorageSec`: Component registration not located by the C# RegisterComponent scan: AccessReader, EntityTableContainerFill
-- `SuitStorageWarden`: Component registration not located by the C# RegisterComponent scan: AccessReader, EntityTableContainerFill
-- `SurveillanceCameraCommand`: Component registration not located by the C# RegisterComponent scan: SurveillanceCamera
-- `SurveillanceCameraEngineering`: Component registration not located by the C# RegisterComponent scan: SurveillanceCamera
-- `SurveillanceCameraGeneral`: Component registration not located by the C# RegisterComponent scan: SurveillanceCamera
-- `SurveillanceCameraMedical`: Component registration not located by the C# RegisterComponent scan: SurveillanceCamera
-- `SurveillanceCameraScience`: Component registration not located by the C# RegisterComponent scan: SurveillanceCamera
-- `SurveillanceCameraSecurity`: Component registration not located by the C# RegisterComponent scan: SurveillanceCamera
-- `SurveillanceCameraService`: Component registration not located by the C# RegisterComponent scan: SurveillanceCamera
-- `SurveillanceCameraSupply`: Component registration not located by the C# RegisterComponent scan: SurveillanceCamera
-- `SurveillanceWirelessCameraMovableEntertainment`: Component registration not located by the C# RegisterComponent scan: SurveillanceCamera
-- `Syringe`: Component registration not located by the C# RegisterComponent scan: Injector, Tag
-- `SyringeBicaridine`: Component registration not located by the C# RegisterComponent scan: Label, SolutionContainerManager
-- `SyringeDermaline`: Component registration not located by the C# RegisterComponent scan: Label, SolutionContainerManager
-- `Table`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite, Tag
-- `TableCarpet`: Component registration not located by the C# RegisterComponent scan: FootstepModifier, Icon, Sprite, Tag
+- `StorageCanister`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Stunbaton`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, Sprite
+- `SubstationWallBasic`: Component registration not located by the C# RegisterComponent scan: ContainerContainer
+- `SuitStorageBase`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Fixtures, Physics, Sprite, Transform
+- `Table`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `TableCarpet`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
 - `TableCounterMetal`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
-- `TableCounterWood`: Component registration not located by the C# RegisterComponent scan: FootstepModifier, Icon, Sprite
+- `TableCounterWood`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
 - `TableFrame`: Component registration not located by the C# RegisterComponent scan: Fixtures, Icon, Sprite
-- `TableGlass`: Component registration not located by the C# RegisterComponent scan: FootstepModifier, GlassTable, Icon, Sprite
-- `TablePlasmaGlass`: Component registration not located by the C# RegisterComponent scan: FootstepModifier, GlassTable, Icon, Sprite
-- `TableReinforced`: Component registration not located by the C# RegisterComponent scan: Bonkable, Climbable, Icon, Sprite
-- `TableReinforcedGlass`: Component registration not located by the C# RegisterComponent scan: FootstepModifier, GlassTable, Icon, Sprite
-- `TableStone`: Component registration not located by the C# RegisterComponent scan: FootstepModifier, Icon, Sprite
-- `TableWood`: Component registration not located by the C# RegisterComponent scan: FootstepModifier, Icon, Sprite, Tag
+- `TableGlass`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `TablePlasmaGlass`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `TableReinforced`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `TableReinforcedGlass`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `TableStone`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `TableWood`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
 - `TaikoInstrument`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `TargetClown`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `TargetHuman`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `TargetStrange`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `TargetSyndicate`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `TegCenter`: Component registration not located by the C# RegisterComponent scan: Anchorable, Appearance, GenericVisualizer, LitOnPowered, NodeContainer, PointLight, PowerMonitoringDevice, Pullable, Rotatable, Sprite, StealTarget, Transform, WiredNetworkConnection
-- `TegCirculator`: Component registration not located by the C# RegisterComponent scan: Anchorable, Appearance, GenericVisualizer, NodeContainer, PipeRestrictOverlap, PointLight, Pullable, Rotatable, Sprite, StealTarget, Tag, Transform
-- `TelecomServer`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, EncryptionKeyHolder, Fixtures, GenericVisualizer, LitOnPowered, Physics, PointLight, Pullable, Sprite, Transform, WiresPanel
+- `TegCenter`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, PointLight, Sprite, Transform, WiredNetworkConnection
+- `TegCirculator`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, PointLight, Sprite, Transform
+- `TelecomServer`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Fixtures, GenericVisualizer, Physics, PointLight, Sprite, Transform
 - `Thruster`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `TintedWindow`: Component registration not located by the C# RegisterComponent scan: Icon, Occluder, Sprite
 - `TobaccoSeeds`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `ToiletDirtyWater`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager
 - `ToolboxArtistic`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `ToolboxElectricalFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ToolboxEmergencyFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ToolboxMechanicalFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `ToyAi`: Component registration not located by the C# RegisterComponent scan: Clothing, SpeakOnTrigger, Sprite
-- `ToyAmongPequeno`: Component registration not located by the C# RegisterComponent scan: Clothing, RandomSprite, Sprite
+- `ToyAi`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyAmongPequeno`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `ToyDurand`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `ToyFigurineAtmosTech`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineBartender`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineBotanist`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineCaptain`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineCargoTech`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineChaplain`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineChef`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineChemist`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineChiefEngineer`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineChiefMedicalOfficer`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineDetective`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineEngineer`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineHamlet`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineHeadOfPersonnel`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineHeadOfSecurity`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineHoloClown`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineJanitor`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineLawyer`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineLibrarian`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineMedicalDoctor`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineMime`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineMouse`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineMusician`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineNukie`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineNukieElite`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineParamedic`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurinePassenger`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineQuartermaster`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineRatKing`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineRatServant`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineResearchDirector`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineSalvage`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineScientist`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineSecurity`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineSlime`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineSpaceDragon`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineWarden`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
-- `ToyFigurineWizard`: Component registration not located by the C# RegisterComponent scan: SpeakOnTrigger, Sprite
+- `ToyFigurineAtmosTech`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineBartender`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineBotanist`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineCaptain`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineCargoTech`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineChaplain`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineChef`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineChemist`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineChiefEngineer`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineChiefMedicalOfficer`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineDetective`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineEngineer`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineHamlet`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineHeadOfPersonnel`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineHeadOfSecurity`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineHoloClown`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineJanitor`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineLawyer`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineLibrarian`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineMedicalDoctor`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineMime`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineMouse`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineMusician`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineNukie`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineNukieElite`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineParamedic`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurinePassenger`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineQuartermaster`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineRatKing`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineRatServant`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineResearchDirector`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineSalvage`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineScientist`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineSecurity`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineSlime`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineSpaceDragon`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineWarden`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyFigurineWizard`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `ToyHonk`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `ToyMouse`: Component registration not located by the C# RegisterComponent scan: Clothing, Edible, EmitSoundOnActivate, EmitSoundOnCollide, EmitSoundOnLand, EmitSoundOnTrigger, EmitSoundOnUse, FoodSequenceElement, MeleeWeapon, Sprite
-- `ToyNuke`: Component registration not located by the C# RegisterComponent scan: Clothing, EmitSoundOnTrigger, Sprite, Tag
+- `ToyMouse`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `ToyNuke`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `ToyRipley`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `ToyRubberDuck`: Component registration not located by the C# RegisterComponent scan: Clothing, EmitSoundOnActivate, EmitSoundOnCollide, EmitSoundOnLand, EmitSoundOnTrigger, EmitSoundOnUse, MeleeWeapon, Sprite, Tag
-- `TrainingBomb`: Component registration not located by the C# RegisterComponent scan: Defusable, Explosive, GenericVisualizer, PointLight, Sprite
-- `TrashBag`: Component registration not located by the C# RegisterComponent scan: Appearance, Clothing, Dumpable, Sprite, Storage, Tag
-- `TrashBananaPeel`: Component registration not located by the C# RegisterComponent scan: Clothing, CollisionWake, Edible, Extractable, Fixtures, Physics, Slippery, SolutionContainerManager, SpaceGarbage, Sprite, StepTrigger, Tag
-- `TrashBananiumPeel`: Component registration not located by the C# RegisterComponent scan: Clothing, Slippery, Sprite
+- `ToyRubberDuck`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `TrainingBomb`: Component registration not located by the C# RegisterComponent scan: GenericVisualizer, PointLight, Sprite
+- `TrashBag`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `TrashBananaPeel`: Component registration not located by the C# RegisterComponent scan: CollisionWake, Fixtures, Physics, Sprite
+- `TrashBananiumPeel`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `TreasureCoinGold`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `TrumpetInstrument`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `TwoWayLever`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, Sprite, StationAiWhitelist, Tag, TwoWayLever, WirelessNetworkConnection
-- `UnfinishedMachineFrame`: Component registration not located by the C# RegisterComponent scan: Anchorable, ContainerContainer, Fixtures, Physics, Pullable, Rotatable, Sprite, Transform
-- `UniformPrinter`: Component registration not located by the C# RegisterComponent scan: EmagLatheRecipes, Lathe, MaterialStorage, OreSiloClient, Sprite, Transform
-- `UniformShortsRed`: Component registration not located by the C# RegisterComponent scan: Clothing, Sprite
-- `UraniumOre1`: Component registration not located by the C# RegisterComponent scan: Stack
-- `Vaccinator`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, GenericVisualizer, RequireProjectileTarget, Sprite
+- `TwoWayLever`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, Sprite, WirelessNetworkConnection
+- `UnfinishedMachineFrame`: Component registration not located by the C# RegisterComponent scan: ContainerContainer, Fixtures, Physics, Sprite, Transform
+- `UniformPrinter`: Component registration not located by the C# RegisterComponent scan: Sprite, Transform
+- `UniformShortsRed`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Vaccinator`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, GenericVisualizer, Sprite
 - `Vape`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `VariantCubeBox`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill, Sprite
-- `VendingBarDrobe`: Component registration not located by the C# RegisterComponent scan: AccessReader, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachineAtmosDrobe`: Component registration not located by the C# RegisterComponent scan: AccessReader, PointLight, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachineBooze`: Component registration not located by the C# RegisterComponent scan: AccessReader, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachineCargoDrobe`: Component registration not located by the C# RegisterComponent scan: AccessReader, PointLight, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachineCart`: Component registration not located by the C# RegisterComponent scan: AccessReader, PointLight, Rotatable, Sprite, Transform, VendingMachine
-- `VendingMachineChapel`: Component registration not located by the C# RegisterComponent scan: AccessReader, PointLight, Sprite, VendingMachine
-- `VendingMachineChefDrobe`: Component registration not located by the C# RegisterComponent scan: AccessReader, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachineChefvend`: Component registration not located by the C# RegisterComponent scan: AccessReader, PointLight, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachineChemDrobe`: Component registration not located by the C# RegisterComponent scan: AccessReader, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachineChemicals`: Component registration not located by the C# RegisterComponent scan: AccessReader, Sprite, VendingMachine
-- `VendingMachineCigs`: Component registration not located by the C# RegisterComponent scan: Rotatable, SpeakOnUIClosed, Sprite, Transform, VendingMachine
-- `VendingMachineClothing`: Component registration not located by the C# RegisterComponent scan: PointLight, SpeakOnUIClosed, Sprite, Tag, VendingMachine
-- `VendingMachineCola`: Component registration not located by the C# RegisterComponent scan: PointLight, Rotatable, SpeakOnUIClosed, Sprite, Transform, VendingMachine
+- `VariantCubeBox`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `VendingBarDrobe`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `VendingMachineAtmosDrobe`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `VendingMachineBooze`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `VendingMachineCargoDrobe`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `VendingMachineCart`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, Transform
+- `VendingMachineChapel`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `VendingMachineChefDrobe`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `VendingMachineChefvend`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `VendingMachineChemDrobe`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `VendingMachineChemicals`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `VendingMachineCigs`: Component registration not located by the C# RegisterComponent scan: Sprite, Transform
+- `VendingMachineClothing`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `VendingMachineCola`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, Transform
 - `VendingMachineColaBlack`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
-- `VendingMachineCondiments`: Component registration not located by the C# RegisterComponent scan: Fixtures, SpeakOnUIClosed, Sprite, Transform, VendingMachine
-- `VendingMachineDetDrobe`: Component registration not located by the C# RegisterComponent scan: AccessReader, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachineDinnerware`: Component registration not located by the C# RegisterComponent scan: AccessReader, PointLight, Rotatable, SpeakOnUIClosed, Sprite, Transform, VendingMachine
-- `VendingMachineDiscount`: Component registration not located by the C# RegisterComponent scan: PointLight, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachineEngiDrobe`: Component registration not located by the C# RegisterComponent scan: AccessReader, PointLight, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachineEngivend`: Component registration not located by the C# RegisterComponent scan: AccessReader, PointLight, Rotatable, Sprite, Tag, Transform, VendingMachine
-- `VendingMachineGeneDrobe`: Component registration not located by the C# RegisterComponent scan: AccessReader, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachineHappyHonk`: Component registration not located by the C# RegisterComponent scan: AccessReader, PointLight, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachineHydrobe`: Component registration not located by the C# RegisterComponent scan: AccessReader, PointLight, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachineJaniDrobe`: Component registration not located by the C# RegisterComponent scan: AccessReader, PointLight, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachineLawDrobe`: Component registration not located by the C# RegisterComponent scan: AccessReader, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachineMagivend`: Component registration not located by the C# RegisterComponent scan: PointLight, Rotatable, SpeakOnUIClosed, Sprite, Transform, VendingMachine
-- `VendingMachineMediDrobe`: Component registration not located by the C# RegisterComponent scan: AccessReader, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachineMedical`: Component registration not located by the C# RegisterComponent scan: AccessReader, Sprite, VendingMachine
-- `VendingMachineNutri`: Component registration not located by the C# RegisterComponent scan: AccessReader, PointLight, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachinePwrGame`: Component registration not located by the C# RegisterComponent scan: PointLight, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachineRoboDrobe`: Component registration not located by the C# RegisterComponent scan: AccessReader, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachineRobotics`: Component registration not located by the C# RegisterComponent scan: AccessReader, PointLight, Rotatable, SpeakOnUIClosed, Sprite, Transform, VendingMachine
-- `VendingMachineSalvage`: Component registration not located by the C# RegisterComponent scan: AccessReader, MiningVendor, PointLight, PointsVendor, ShopVendor, Sprite, UserInterface
-- `VendingMachineSciDrobe`: Component registration not located by the C# RegisterComponent scan: AccessReader, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachineSec`: Component registration not located by the C# RegisterComponent scan: AccessReader, PointLight, Rotatable, SpeakOnUIClosed, Sprite, Transform, VendingMachine
-- `VendingMachineSecDrobe`: Component registration not located by the C# RegisterComponent scan: AccessReader, PointLight, SpeakOnUIClosed, Sprite, VendingMachine
-- `VendingMachineSeeds`: Component registration not located by the C# RegisterComponent scan: AccessReader
+- `VendingMachineCondiments`: Component registration not located by the C# RegisterComponent scan: Fixtures, Sprite, Transform
+- `VendingMachineDetDrobe`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `VendingMachineDinnerware`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, Transform
+- `VendingMachineDiscount`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `VendingMachineEngiDrobe`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `VendingMachineEngivend`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, Transform
+- `VendingMachineGeneDrobe`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `VendingMachineHappyHonk`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `VendingMachineHydrobe`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `VendingMachineJaniDrobe`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `VendingMachineLawDrobe`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `VendingMachineMagivend`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, Transform
+- `VendingMachineMediDrobe`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `VendingMachineMedical`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `VendingMachineNutri`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `VendingMachinePwrGame`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `VendingMachineRoboDrobe`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `VendingMachineRobotics`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, Transform
+- `VendingMachineSalvage`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, UserInterface
+- `VendingMachineSciDrobe`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `VendingMachineSec`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, Transform
+- `VendingMachineSecDrobe`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
 - `VendingMachineSnackGreen`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
-- `VendingMachineSovietSoda`: Component registration not located by the C# RegisterComponent scan: PointLight, Rotatable, SpeakOnUIClosed, Sprite, Transform, VendingMachine
-- `VendingMachineSpaceUp`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, VendingMachine
-- `VendingMachineSustenance`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, VendingMachine
-- `VendingMachineTankDispenserEVA`: Component registration not located by the C# RegisterComponent scan: Sprite, VendingMachine
-- `VendingMachineTankDispenserEngineering`: Component registration not located by the C# RegisterComponent scan: Sprite, VendingMachine
-- `VendingMachineTheater`: Component registration not located by the C# RegisterComponent scan: PointLight, Rotatable, SpeakOnUIClosed, Sprite, Tag, Transform, VendingMachine
-- `VendingMachineVendomat`: Component registration not located by the C# RegisterComponent scan: PointLight, Rotatable, SpeakOnUIClosed, Sprite, Transform, VendingMachine
-- `VendingMachineWallMedical`: Component registration not located by the C# RegisterComponent scan: AccessReader, Sprite, VendingMachine
-- `VendingMachineWinter`: Component registration not located by the C# RegisterComponent scan: PointLight, SpeakOnUIClosed, Sprite, Tag, VendingMachine
-- `VendingMachineYouTool`: Component registration not located by the C# RegisterComponent scan: PointLight, Rotatable, Sprite, Tag, Transform, VendingMachine
-- `WallReinforced`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, GenericVisualizer, Icon, SolutionContainerManager, Sprite
-- `WallReinforcedDiagonal`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite, Tag
-- `WallRock`: Component registration not located by the C# RegisterComponent scan: Icon, MiningScannerViewable, SmoothEdge, SoundOnGather, Sprite, Transform
+- `VendingMachineSovietSoda`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, Transform
+- `VendingMachineSpaceUp`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `VendingMachineSustenance`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `VendingMachineTankDispenserEVA`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `VendingMachineTankDispenserEngineering`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `VendingMachineTheater`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, Transform
+- `VendingMachineVendomat`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, Transform
+- `VendingMachineWallMedical`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `VendingMachineWinter`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `VendingMachineYouTool`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, Transform
+- `WallReinforced`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, GenericVisualizer, Icon, Sprite
+- `WallReinforcedDiagonal`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `WallRock`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite, Transform
 - `WallRockArtifactFragment`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `WallRockBasalt`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
 - `WallRockBasaltArtifactFragment`: Component registration not located by the C# RegisterComponent scan: Sprite
@@ -1434,530 +1190,106 @@
 - `WallRockSilver`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `WallRockSnow`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
 - `WallRockTin`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `WallShuttle`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, GenericVisualizer, Icon, Reflect, Sprite
-- `WallShuttleDiagonal`: Component registration not located by the C# RegisterComponent scan: Airtight, Fixtures, Icon, Physics, Pullable, Reflect, Sprite
-- `WallSilver`: Component registration not located by the C# RegisterComponent scan: Icon, RCDDeconstructable, Sprite
-- `WallSolid`: Component registration not located by the C# RegisterComponent scan: Icon, RCDDeconstructable, SolutionContainerManager, Sprite
+- `WallShuttle`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, GenericVisualizer, Icon, Sprite
+- `WallShuttleDiagonal`: Component registration not located by the C# RegisterComponent scan: Fixtures, Icon, Physics, Sprite
+- `WallSilver`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
+- `WallSolid`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
 - `WallSolidDiagonal`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
 - `WallSolidRust`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
-- `WallWeaponCapacitorRecharger`: Component registration not located by the C# RegisterComponent scan: Charger, Sprite, WallMount
+- `WallWeaponCapacitorRecharger`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `WallWood`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
-- `WallmountGeneratorAPUElectronics`: Component registration not located by the C# RegisterComponent scan: Sprite, Tag
+- `WallmountGeneratorAPUElectronics`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `WardrobeBlack`: Component registration not located by the C# RegisterComponent scan: Appearance
-- `WardrobeBlackFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `WardrobeBlueFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `WardrobeCargoFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `WardrobeChapelFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `WardrobeGeneticsFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `WardrobeGreenFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `WardrobeGreyFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `WardrobeMedicalDoctorFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `WardrobeMixedFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `WardrobePinkFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `WardrobePrisonFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `WardrobeRoboticsFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `WardrobeSalvageFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `WardrobeVirologyFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
 - `WardrobeWhite`: Component registration not located by the C# RegisterComponent scan: Appearance
-- `WardrobeWhiteFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
-- `WardrobeYellowFilled`: Component registration not located by the C# RegisterComponent scan: EntityTableContainerFill
 - `WarningAir`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `WarningN2`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `WarningO2`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `WarningWaste`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `WaterCooler`: Component registration not located by the C# RegisterComponent scan: Appearance, Bin, ContainerContainer, SolutionContainerManager, Sprite
-- `WaterTank`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite, Tag
-- `WaterTankFull`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager
-- `WaterTankHighCapacity`: Component registration not located by the C# RegisterComponent scan: Appearance, ReagentTank, SolutionContainerManager, Sprite
-- `WaterVaporCanister`: Component registration not located by the C# RegisterComponent scan: GasCanister, Sprite
-- `WeaponCapacitorRecharger`: Component registration not located by the C# RegisterComponent scan: Charger, Sprite
-- `WeaponDisabler`: Component registration not located by the C# RegisterComponent scan: BatteryAmmoProvider, Clothing, PacifismAllowedGun, Sprite, Tag
-- `WeaponDisablerPractice`: Component registration not located by the C# RegisterComponent scan: Appearance, BatteryAmmoProvider, Clothing, Gun, GunExecutionBlacklist, MagazineVisuals, PacifismAllowedGun, Sprite, Tag
-- `WeaponFlareGun`: Component registration not located by the C# RegisterComponent scan: Appearance, ChamberMagazineAmmoProvider, Clothing, ContainerContainer, EmitSoundOnDrop, EmitSoundOnLand, EmitSoundOnPickup, Gun, RestrictGunshotsByUserTag, Sprite
-- `WeaponLaserCarbinePractice`: Component registration not located by the C# RegisterComponent scan: BatteryAmmoProvider, PacifismAllowedGun
-- `WeaponLaserGun`: Component registration not located by the C# RegisterComponent scan: Appearance, BatteryAmmoProvider, MagazineVisuals, RestrictGunshotsByUserTag, Sprite, Tag
+- `WaterCooler`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Sprite
+- `WaterTank`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `WaterTankHighCapacity`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `WaterVaporCanister`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `WeaponCapacitorRecharger`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `WeaponDisabler`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `WeaponDisablerPractice`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
+- `WeaponFlareGun`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Sprite
+- `WeaponLaserGun`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
 - `WeaponProtoKineticAccelerator`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `WeaponRifleAk`: Component registration not located by the C# RegisterComponent scan: Appearance, ChamberMagazineAmmoProvider, ContainerContainer, Gun, MagazineVisuals, Sprite
-- `WeaponRifleFoam`: Component registration not located by the C# RegisterComponent scan: BallisticAmmoProvider, Clothing, Gun, GunRequiresWield, Sprite
-- `WeaponShotgunEnforcer`: Component registration not located by the C# RegisterComponent scan: BallisticAmmoProvider, Clothing, Gun, GunRequiresWield, Sprite
-- `WeaponShotgunKammerer`: Component registration not located by the C# RegisterComponent scan: BallisticAmmoProvider, Clothing, Gun, GunRequiresWield, GunSpreadModifier, Sprite, Tag
-- `WeaponShotgunSawnEmpty`: Component registration not located by the C# RegisterComponent scan: BallisticAmmoProvider
-- `WeaponSubMachineGunWt550`: Component registration not located by the C# RegisterComponent scan: Appearance, ChamberMagazineAmmoProvider, Clothing, Gun, MagazineVisuals, Sprite
+- `WeaponRifleAk`: Component registration not located by the C# RegisterComponent scan: Appearance, ContainerContainer, Sprite
+- `WeaponRifleFoam`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `WeaponShotgunEnforcer`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `WeaponShotgunKammerer`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `WeaponSubMachineGunWt550`: Component registration not located by the C# RegisterComponent scan: Appearance, Sprite
 - `WeaponTurretSyndicateBroken`: Component registration not located by the C# RegisterComponent scan: Sprite
-- `WeaponWaterBlaster`: Component registration not located by the C# RegisterComponent scan: Gun, RandomSprite, SolutionContainerManager, Sprite
-- `WeaponWaterPistol`: Component registration not located by the C# RegisterComponent scan: RandomSprite, Sprite
-- `WeedSpray`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite, Tag
-- `Welder`: Component registration not located by the C# RegisterComponent scan: Appearance, Cautery, ComponentToggler, EmitSoundOnDrop, EmitSoundOnLand, EmitSoundOnPickup, GenericVisualizer, IgnitionSource, ItemToggle, ItemToggleHot, ItemToggleMeleeWeapon, ItemTogglePointLight, ItemToggleSize, MeleeWeapon, PointLight, RefillableSolution, RequiresEyeProtection, SolutionContainerManager, Sprite, SurgeryTool, Tag, Tool, ToolTileCompatible, Welder
-- `WelderIndustrial`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite
-- `WelderIndustrialAdvanced`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite, Tool
-- `WelderMini`: Component registration not located by the C# RegisterComponent scan: PointLight, RefillableSolution, SolutionContainerManager, Sprite, Tool
-- `WeldingFuelTankFull`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager
-- `WeldingFuelTankHighCapacity`: Component registration not located by the C# RegisterComponent scan: Explosive, SolutionContainerManager, Sprite
-- `WetFloorSign`: Component registration not located by the C# RegisterComponent scan: Armor, Sprite, Tag
-- `WheatBushel`: Component registration not located by the C# RegisterComponent scan: SolutionContainerManager, Sprite, Tag
-- `WhoopieCushion`: Component registration not located by the C# RegisterComponent scan: CollisionWake, EmitSoundOnActivate, EmitSoundOnCollide, EmitSoundOnLand, EmitSoundOnUse, Fixtures, MeleeWeapon, Physics, Slippery, Sprite, StepTrigger, Tag, TriggerOnStepTrigger
-- `WindoorSecureCommandLocked`: Component registration not located by the C# RegisterComponent scan: WiresPanelSecurity
-- `Window`: Component registration not located by the C# RegisterComponent scan: Airtight, Anchorable, Appearance, BlockWeather, Fixtures, Icon, InteractionPopup, Physics, RCDDeconstructable, Repairable, Rotatable, Sprite, Tag, WallMount
-- `WindowDirectional`: Component registration not located by the C# RegisterComponent scan: Airtight, Appearance, Fixtures, Icon, InteractionPopup, Physics, RCDDeconstructable, Repairable, Sprite, Tag, WallMount
+- `WeaponWaterBlaster`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `WeaponWaterPistol`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `WeedSpray`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Welder`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, PointLight, Sprite
+- `WelderIndustrial`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `WelderIndustrialAdvanced`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `WelderMini`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite
+- `WeldingFuelTankHighCapacity`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `WetFloorSign`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `WheatBushel`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `WhoopieCushion`: Component registration not located by the C# RegisterComponent scan: CollisionWake, Fixtures, Physics, Sprite
+- `Window`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, Icon, Physics, Sprite
+- `WindowDirectional`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, Icon, Physics, Sprite
 - `WindowFrostedDirectional`: Component registration not located by the C# RegisterComponent scan: Icon, Sprite
-- `WindowReinforcedDirectional`: Component registration not located by the C# RegisterComponent scan: Appearance, Icon, RCDDeconstructable, Sprite
-- `Wirecutter`: Component registration not located by the C# RegisterComponent scan: EmitSoundOnDrop, EmitSoundOnLand, EmitSoundOnPickup, Hemostat, MeleeWeapon, RandomSprite, Retractor, Sprite, SurgeryTool, Tag, Tool, ToolTileCompatible
-- `WoodDoor`: Component registration not located by the C# RegisterComponent scan: Door, Sprite
-- `WoodenBuckler`: Component registration not located by the C# RegisterComponent scan: Blocking, Sprite
+- `WindowReinforcedDirectional`: Component registration not located by the C# RegisterComponent scan: Appearance, Icon, Sprite
+- `Wirecutter`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `WoodDoor`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `WoodenBuckler`: Component registration not located by the C# RegisterComponent scan: Sprite
 - `WoodenSign`: Component registration not located by the C# RegisterComponent scan: Fixtures, Physics, Sprite
-- `Wrench`: Component registration not located by the C# RegisterComponent scan: EmitSoundOnDrop, EmitSoundOnLand, EmitSoundOnPickup, MeleeWeapon, Sprite, Tag, Tool
-- `Zipties`: Component registration not located by the C# RegisterComponent scan: Handcuff, Sprite
-- `computerBodyScanner`: Component registration not located by the C# RegisterComponent scan: ActivatableUI, BodyScanner, Computer, DeviceList, HealthAnalyzer, PointLight, Speech, Sprite, UserInterface
-- `d4Dice`: Component registration not located by the C# RegisterComponent scan: CollisionWake, DamageOnTrigger, Dice, Fixtures, PreventableStepTrigger, Slippery, Sprite, StepTrigger, TriggerOnStepTrigger
-- `d6Dice`: Component registration not located by the C# RegisterComponent scan: Dice, Sprite
-- `filingCabinetDrawer`: Component registration not located by the C# RegisterComponent scan: Fixtures, RequireProjectileTarget, Sprite
-- `hydroponicsSoil`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, Physics, RefillableSolution, SolutionContainerManager, Sprite, Transform
-- `hydroponicsTray`: Component registration not located by the C# RegisterComponent scan: Anchorable, Appearance, Fixtures, GenericVisualizer, Pullable, Sprite, TTS, WiresPanel
-- `trayScanner`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, Sprite, TrayScanner
+- `Wrench`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `Zipties`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `computerBodyScanner`: Component registration not located by the C# RegisterComponent scan: PointLight, Sprite, UserInterface
+- `d4Dice`: Component registration not located by the C# RegisterComponent scan: CollisionWake, Fixtures, Sprite
+- `d6Dice`: Component registration not located by the C# RegisterComponent scan: Sprite
+- `filingCabinetDrawer`: Component registration not located by the C# RegisterComponent scan: Fixtures, Sprite
+- `hydroponicsSoil`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, Physics, Sprite, Transform
+- `hydroponicsTray`: Component registration not located by the C# RegisterComponent scan: Appearance, Fixtures, GenericVisualizer, Sprite
+- `trayScanner`: Component registration not located by the C# RegisterComponent scan: Appearance, GenericVisualizer, Sprite
 
 ## Component types requiring manual registration review
 
-- `Absorbent`
-- `Access`
-- `AccessReader`
-- `Action`
-- `ActionGrant`
-- `Actions`
-- `ActionsContainer`
-- `ActivatableUI`
-- `ActivatableUIRequiresAccess`
-- `ActivatableUIRequiresAnchor`
-- `ActivatableUIRequiresPower`
-- `ActiveRadio`
 - `ActiveUserInterface`
-- `Airlock`
-- `Airtight`
-- `AlternatePrayable`
-- `AlwaysHot`
-- `AnalysisConsole`
-- `Anchorable`
 - `AnimationPlayer`
-- `AnomalyGenerator`
-- `AnomalyScanner`
-- `AnomalyVessel`
-- `AntiRotOnBuckle`
 - `Appearance`
-- `Armable`
-- `Armor`
-- `ArtifactAnalyzer`
-- `AtmosAlertsComputer`
-- `AtmosAlertsDevice`
-- `AtmosFixMarker`
-- `AtmosMonitoringConsoleDevice`
-- `AtmosPipeLayers`
-- `AutoRecharge`
-- `AutomationSlots`
-- `BallisticAmmoProvider`
-- `Battery`
-- `BatteryAmmoProvider`
-- `Bible`
-- `Bin`
-- `BlockMovement`
-- `BlockWeather`
-- `Blocking`
-- `BlueprintReceiver`
-- `BodyScanner`
-- `BoneSaw`
-- `Bonkable`
-- `BorgModuleIcon`
 - `BreathMask`
 - `Broadphase`
-- `Butcherable`
 - `CanBuildWindowOnTop`
-- `CargoBountyConsole`
-- `CargoOrderConsole`
-- `CartridgeAmmo`
-- `Cautery`
-- `ChamberMagazineAmmoProvider`
-- `ChangeVoiceInContainer`
-- `ChargeHolosignProjector`
-- `Charger`
-- `ChemicalFuelGeneratorAdapter`
-- `Climbable`
-- `Clothing`
-- `ClothingSpeedModifier`
-- `CollectiveMind`
 - `CollideOnAnchor`
 - `CollisionWake`
-- `ComplexInteraction`
-- `ComponentToggler`
-- `Computer`
-- `ConditionalSpawner`
 - `ContainerContainer`
-- `ContainmentFieldGenerator`
-- `Conveyor`
-- `Crayon`
-- `Crematorium`
-- `CriminalRecordsConsole`
-- `CryoPod`
-- `DamageExaminable`
-- `DamageOnHighSpeedImpact`
-- `DamageOnInteract`
-- `DamageOnInteractProtection`
-- `DamageOnTrigger`
-- `Defusable`
-- `DeleteOnTrigger`
-- `DeployableBarrier`
-- `DeviceList`
-- `Dice`
-- `DisarmMalus`
-- `DisassembleOnAltVerb`
-- `DiseaseSwab`
-- `DisposalUnit`
-- `DoAfter`
-- `Door`
-- `DoorBolt`
-- `DoorElectronics`
-- `Drain`
-- `DrainableSolution`
-- `Dumpable`
-- `DumpableSolution`
-- `Edible`
-- `Electrified`
-- `EmagLatheRecipes`
-- `EmbeddableProjectile`
-- `EmitSoundOnActivate`
-- `EmitSoundOnCollide`
-- `EmitSoundOnDrop`
-- `EmitSoundOnLand`
-- `EmitSoundOnPickup`
-- `EmitSoundOnTrigger`
-- `EmitSoundOnUIOpen`
-- `EmitSoundOnUse`
-- `Emitter`
-- `EmoteBlocker`
-- `Emoting`
-- `EnchantingTool`
-- `EncryptionKeyHolder`
-- `EntityHeater`
-- `EntityStorage`
-- `EntityStorageLayingDownOverride`
-- `EntityTableContainerFill`
-- `EntityTableSpawner`
-- `Execution`
-- `ExplosionResistance`
-- `Explosive`
-- `Extractable`
 - `Eye`
-- `EyeProtection`
-- `FTLDestination`
-- `FaxMachine`
-- `FaxableObject`
-- `Faxecute`
-- `FingerprintMask`
-- `FireProtection`
 - `Fixtures`
-- `Flammable`
-- `Flash`
-- `FlashImmunity`
-- `FlashOnTrigger`
-- `FlavorProfile`
-- `Flippable`
-- `FloorCleaner`
-- `FloorOccluder`
-- `FloorTile`
-- `Foldable`
-- `FoldableClothing`
-- `FoodSequenceElement`
-- `FoodSequenceStartPoint`
-- `FootstepModifier`
-- `FuelGenerator`
-- `GPS`
-- `GasCanister`
-- `GasPressurePump`
-- `GasTank`
-- `GasThermoMachine`
-- `GasTileOverlay`
-- `GasValve`
-- `Gateway`
-- `Geiger`
-- `GeneralStationRecordConsole`
 - `GenericVisualizer`
-- `GhostOnMove`
-- `GlassTable`
 - `Grammar`
-- `Grave`
-- `GravityGenerator`
-- `GridAtmosphere`
-- `GridFill`
-- `GridPathfinding`
 - `GridTree`
-- `Gun`
-- `GunExecutionBlacklist`
-- `GunRequiresWield`
-- `GunSpreadModifier`
-- `GunUpgradeBayonet`
-- `GunUpgradeFlashlight`
-- `Hailer`
-- `HandLabeler`
-- `Handcuff`
-- `HandheldLight`
-- `HealOnBuckle`
-- `HealOnBuckleHealing`
-- `Healing`
-- `HealthAnalyzer`
-- `HeldSpeedModifier`
-- `Hemostat`
-- `HideLayerClothing`
-- `HolographicAvatar`
-- `Holopad`
 - `Icon`
-- `IdCardConsole`
-- `IdentityBlocker`
-- `IgnitionSource`
-- `IncreaseDamageOnWield`
-- `IngestionBlocker`
-- `Injector`
 - `Input`
-- `InputMover`
-- `InsideEntityStorage`
-- `InstantAction`
-- `IntellicardableMind`
-- `InteractionPopup`
-- `InteractionVerbs`
-- `InternalTemperature`
-- `IntrinsicRadioReceiver`
-- `ItemBorgModule`
-- `ItemPlacer`
-- `ItemSlotRequiresPower`
-- `ItemSlotsLock`
-- `ItemToggle`
-- `ItemToggleHot`
-- `ItemToggleMeleeWeapon`
-- `ItemTogglePointLight`
-- `ItemTogglePrefix`
-- `ItemToggleSize`
-- `ItemUpgrade`
-- `Jetpack`
 - `Joint`
-- `KitchenSpike`
-- `Label`
-- `LandAtCursor`
-- `Lathe`
-- `LayerChangeOnWeld`
-- `LightBulb`
-- `LightReplacer`
-- `LightningTarget`
-- `LimitedCharges`
-- `LimitedItemGiver`
-- `LinkedEntity`
-- `LitOnPowered`
 - `LoadedMap`
-- `Lock`
-- `LockedAnchorable`
-- `LockedWiresPanel`
-- `MachineBoard`
-- `MagazineVisuals`
-- `MagicMirror`
-- `MagnetPickup`
 - `Map`
 - `MapGrid`
-- `Matchstick`
-- `Material`
-- `MaterialReclaimer`
-- `MaterialStorage`
-- `MeleeWeapon`
 - `MetaData`
-- `Metabolizer`
-- `MindContainer`
-- `MiningPoints`
-- `MiningPointsLathe`
-- `MiningScannerViewable`
-- `MiningVendor`
-- `MixableSolution`
-- `MobMover`
-- `Morgue`
 - `MovedGrids`
-- `MovementBodyPart`
-- `MovementSpeedModifier`
-- `MultiHandedItem`
-- `MultipartMachinePart`
-- `NameIdentifier`
-- `NavMap`
-- `NavMapBeacon`
-- `NavMapDoor`
-- `NetworkConfigurator`
-- `NewsWriter`
-- `NodeContainer`
 - `Occluder`
 - `OccluderTree`
-- `Openable`
-- `OperatingTable`
-- `OreBag`
-- `OreSiloClient`
-- `Organ`
-- `PAI`
-- `PacifismAllowedGun`
-- `Paintable`
-- `Paper`
-- `PaperLabelType`
-- `PaperRandomStory`
-- `Parallax`
-- `Pen`
 - `Physics`
 - `PhysicsMap`
-- `PilotedClothing`
-- `PipeRestrictOverlap`
-- `PlaceableSurface`
 - `PlacementReplacement`
 - `PointLight`
-- `PointsVendor`
-- `Portal`
-- `PowerCellDraw`
-- `PowerCellSlot`
-- `PowerMonitoringCableNetworks`
-- `PowerMonitoringConsole`
-- `PowerMonitoringDevice`
 - `PowerProvider`
-- `PoweredLight`
-- `Prayable`
-- `PreventableStepTrigger`
-- `PriceGun`
-- `ProRottingContainer`
-- `Projectile`
-- `ProtectedFromStepTriggers`
-- `PryUnpowered`
-- `Pullable`
-- `RCDDeconstructable`
-- `RadCollectorSignal`
-- `RadarConsole`
-- `RandomFillSolution`
-- `RandomSpawner`
-- `RandomSprite`
-- `ReactionMixer`
-- `ReagentGrinder`
-- `ReagentTank`
-- `RefillableSolution`
-- `Reflect`
-- `Repairable`
-- `RequireProjectileTarget`
-- `RequiresEyeProtection`
-- `ResearchServer`
-- `RestrictGunshotsByUserTag`
-- `Retractor`
-- `RevolverAmmoProvider`
-- `Rotatable`
-- `RotatingLight`
-- `Rummageable`
-- `SalvageExpeditionConsole`
-- `ScaleVisuals`
-- `Scalpel`
-- `ScoopableSolution`
-- `Sealable`
-- `Shakeable`
-- `Sharp`
-- `ShopVendor`
-- `Shovel`
-- `SignalOnTrigger`
-- `SignalSwitch`
-- `SiliconLawBound`
-- `SiliconLawUpdater`
-- `SingularityDistortion`
-- `SingularityGenerator`
-- `SliceableFood`
-- `Slippery`
-- `SmartFridge`
-- `Smokable`
-- `SmokingPipe`
-- `SmoothEdge`
-- `SolidFuelGeneratorAdapter`
-- `SolutionContainerManager`
-- `SolutionRegeneration`
-- `SolutionScanner`
-- `SolutionSpiker`
-- `SolutionTransfer`
-- `SoundOnGather`
-- `SpaceGarbage`
-- `SpawnOnTrigger`
-- `SpeakOnTrigger`
-- `SpeakOnUIClosed`
-- `Speech`
-- `SpeedModifierContacts`
-- `SpentAmmoVisuals`
-- `SpookySpeaker`
-- `SpraySafety`
 - `Sprite`
-- `SpriteFade`
-- `Stack`
-- `StaminaResistance`
-- `Stamp`
-- `StartingMindRole`
-- `StasisBed`
-- `StationAiCustomization`
-- `StationAiVision`
-- `StationAiWhitelist`
-- `StationMap`
-- `StatusEffectOnCollideGhost`
-- `StealTarget`
-- `StepTrigger`
-- `Storage`
-- `StorageFill`
-- `Store`
-- `Strap`
-- `Stunbaton`
-- `SupermatterImmune`
-- `SuppressArtifactContainer`
-- `SurgeryTool`
-- `SurveillanceCamera`
 - `SyncSprite`
-- `TTS`
-- `TabletopGame`
-- `Tag`
-- `TechnologyDatabase`
-- `Telephone`
-- `Tending`
-- `ThrowableBlocked`
-- `ThrowingAngle`
-- `Thruster`
-- `TileEmission`
-- `TileEntityEffect`
 - `TimedDespawn`
-- `TimedSpawner`
 - `Timer`
-- `ToggleCellDraw`
-- `ToggleableClothing`
-- `ToggleableGhostRole`
-- `Tool`
-- `ToolRefinable`
-- `ToolTileCompatible`
 - `Transform`
-- `TransformableContainer`
-- `TrayScanReveal`
-- `TrayScanner`
-- `TriggerOnProximity`
-- `TriggerOnStepTrigger`
-- `Tweezers`
-- `TwoWayLever`
-- `TypingIndicator`
-- `TypingIndicatorClothing`
-- `UseDelayBlockMelee`
-- `UseDelayOnMeleeHit`
-- `UseDelayOnTrigger`
-- `UseDelayTriggerCondition`
 - `UserInterface`
-- `Utensil`
-- `VendingMachine`
-- `VentCrawlerJunction`
-- `VentCrawlerTransit`
-- `VentCritterSpawnLocation`
 - `Visibility`
-- `Vocal`
-- `WaddleWhenWorn`
-- `WallMount`
-- `WarpPoint`
-- `Weldable`
-- `Welder`
-- `Wieldable`
 - `WiredNetworkConnection`
 - `WirelessNetworkConnection`
-- `WiresPanel`
-- `WiresPanelSecurity`
-- `ZombificationResistance`
 
 ## Missing resource prototype IDs
 
@@ -1988,8 +1320,7 @@
 - Component type names are cross-checked against C# `[RegisterComponent]` declarations. Any names not located by the static scan are listed above for manual review; the scan is not a substitute for engine prototype loading.
 - Arbitrary scalar strings are not classified as missing prototype references unless they match a known prototype ID. This avoids treating labels, localization keys, and ordinary text as missing prototypes.
 - Map serialization format 6 is retained from the source. The repository currently contains a format-6 emergency shuttle map, but the complete Gate map must still be validated by the engine's map loader in integration testing.
-- YAML parse errors: **1**.
-  - `Resources/Prototypes/_Wormix/Entities/Specific/martial_arts.yml`: [Errno 21] Is a directory: '/home/runner/work/12/12/Resources/Prototypes/_Wormix/Entities/Specific/martial_arts.yml'
+- YAML parse errors: **0**.
 
 ## Audit artifacts
 
