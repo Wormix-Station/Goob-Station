@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Audit the Gate map against the exact prototype/resource tree in this checkout.
 
+The component scan includes the pinned RobustToolbox submodule when checked out.
+
 Requires PyYAML. Writes a Markdown report and a machine-readable CSV.
 Unknown YAML tags are preserved as their underlying scalar/list/mapping value.
 """
