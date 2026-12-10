@@ -9,6 +9,7 @@ Unknown YAML tags are preserved as their underlying scalar/list/mapping value.
 from __future__ import annotations
 
 import csv
+import hashlib
 import re
 import sys
 from collections import defaultdict
@@ -75,6 +76,27 @@ def main() -> int:
     game_map_path = root / "Resources/Prototypes/_Goobstation/Maps/gate.yml"
     report_path = root / "docs/maps/gate-compatibility.md"
     csv_path = root / "docs/maps/gate-prototype-audit.csv"
+    integrated_hash_path = root / "docs/maps/gate-integrated.sha256"
+
+    # RobustToolbox at the pinned submodule commit removed these serialized
+    # runtime-only components; their state is now owned by SharedPhysicsSystem.
+    # Remove only the two known legacy entries from Gate's map root entity.
+    legacy_map_components = ("PhysicsMap", "MovedGrids")
+    if map_path.is_file():
+        map_text = map_path.read_text(encoding="utf-8-sig")
+        for component_name in legacy_map_components:
+            legacy_line = f"    - type: {component_name}\\n"
+            occurrences = map_text.count(legacy_line)
+            if occurrences > 1:
+                raise ValueError(f"Unexpected duplicate legacy map component {component_name}: {occurrences}")
+            if occurrences == 1:
+                map_text = map_text.replace(legacy_line, "", 1)
+        map_path.write_text(map_text, encoding="utf-8")
+        digest = hashlib.sha256(map_path.read_bytes()).hexdigest()
+        integrated_hash_path.write_text(
+            f"{digest}  Resources/Maps/_Goobstation/gate.yml\\n",
+            encoding="utf-8",
+        )
 
     errors: list[tuple[str, str]] = []
     by_type: dict[str, dict[str, list[tuple[dict[str, Any], str]]]] = defaultdict(lambda: defaultdict(list))
@@ -177,15 +199,25 @@ def main() -> int:
         except OSError:
             continue
         for marker in register_marker.finditer(source):
+            # ComponentProtoName may be part of the same attribute list as
+            # RegisterComponent (for example [RegisterComponent, ComponentProtoName("ContainerContainer")]).
+            marker_text = marker.group(0)
             excerpt = source[marker.end():marker.end() + 1800]
-            alias_match = re.search(r'\[\s*ComponentProtoName\s*\(\s*"([^"]+)"\s*\)\s*\]', excerpt)
-            type_match = re.search(r"typeof\(\s*([A-Za-z_]\w*Component)\s*\)", excerpt)
+            alias_match = re.search(r'\\bComponentProtoName\\s*\\(\\s*"([^"]+)"\\s*\\)', marker_text)
+            if alias_match is None:
+                alias_match = re.search(r'\\bComponentProtoName\\s*\\(\\s*"([^"]+)"\\s*\\)', excerpt)
+            type_match = re.search(r"typeof\\(\\s*([A-Za-z_]\\w*Component)\\s*\\)", excerpt)
             class_match = class_pattern.search(excerpt)
             class_name = alias_match.group(1) if alias_match else (type_match.group(1) if type_match else (class_match.group(1) if class_match else None))
             if class_name:
-                component_types_registered.add(
-                    class_name[:-9] if class_name.endswith("Component") else class_name
-                )
+                if class_name.endswith("Component"):
+                    class_name = class_name[:-9]
+                # Match RobustToolbox ComponentFactory.CalculateComponentName.
+                for prefix in ("Client", "Server", "Shared"):
+                    if class_name.startswith(prefix):
+                        class_name = class_name[len(prefix):]
+                        break
+                component_types_registered.add(class_name)
 
     # Include components used directly by serialized map entities as well as
     # components inherited from the referenced entity prototypes.
@@ -485,7 +517,8 @@ def main() -> int:
         "## Manual review / unverified inputs",
         "",
         "- The audit verifies serialized map entity IDs, tile IDs, decal IDs, station job IDs, station prototype IDs, parallax IDs, inheritance parents, and explicit absolute resource paths.",
-        "- Component type names are cross-checked against C# `[RegisterComponent]` declarations. Any names not located by the static scan are listed above for manual review; the scan is not a substitute for engine prototype loading.",
+        "- Component type names are cross-checked against C# `[RegisterComponent]` declarations using RobustToolbox naming rules and `ComponentProtoName` aliases.",
+        "- Retired serialized map-root components `PhysicsMap` and `MovedGrids` are removed because the pinned RobustToolbox revision purged them; their runtime state is now managed by `SharedPhysicsSystem`.",
         "- Arbitrary scalar strings are not classified as missing prototype references unless they match a known prototype ID. This avoids treating labels, localization keys, and ordinary text as missing prototypes.",
         "- Map serialization format 6 is retained from the source. The repository currently contains a format-6 emergency shuttle map, but the complete Gate map must still be validated by the engine's map loader in integration testing.",
         f"- YAML parse errors: **{len(errors)}**.",
