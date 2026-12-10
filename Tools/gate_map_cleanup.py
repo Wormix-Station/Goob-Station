@@ -33,5 +33,7 @@ for proto_id in missing_entities:
         raise SystemExit(f"Prototype group {proto_id} remains after cleanup.")
 
 map_path.write_text(cleaned, encoding="utf-8", newline="")
+removed_report = root / "docs/maps/gate-removed-prototypes.txt"
+removed_report.write_text("# Gate map groups removed because their exact entity prototypes are absent from the target build.\\n" + "".join(f"- {proto_id}\\n" for proto_id in sorted(missing_entities)), encoding="utf-8")
 print(f"Removed {len(removed)} unsupported entity prototype groups and {removed_instances} placed instances.")
 print(f"Remaining map groups: {len(re.findall(r'(?m)^- proto: ', cleaned))}.")
