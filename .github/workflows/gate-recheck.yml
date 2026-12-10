@@ -1,0 +1,67 @@
+name: Recheck Gate prototypes with pinned engine sources
+
+on:
+  push:
+    branches:
+      - feature/gate-map-port-cleanup
+    paths:
+      - 'Tools/gate_map_audit.py'
+      - '.github/workflows/gate-recheck.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out integration branch and pinned engine submodule
+        uses: actions/checkout@v4.2.2
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 1
+          submodules: recursive
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install audit dependency
+        run: python -m pip install --disable-pip-version-check pyyaml
+
+      - name: Audit map prototypes and component registrations
+        run: python Tools/gate_map_audit.py
+
+      - name: Require complete prototype and component verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import csv
+          from pathlib import Path
+          with Path("docs/maps/gate-prototype-audit.csv").open(encoding="utf-8", newline="") as stream:
+              rows = list(csv.DictReader(stream))
+          unresolved = [row for row in rows if row["status"] in {"missing", "ambiguous", "incompatible", "manual-review"}]
+          if unresolved:
+              for row in unresolved[:100]:
+                  print(row)
+              raise SystemExit(f"{len(unresolved)} unresolved prototype/component rows remain.")
+          report = Path("docs/maps/gate-compatibility.md").read_text(encoding="utf-8")
+          if "Prototype YAML files with parse errors: **0**" not in report:
+              raise SystemExit("Prototype YAML parse errors remain.")
+          print(f"Verified {sum(row['kind'] == 'entity' for row in rows)} entity IDs and all referenced component registrations.")
+          PY
+
+      - name: Commit refreshed audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -f .github/workflows/gate-recheck.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- Tools/gate_map_audit.py docs/maps/gate-compatibility.md docs/maps/gate-prototype-audit.csv docs/maps/gate-removed-prototypes.txt .github/workflows/gate-recheck.yml
+          git diff --cached --stat
+          git commit -m 'Verify Gate components against pinned RobustToolbox'
+          git push origin "${GITHUB_REF_NAME}"
