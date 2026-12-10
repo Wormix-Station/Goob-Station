@@ -90,7 +90,8 @@ def main() -> int:
         print(f"ERROR: cannot parse Gate map YAML: {exc}", file=sys.stderr)
         return 2
 
-    for path in sorted((root / "Resources/Prototypes").rglob("*.yml")):
+    prototype_files = sorted(path for path in (root / "Resources/Prototypes").rglob("*.yml") if path.is_file())
+    for path in prototype_files:
         try:
             for doc in load_yaml(path):
                 for proto in documents(doc):
@@ -166,7 +167,7 @@ def main() -> int:
     for directory in root.iterdir():
         if directory.is_dir() and directory.name.startswith("Content."):
             csharp_files.extend(directory.rglob("*.cs"))
-    register_marker = re.compile(r"\[\s*RegisterComponent(?:\s*\([^]]*\))?\s*\]")
+    register_marker = re.compile(r"\[[^\]]*\bRegisterComponent\b[^\]]*\]")
     class_pattern = re.compile(r"\b(?:class|struct|record)\s+([A-Za-z_]\w*)")
     for path in csharp_files:
         try:
@@ -425,7 +426,7 @@ def main() -> int:
         "",
         f"- Source: `Resources/Maps/_Goobstation/gate.yml` (imported from the supplied Gate map file)",
         f"- Map serialization format: `{map_format}`",
-        f"- Prototype resource files scanned: **{len(list((root / 'Resources/Prototypes').rglob('*.yml')))}**",
+        f"- Prototype resource files scanned: **{len(prototype_files)}**",
         f"- Prototype YAML files with parse errors: **{len(errors)}**",
         "",
         "## Summary",
