@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: gameMap
+  id: ParkStation
+  mapName: ParkStation
+  mapPath: /Maps/_Goobstation/parkstation.yml
+  minPlayers: 0
+  stations:
+    ParkStation:
+      stationProto: StandardNanotrasenStation
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: '{0} Arborum {1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationEmergencyShuttle
+          emergencyShuttlePath: /Maps/Shuttles/emergency_raven.yml
+        - type: StationJobs
+          availableJobs:
+            Passenger: [ -1, -1 ]
+            StationAi: [ 1, 1 ]
+            HeadOfPersonnel: [ 1, 1 ]
+            Bartender: [ 1, 1 ]
+            Botanist: [ 2, 3 ]
+            Chef: [ 1, 1 ]
+            Clown: [ 1, 1 ]
+            Borg: [ 3, 3 ]
+            Janitor: [ 2, 3 ]
+            Mime: [ 1, 1 ]
+            ChiefEngineer: [ 1, 1 ]
+            StationEngineer: [ 3, 6 ]
+            ChiefMedicalOfficer: [ 1, 1 ]
+            CargoTechnician: [ 1, 2 ]
+            MedicalDoctor: [ 3, 6 ]
+            ResearchDirector: [ 1, 1 ]
+            Scientist: [ 2, 5 ]
+            HeadOfSecurity: [ 1, 1 ]
+            SecurityOfficer: [ 2, 4 ]
+            Chaplain: [ 1, 1 ]
+            Warden: [ 1, 1 ]
+            SecurityCadet: [ 3, 5 ]
+            Lawyer: [ 1, 2 ]
+            Quartermaster: [ 3, 4 ]
+            SalvageSpecialist: [ 2, 4 ]
+            Musician: [ 1, 2 ]
+            AtmosphericTechnician: [ 1, 3 ]
+            ServiceWorker: [ 2, 3 ]
+            Reporter: [ 1, 1 ]
+            Psychologist: [ 1, 1 ]
