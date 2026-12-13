@@ -47440,14 +47440,6 @@ entities:
       rot: -1.4512993097305298 rad
       pos: -12.5670805,-26.606186
       parent: 2
-- proto: ClothingNeckCloakMiner
-  entities:
-  entities:
-  - uid: 6150
-    components:
-    - type: Transform
-      pos: 20.576748,-16.310688
-      parent: 2
 - proto: ClothingNeckHeadphones
   entities:
   entities:
