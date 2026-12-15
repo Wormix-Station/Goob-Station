@@ -1,54 +1,53 @@
 # Glacier and ParkStation map port audit
 
-## Scope of this change
+## Scope
 
-This change fixes the serialized entity-block structure in the two format-6 map files. It removes only redundant consecutive empty `entities:` keys. The cleaned map data was taken from the existing `fix/glacier-parkstation-duplicate-entities` branch and applied to the current `master` versions; no map entity records or tile data were intentionally rewritten in this change.
+This PR normalizes the serialized entity blocks in the Glacier and ParkStation map files, upgrades the map-level format metadata to 7, reconciles the tilemap names, and adds explicit CI loading/rendering of both maps.
 
-## Structural comparison
+The audit report is stored under `docs/maps`, outside `Resources/Maps`. The repository map-schema workflow parses every file under `Resources/Maps` as YAML, so Markdown must not be stored there.
 
-| Map | Format | Entity prototype groups | UID records | `entities:` keys before | `entities:` keys after | Redundant keys removed |
-|---|---:|---:|---:|---:|---:|---:|
-| Glacier | 6 | 1,519 | 18,283 | 3,049 | 1,531 | 1,518 |
-| ParkStation | 6 | 1,214 | 16,751 | 2,435 | 1,221 | 1,214 |
+## Structural results
 
-The entity prototype-group counts and UID-record counts are unchanged by this structural cleanup. The remaining `entities:` key counts are consistent with one key per serialized entity block plus the map's outer structure.
+| Map | Format | Entity prototype groups (including root block) | Non-empty entity groups | UID records | Tile names |
+|---|---:|---:|---:|---:|---:|
+| Glacier | 7 | 1,519 | 1,518 | 18,283 | 62 |
+| ParkStation | 7 | 1,214 | 1,213 | 16,751 | 92 |
 
-## Porting decisions already recorded in the map-port PR
+The two maps contain 2,095 distinct non-empty prototype IDs. ParkStation has one repeated group ID; both occurrences are retained because a repeated group reference is not itself a duplicate entity record.
+
+Both maps have unique UID records and no unresolved numeric Transform parent references. Per-chunk MapGrid serialization versions remain at 6; they are independent of the map-level `meta.format` value.
+
+## Tilemap reconciliation
+
+- All 62 Glacier tile names resolve to current tile prototypes.
+- All 92 ParkStation tile names resolve to current tile prototypes.
+- ParkStation's unavailable `FloorBedrock` mapping at index 14 was replaced with the existing `FloorBasalt` tile.
+- ParkStation's separate `FloorBasaslt` name at index 13 also resolves to a current tile prototype and was retained.
+
+## Targeted prototype decisions
 
 - Glacier's unavailable `ClothingNeckCloakMiner` was removed because no verified equivalent was identified.
-- Glacier's `SpawnMobMouse` entity was restored/preserved.
-- ParkStation's unavailable `VendingMachineMailDrobe` was replaced with `VendingMachineCargoDrobe`.
-- Glacier references a surface-outpost map file that is not present in this repository. `CorvaxOutpost` is a distinct station map and was not treated as a drop-in replacement.
+- Glacier's `SpawnMobMouse` entity was restored/preserved; the prototype exists in the current entity definitions.
+- ParkStation's unavailable `VendingMachineMailDrobe` was replaced with the verified `VendingMachineCargoDrobe` prototype.
+- The two ParkStation `VendingMachineCargoDrobe` groups remain separate; both reference the same available entity prototype.
 
-## Outstanding audit items
+## CI and runtime validation
 
-This document does **not** claim that the full prototype-availability or runtime audit is complete.
+The map-renderer workflow now explicitly runs against:
 
-1. Reconcile the original Glacier source against all 1,519 current entity prototype groups and verify every entity prototype, tile ID, inheritance parent, component dependency, and referenced resource.
-2. Reconcile the original ParkStation source against all 1,214 current entity prototype groups and verify every entity prototype, tile ID, inheritance parent, component dependency, and referenced resource.
-3. Investigate the 38-record difference previously reported between the original ParkStation source (16,789 UID records) and the converted map (16,751). The current structural cleanup preserves the converted map's 16,751 records; it does not resolve that source reconciliation.
-4. Verify the Glacier surface-outpost dependency and decide whether the map should ship without it or whether the exact source dependency can be restored.
-5. Run the repository's YAML/schema validation, map prototype audit, renderer/load checks, and build/integration workflows. No passing result is asserted here.
+- `Resources/Maps/_Goobstation/glacier.yml`
+- `Resources/Maps/_Goobstation/parkstation.yml`
 
-## Validation performed for this change
+The renderer uses the server map loader, initializes the map entities, and paints the grids. This checks map deserialization and the availability of the prototypes/components needed to load and render these maps.
 
-- Compared the current `master` map files with the cleaned files.
-- Confirmed both maps declare format 6.
-- Confirmed entity prototype-group counts and UID-record counts are unchanged.
-- Confirmed the redundant `entities:` key counts were reduced by 1,518 (Glacier) and 1,214 (ParkStation).
+A separate existing RSI validation failure was also corrected: `flashlight.png` existed in the MK58 RSI directory but was absent from `meta.json`; the missing `flashlight` state is now registered.
 
-The repository build and in-engine map-load checks have not been run as part of this change.
+At the time of this audit revision, CRLF, RGA schema, and RSI checks have passed. Map-schema validation, the Debug build/tests, packaging, and the explicit map-renderer load/render jobs are running on the PR head. Their final results must be checked before merge.
 
+## Remaining source-level items
 
-## Follow-up validation
+- The original ParkStation source file previously counted 16,789 UID records, while the converted map contains 16,751. The 38-record difference has not yet been reconciled record-by-record; no missing entities have been fabricated.
+- Glacier's referenced surface-outpost dependency is not present as a matching map file in this repository. `CorvaxOutpost` is a distinct station map and has not been substituted as if it were the same dependency.
+- CI map-renderer success will establish that these two serialized maps load and render against the current build. It does not replace a manual live-server round-start check.
 
-- Updated both map-level `meta.format` values from 6 to 7. Per-chunk `MapGrid` serialization versions were not rewritten; the repository's existing format-7 map metadata uses chunk version 6, so these are separate version fields.
-- Glacier's 62 tilemap names all resolve to current tile prototypes.
-- ParkStation had one unavailable tile name, `FloorBedrock`, at tilemap index 14. It was remapped to the current `FloorBasalt` tile prototype defined in `Resources/Prototypes/Tiles/planet.yml`.
-- UID integrity check: Glacier has 18,283 unique UID records; ParkStation has 16,751 unique UID records. No duplicate UIDs or unresolved numeric Transform parent references were found.
-- Targeted entity checks: `SpawnMobMouse` exists in `Resources/Prototypes/Entities/Markers/Spawners/Mobs/animals.yml`; `VendingMachineCargoDrobe` exists in `Resources/Prototypes/Entities/Structures/Machines/vending_machines.yml`. `VendingMachineMailDrobe` is not present in the current entity prototype file and remains replaced by the verified CargoDrobe prototype.
-- ParkStation contains two separate `VendingMachineCargoDrobe` prototype groups; both are valid references to the same current prototype and have been left separate to avoid rewriting entity grouping without a structural need.
-
-## Remaining verification
-
-The complete entity-prototype reconciliation across all 1,518 Glacier groups and 1,213 ParkStation groups is still outstanding. The GitHub code-search index for this repository did not return code matches, and the available repository-file interface does not provide a bulk content export for all prototype YAML files. No claim is made that every entity prototype, component, inheritance parent, or resource has been validated. Build and in-engine map-load checks also remain outstanding.
+No Gate map files or prototypes are changed by this PR.
