@@ -66812,7 +66812,6 @@ entities:
     - pos: 42.5,-18.5
       parent: 1
       type: Transform
-  entities:
   - uid: 14642
     components:
     - pos: 42.5,-18.5
@@ -91891,7 +91890,6 @@ entities:
     - pos: -14.5,-7.5
       parent: 1
       type: Transform
-  entities:
   - uid: 14560
     components:
     - pos: -8.5,-23.5
@@ -94189,7 +94187,6 @@ entities:
     - pos: 42.5,-16.5
       parent: 1
       type: Transform
-  entities:
   - uid: 4194
     components:
     - pos: 39.5,-18.5
@@ -106265,7 +106262,6 @@ entities:
     - pos: 40.5,-35.5
       parent: 1
       type: Transform
-  entities:
   - uid: 14535
     components:
     - pos: 48.5,-27.5
@@ -106746,7 +106742,6 @@ entities:
     - pos: -21.5,35.5
       parent: 1
       type: Transform
-  entities:
   - uid: 14545
     components:
     - pos: -19.5,36.5
@@ -106798,7 +106793,6 @@ entities:
     - pos: 37.5,20.5
       parent: 1
       type: Transform
-  entities:
   - uid: 14547
     components:
     - pos: -5.5,-36.5
