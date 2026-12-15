@@ -17,6 +17,9 @@
                           SeparationOverride="4"
                           Margin="4" />
         </ScrollContainer>
+        <Label Name="BalanceLabel"
+               HorizontalAlignment="Center"
+               Margin="4 2 4 0" />
         <Button Name="ClearButton"
                 Text="{Loc 'ooc-color-window-clear'}"
                 Margin="4 2"

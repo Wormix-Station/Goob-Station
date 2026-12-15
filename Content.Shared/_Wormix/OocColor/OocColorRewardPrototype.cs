@@ -35,4 +35,17 @@ public sealed partial class OocColorRewardPrototype : IPrototype
     /// </summary>
     [DataField]
     public List<OocColorCondition> Conditions = [];
+
+    /// <summary>
+    /// Edis cost to rent this color. 0 or unset means it cannot be rented
+    /// (unlock conditions only).
+    /// </summary>
+    [DataField]
+    public int Price;
+
+    /// <summary>
+    /// Lease length counted in in-round game time. Required when Price is set.
+    /// </summary>
+    [DataField]
+    public TimeSpan? RentDuration;
 }

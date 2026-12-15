@@ -12,6 +12,7 @@ using Robust.Client.UserInterface.CustomControls;
 using Robust.Client.UserInterface.XAML;
 using System.Numerics;
 using Robust.Shared.Utility;
+using System.Linq;
 
 namespace Content.Client._Wormix.Lobby.UI;
 
@@ -19,6 +20,8 @@ namespace Content.Client._Wormix.Lobby.UI;
 public sealed partial class OocColorWindow : DefaultWindow
 {
     private readonly OocColorClientSystem _system;
+    private OocColorRentConfirmWindow? _rentConfirm;
+    private string? _pendingRentRewardId;
 
     public OocColorWindow(OocColorClientSystem system)
     {
@@ -37,12 +40,25 @@ public sealed partial class OocColorWindow : DefaultWindow
         Rebuild();
     }
 
+    private void OnRentConfirmClosed()
+    {
+        if (!_rentConfirm!.Confirmed || _pendingRentRewardId == null)
+            return;
+
+        _system.Rent(_pendingRentRewardId);
+        _pendingRentRewardId = null;
+    }
+
     private void Rebuild()
     {
         RewardsBox.DisposeAllChildren();
 
         if (_system.Rewards == null)
             return;
+
+        BalanceLabel.Text = _system.Balance is { } balance
+            ? Loc.GetString("ooc-color-window-balance", ("balance", balance))
+            : string.Empty;
 
         foreach (var reward in _system.Rewards)
         {
@@ -53,28 +69,44 @@ public sealed partial class OocColorWindow : DefaultWindow
 
     private Button? MakeRewardButton(OocColorRewardInfo reward)
     {
+        var rentable = reward.Price > 0;
         var selected = _system.SelectedColor != null &&
                        string.Equals(_system.SelectedColor, reward.Color, StringComparison.OrdinalIgnoreCase);
+        var rented = string.Equals(_system.RentedRewardId, reward.Id, StringComparison.Ordinal);
 
         // Скрытые цвета видны только через чекбокс «Показать всех», как в окне выбора призрака.
-        if (!reward.Unlocked && !selected && !ShowAllCheckBox.Pressed)
+        if (!rentable && !reward.Unlocked && !selected && !ShowAllCheckBox.Pressed)
             return null;
 
         var button = new Button
         {
             ToggleMode = true,
             HorizontalExpand = true,
-            Disabled = !reward.Unlocked,
+            // Активный lease — повторный выбор бесплатен, блокировать по балансу нельзя.
+            Disabled = rentable ? !rented && _system.Balance < reward.Price : !reward.Unlocked,
             Pressed = selected,
         };
 
         // Tooltip listing every unlock condition with its current status.
         var msg = new FormattedMessage();
         msg.AddMarkup(Loc.GetString(reward.Name) + "\n");
-        foreach (var condition in reward.Conditions)
+        if (rentable)
         {
-            var mark = condition.Met ? "[color=#40ff40]✓[/color]" : "[color=#ff4040]✗[/color]";
-            msg.PushMarkup($"{mark} {FormattedMessage.EscapeText(condition.Text)}\n");
+            if (rented && _system.RentRemainingMinutes is { } left)
+                msg.AddMarkup(Loc.GetString("ooc-color-window-rent-rented", ("minutes", (int) left)) + "\n");
+            else
+                msg.AddMarkup(Loc.GetString("ooc-color-window-rent-price",
+                    ("price", reward.Price),
+                    ("hours", reward.RentMinutes is { } m ? (int) Math.Round(m / 60.0) : 0)) + "\n");
+            msg.AddMarkup(Loc.GetString("ooc-color-window-rent-hint") + "\n");
+        }
+        else
+        {
+            foreach (var condition in reward.Conditions)
+            {
+                var mark = condition.Met ? "[color=#40ff40]✓[/color]" : "[color=#ff4040]✗[/color]";
+                msg.PushMarkup($"{mark} {FormattedMessage.EscapeText(condition.Text)}\n");
+            }
         }
         button.TooltipSupplier = _ =>
         {
@@ -83,32 +115,71 @@ public sealed partial class OocColorWindow : DefaultWindow
             return tooltip;
         };
 
-        button.AddChild(new BoxContainer
+        var box = new BoxContainer
         {
             Orientation = BoxContainer.LayoutOrientation.Horizontal,
             SeparationOverride = 8,
-            Children =
-            {
-                new PanelContainer
-                {
-                    MinSize = new Vector2(24, 24),
-                    VerticalAlignment = VAlignment.Center,
-                    PanelOverride = new StyleBoxFlat(Color.FromHex(reward.Color)),
-                },
-                new Label
-                {
-                    Text = Loc.GetString(reward.Name),
-                    VerticalAlignment = VAlignment.Center,
-                    HorizontalExpand = true,
-                    ClipText = true,
-                },
-            },
+        };
+        box.AddChild(new PanelContainer
+        {
+            MinSize = new Vector2(24, 24),
+            VerticalAlignment = VAlignment.Center,
+            PanelOverride = new StyleBoxFlat(Color.FromHex(reward.Color)),
         });
+        box.AddChild(new Label
+        {
+            Text = Loc.GetString(reward.Name) +
+                   (rentable ? " — " + Loc.GetString("ooc-color-window-rent-label", ("price", reward.Price)) : string.Empty),
+            VerticalAlignment = VAlignment.Center,
+            HorizontalExpand = true,
+            ClipText = true,
+        });
+        // Галочка на цвете с активной арендой.
+        if (rented)
+            box.AddChild(new Label
+            {
+                Text = "✓",
+                VerticalAlignment = VAlignment.Center,
+                FontColorOverride = Color.FromHex("#40ff40"),
+            });
+
+        button.AddChild(box);
 
         button.OnPressed += _ =>
         {
-            _system.Select(reward.Id);
-            _system.SelectedColor = reward.Color;
+            if (rentable)
+            {
+                // Сервер подтверждает аренду ответом — оптимистично цвет не ставим.
+                if (rented)
+                    _system.Select(reward.Id); // lease ещё активен — возврат к цвету бесплатный
+                else if (!selected)
+                {
+                    if (_system.RentedRewardId != null)
+                    {
+                        // Активная аренда на другой цвет — подтверждаем, иначе старая сгорит.
+                        var current = _system.Rewards?.FirstOrDefault(r => r.Id == _system.RentedRewardId);
+                        _pendingRentRewardId = reward.Id;
+                        _rentConfirm ??= new OocColorRentConfirmWindow();
+                        _rentConfirm.OnClose -= OnRentConfirmClosed;
+                        _rentConfirm.OnClose += OnRentConfirmClosed;
+                        _rentConfirm.SetMessage(
+                            current != null ? Loc.GetString(current.Name) : _system.RentedRewardId,
+                            _system.RentRemainingMinutes ?? 0,
+                            Loc.GetString(reward.Name),
+                            reward.Price);
+                        _rentConfirm.OpenCentered();
+                    }
+                    else
+                    {
+                        _system.Rent(reward.Id);
+                    }
+                }
+            }
+            else
+            {
+                _system.Select(reward.Id);
+                _system.SelectedColor = reward.Color;
+            }
             Rebuild();
         };
 

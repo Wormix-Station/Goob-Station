@@ -1057,6 +1057,14 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("text")
                         .HasColumnName("ooc_color");
 
+                    b.Property<string>("OocColorRentId")
+                        .HasColumnType("text")
+                        .HasColumnName("ooc_color_rent_id");
+
+                    b.Property<double?>("OocColorRentRemaining")
+                        .HasColumnType("double precision")
+                        .HasColumnName("ooc_color_rent_remaining");
+
                     b.Property<int>("SelectedCharacterSlot")
                         .HasColumnType("integer")
                         .HasColumnName("selected_character_slot");

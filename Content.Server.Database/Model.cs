@@ -398,6 +398,8 @@ namespace Content.Server.Database
         public int SelectedCharacterSlot { get; set; }
         public string AdminOOCColor { get; set; } = null!;
         public string? OocColor { get; set; }
+        public string? OocColorRentId { get; set; } // Wormix: rented OOC color reward id, null = no active rent
+        public double? OocColorRentRemaining { get; set; } // Wormix: remaining rent time in seconds of in-round play
         public List<string> ConstructionFavorites { get; set; } = new();
         public List<Profile> Profiles { get; } = new();
     }

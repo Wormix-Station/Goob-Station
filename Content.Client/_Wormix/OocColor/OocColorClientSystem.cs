@@ -14,8 +14,11 @@ public sealed class OocColorClientSystem : EntitySystem
 {
     public List<OocColorRewardInfo>? Rewards;
     public string? SelectedColor;
+    public int? Balance;
+    public string? RentedRewardId;
+    public double? RentRemainingMinutes;
 
-    private int _selectSeq;
+    private int _seq;
 
     /// <summary>Raised whenever a fresh reward list arrives from the server.</summary>
     public event Action? Updated;
@@ -32,18 +35,26 @@ public sealed class OocColorClientSystem : EntitySystem
 
     public void Select(string rewardId)
     {
-        RaiseNetworkEvent(new OocColorSelectEvent { RewardId = rewardId, Sequence = ++_selectSeq });
+        RaiseNetworkEvent(new OocColorSelectEvent { RewardId = rewardId, Sequence = ++_seq });
+    }
+
+    public void Rent(string rewardId)
+    {
+        RaiseNetworkEvent(new OocColorRentEvent { RewardId = rewardId, Sequence = ++_seq });
     }
 
     private void OnResponse(OocColorsResponseEvent msg, EntitySessionEventArgs args)
     {
         // A reply to an older click is stale — the user already selected something else
         // and the optimistic UI shows it; applying this would flash the old color back.
-        if (msg.Sequence != 0 && msg.Sequence < _selectSeq)
+        if (msg.Sequence != 0 && msg.Sequence < _seq)
             return;
 
         Rewards = msg.Rewards;
         SelectedColor = msg.SelectedColor;
+        Balance = msg.Balance;
+        RentedRewardId = msg.RentedRewardId;
+        RentRemainingMinutes = msg.RentRemainingMinutes;
         Updated?.Invoke();
     }
 }

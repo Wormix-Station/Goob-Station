@@ -996,6 +996,14 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("TEXT")
                         .HasColumnName("ooc_color");
 
+                    b.Property<string>("OocColorRentId")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("ooc_color_rent_id");
+
+                    b.Property<double?>("OocColorRentRemaining")
+                        .HasColumnType("REAL")
+                        .HasColumnName("ooc_color_rent_remaining");
+
                     b.Property<int>("SelectedCharacterSlot")
                         .HasColumnType("INTEGER")
                         .HasColumnName("selected_character_slot");
