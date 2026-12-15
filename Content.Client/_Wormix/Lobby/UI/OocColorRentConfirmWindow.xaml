@@ -1,0 +1,23 @@
+<ui:OocColorRentConfirmWindow
+    xmlns="https://spacestation14.io"
+    xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+    xmlns:ui="clr-namespace:Content.Client._Wormix.Lobby.UI"
+    SetSize="440 220"
+    MinSize="400 180"
+    Title="{Loc 'ooc-color-rent-confirm-title'}">
+
+    <PanelContainer>
+        <PanelContainer.PanelOverride>
+            <gfx:StyleBoxFlat BackgroundColor="#2b0f0f" BorderColor="#a33b3b" BorderThickness="1" />
+        </PanelContainer.PanelOverride>
+        <BoxContainer Orientation="Vertical" SeparationOverride="10" Margin="6">
+            <RichTextLabel Name="TextLabel" VerticalExpand="True" HorizontalExpand="True" />
+            <BoxContainer Orientation="Horizontal" HorizontalAlignment="Right" SeparationOverride="8">
+                <Button Name="ConfirmButton" StyleClasses="negative"
+                        Text="{Loc 'ooc-color-rent-confirm-accept'}" />
+                <Button Name="CancelButton" Text="{Loc 'ooc-color-rent-confirm-cancel'}" />
+            </BoxContainer>
+        </BoxContainer>
+    </PanelContainer>
+
+</ui:OocColorRentConfirmWindow>

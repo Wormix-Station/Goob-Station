@@ -41,4 +41,36 @@ public abstract partial class ServerDbBase
 
         await db.DbContext.SaveChangesAsync();
     }
+
+    /// <summary>
+    /// Wormix: returns the player's active OOC color rent, or null when none is stored.
+    /// </summary>
+    public async Task<(string RewardId, double RemainingSeconds)?> GetOocColorRentAsync(
+        NetUserId userId, CancellationToken cancel = default)
+    {
+        await using var db = await GetDb(cancel);
+
+        var prefs = await db.DbContext.Preference
+            .SingleOrDefaultAsync(p => p.UserId == userId.UserId, cancel);
+
+        if (prefs?.OocColorRentId == null || prefs.OocColorRentRemaining is not { } remaining)
+            return null;
+
+        return (prefs.OocColorRentId, remaining);
+    }
+
+    /// <summary>
+    /// Wormix: stores or clears (null rewardId) the player's OOC color rent.
+    /// </summary>
+    public async Task SaveOocColorRentAsync(NetUserId userId, string? rewardId, double? remainingSeconds)
+    {
+        await using var db = await GetDb();
+
+        var prefs = await db.DbContext.Preference.SingleOrDefaultAsync(p => p.UserId == userId.UserId);
+        if (prefs == null) return; // guests have no row
+
+        prefs.OocColorRentId = rewardId;
+        prefs.OocColorRentRemaining = remainingSeconds;
+        await db.DbContext.SaveChangesAsync();
+    }
 }

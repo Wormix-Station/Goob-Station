@@ -86,6 +86,15 @@ public sealed class EdisSystem : EntitySystem
         return _balances.GetValueOrDefault(userId, 0);
     }
 
+    /// <summary>
+    /// False while the balance is still being loaded from the DB (cache miss);
+    /// protects external callers from computing off a fake zero.
+    /// </summary>
+    public bool TryGetBalance(NetUserId userId, out int balance)
+    {
+        return _balances.TryGetValue(userId, out balance);
+    }
+
     public bool TryClaimSalary(EntityUid player, int salary, int bonusPercent, out int paid, out bool alreadyClaimed)
     {
         paid = 0;
@@ -117,6 +126,50 @@ public sealed class EdisSystem : EntitySystem
 
         AddComp<EdisSalaryClaimedComponent>(mindId);
         return true;
+    }
+
+    /// <summary>
+    /// Atomically spends Edis from the player's balance. Returns false when the
+    /// balance is insufficient; then nothing is deducted.
+    /// </summary>
+    public bool TrySpend(NetUserId userId, int amount)
+    {
+        if (amount <= 0)
+            return false;
+
+        var balance = GetBalance(userId);
+        if (balance < amount)
+            return false;
+
+        balance -= amount;
+        _balances[userId] = balance;
+        _ = SetDbBalanceLogged(userId, balance);
+        UpdateWallet(userId, balance);
+        NotifyBalanceChanged(userId, balance);
+        return true;
+    }
+
+    /// <summary>
+    /// Sets the player's Edis balance to an exact value and persists it (host commands).
+    /// </summary>
+    public void SetBalance(NetUserId userId, int balance)
+    {
+        _balances[userId] = balance;
+        _ = SetDbBalanceLogged(userId, balance);
+        UpdateWallet(userId, balance);
+        NotifyBalanceChanged(userId, balance);
+    }
+
+    private void UpdateWallet(NetUserId userId, int balance)
+    {
+        // Mirror TryClaimSalary: a stale wallet would be replayed to the client on PVS re-entry.
+        if (_player.TryGetSessionById(userId, out var session) &&
+            session.AttachedEntity is { } mob &&
+            EntityManager.TryGetComponent(mob, out EdisWalletComponent? wallet))
+        {
+            wallet.Balance = balance;
+            Dirty(mob, wallet);
+        }
     }
 
     private async Task SetDbBalanceLogged(NetUserId userId, int balance)

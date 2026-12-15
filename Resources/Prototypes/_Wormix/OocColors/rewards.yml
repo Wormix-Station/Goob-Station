@@ -98,3 +98,52 @@
     - sablerti
     - Halo_Shifter
     - Sirkiin
+
+- type: oocColorReward
+  id: OocColorRentCrimson
+  name: ooc-color-reward-rent-crimson
+  color: "#dc143c"
+  price: 250
+  rentDuration: "24h"
+
+- type: oocColorReward
+  id: OocColorRentGold
+  name: ooc-color-reward-rent-gold
+  color: "#ffd700"
+  price: 500
+  rentDuration: "48h"
+
+- type: oocColorReward
+  id: OocColorRentAzure
+  name: ooc-color-reward-rent-azure
+  color: "#0080ff"
+  price: 30
+  rentDuration: "6h"
+
+- type: oocColorReward
+  id: OocColorRentRose
+  name: ooc-color-reward-rent-rose
+  color: "#ff5c8a"
+  price: 60
+  rentDuration: "9h"
+
+- type: oocColorReward
+  id: OocColorRentTeal
+  name: ooc-color-reward-rent-teal
+  color: "#00ced1"
+  price: 60
+  rentDuration: "9h"
+
+- type: oocColorReward
+  id: OocColorRentTangerine
+  name: ooc-color-reward-rent-tangerine
+  color: "#ff8c00"
+  price: 50
+  rentDuration: "6h"
+
+- type: oocColorReward
+  id: OocColorRentAmethyst
+  name: ooc-color-reward-rent-amethyst
+  color: "#9966cc"
+  price: 90
+  rentDuration: "12h"
