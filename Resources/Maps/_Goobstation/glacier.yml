@@ -101640,7 +101640,6 @@ entities:
     - type: Transform
       pos: 35.5,41.5
       parent: 2
-  entities:
   - uid: 13814
     components:
     - type: Transform
@@ -101862,13 +101861,11 @@ entities:
     - type: Transform
       pos: 44.5,-23.5
       parent: 2
-  entities:
   - uid: 16486
     components:
     - type: Transform
       pos: 13.5,1.5
       parent: 2
-  entities:
   - uid: 17983
     components:
     - type: Transform
@@ -101958,7 +101955,6 @@ entities:
     - type: Transform
       pos: 48.5,5.5
       parent: 2
-  entities:
   - uid: 13802
     components:
     - type: Transform
@@ -101974,7 +101970,6 @@ entities:
     - type: Transform
       pos: 37.5,11.5
       parent: 2
-  entities:
   - uid: 13932
     components:
     - type: Transform
@@ -102075,7 +102070,6 @@ entities:
     - type: Transform
       pos: 32.5,41.5
       parent: 2
-  entities:
   - uid: 16566
     components:
     - type: Transform
@@ -102091,7 +102085,6 @@ entities:
     - type: Transform
       pos: -60.5,17.5
       parent: 2
-  entities:
   - uid: 16698
     components:
     - type: Transform
@@ -102112,7 +102105,6 @@ entities:
     - type: Transform
       pos: -69.5,10.5
       parent: 2
-  entities:
   - uid: 16702
     components:
     - type: Transform
@@ -102154,7 +102146,6 @@ entities:
     - type: Transform
       pos: -24.5,42.5
       parent: 2
-  entities:
   - uid: 13892
     components:
     - type: Transform
