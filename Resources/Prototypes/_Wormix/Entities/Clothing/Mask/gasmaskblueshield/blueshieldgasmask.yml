@@ -22,5 +22,5 @@
       coefficients:
         Blunt: 0.9
         Slash: 0.9
-        Piercing: 0.8
-        Heat: 0.7
+        Piercing: 0.9
+        Heat: 0.9

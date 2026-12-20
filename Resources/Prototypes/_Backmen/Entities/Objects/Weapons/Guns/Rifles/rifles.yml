@@ -2,8 +2,7 @@
   name: UTAP Mark 1
   parent: BaseWeaponRifle
   id: WeaponRifleUTAPM1
-  suffix: Автомат
-  description: Штурмовая винтовка 30-го калибра с повышенной пробивной способностью, состоит на вооружении офицеров "Синего Щита".
+  description: Штурмовая винтовка 20-го калибра с повышенной пробивной способностью, состоит на вооружении офицеров "Синего Щита".
   components:
   - type: Contraband
     severity: Restricted
@@ -26,15 +25,15 @@
     sprite: _Backmen/Objects/Weapons/Gunsx64/Rifles/utap-mark1/tiny.rsi
   - type: GunWieldBonus
     minAngle: -5
-    maxAngle: -10
-    angleIncrease: -1
+    maxAngle: -11
+    angleIncrease: -1.2
   - type: Gun
     fireRate: 5.5
-    angleDecay: 50
-    angleIncrease: 1.5
-    cameraRecoilScalar: 0.5
-    minAngle: 5
-    maxAngle: 12
+    angleDecay: 40
+    angleIncrease: 2.2
+    cameraRecoilScalar: 0.75
+    minAngle: 8
+    maxAngle: 18
     soundGunshot:
       path: /Audio/_Backmen/Guns64/Snipers/garand.ogg
       priority: 2
@@ -44,22 +43,24 @@
     boltClosed: true
     autoCycle: true
     canRack: true
-    gun_magazine:
-      name: Magazine
-      startingItem: MagazineLightRifle
-      insertSound: /Audio/_Backmen/Guns64/Rifles/m4ra_reload.ogg
-      ejectSound: /Audio/_Backmen/Guns64/Rifles/m4ra_unload.ogg
-      priority: 2
-      whitelist:
-        tags:
-          - MagazineLightRifle
-    gun_chamber:
-      name: Chamber
-      startingItem: CartridgeLightRifle
-      priority: 1
-      whitelist:
-        tags:
-          - CartridgeLightRifle
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazineRifle
+        insertSound: /Audio/_Backmen/Guns64/Rifles/m4ra_reload.ogg
+        ejectSound: /Audio/_Backmen/Guns64/Rifles/m4ra_unload.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - MagazineRifle
+      gun_chamber:
+        name: Chamber
+        startingItem: CartridgeRifle
+        priority: 1
+        whitelist:
+          tags:
+            - CartridgeRifle
   - type: MagazineVisuals
     magState: mag
     steps: 1
