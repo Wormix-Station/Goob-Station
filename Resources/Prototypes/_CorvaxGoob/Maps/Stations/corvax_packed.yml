@@ -48,7 +48,7 @@
             WardenHelper: [ 1, 1 ]
             SecurityOfficer: [ 3, 3 ]
             SecurityCadet: [ 2, 2 ]
-            Detective: [ 1, 1 ]
+            Detective: [ 2, 2 ] # Wormix-Edit
             Brigmedic: [ 1, 1 ]
             # court
             Lawyer: [ 1, 1 ]
