@@ -7,7 +7,7 @@
     - CorvaxBox
     - CorvaxChloris
     - CorvaxDelta
-    - CorvaxGlacier
+    #- CorvaxGlacier
     - CorvaxPilgrim
 
     # Midpop 25–55
@@ -31,3 +31,4 @@
     # Wormix maps
     - WormixOrbital
     - WormixSilly
+    - WormixGlacier
