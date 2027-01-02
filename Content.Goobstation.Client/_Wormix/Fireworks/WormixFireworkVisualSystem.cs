@@ -6,8 +6,7 @@ using Robust.Client.Graphics;
 namespace Content.Goobstation.Client._Wormix.Fireworks;
 
 /// <summary>
-/// Receives authoritative launches and drives the dedicated firework sky overlay.
-/// The overlay is screen-space, so station entities are not part of its scene.
+/// Receives authoritative launches and drives the shared sky scene.
 /// </summary>
 public sealed partial class WormixFireworkVisualSystem : EntitySystem
 {
@@ -33,6 +32,6 @@ public sealed partial class WormixFireworkVisualSystem : EntitySystem
 
     private void OnFireworkLaunched(WormixFireworkLaunchedEvent ev)
     {
-        _skyOverlay.Launch(ev.Style);
+        _skyOverlay.Launch(ev.Style, ev.FuseDuration, ev.Seed);
     }
 }
