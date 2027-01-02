@@ -6,6 +6,8 @@
   sprite:
     sprite: _Wormix/Effects/Fireworks/firework_particles.rsi
     state: streak
+  shader: unshaded
+  renderLayer: 30
   colorOverLifetime:
   - time: 0.0
     color: "#FFF4C8FF"
@@ -32,6 +34,8 @@
   sprite:
     sprite: _Wormix/Effects/Fireworks/firework_large.rsi
     state: burst
+  shader: unshaded
+  renderLayer: 30
   colorOverLifetime:
   - time: 0.0
     color: "#FFFFFFFF"
@@ -77,6 +81,8 @@
   sprite:
     sprite: _Wormix/Effects/Fireworks/firework_particles.rsi
     state: streak
+  shader: unshaded
+  renderLayer: 30
   colorOverLifetime:
   - time: 0.0
     color: "#E7FFFFFF"
@@ -103,6 +109,8 @@
   sprite:
     sprite: _Wormix/Effects/Fireworks/firework_particles.rsi
     state: star
+  shader: unshaded
+  renderLayer: 30
   colorOverLifetime:
   - time: 0.0
     color: "#FFFFFFFF"
@@ -148,6 +156,8 @@
   sprite:
     sprite: _Wormix/Effects/Fireworks/firework_particles.rsi
     state: streak
+  shader: unshaded
+  renderLayer: 30
   colorOverLifetime:
   - time: 0.0
     color: "#FFF8D6FF"
@@ -174,6 +184,8 @@
   sprite:
     sprite: _Wormix/Effects/Fireworks/firework_particles.rsi
     state: streak
+  shader: unshaded
+  renderLayer: 30
   colorOverLifetime:
   - time: 0.0
     color: "#FFFFE0FF"
