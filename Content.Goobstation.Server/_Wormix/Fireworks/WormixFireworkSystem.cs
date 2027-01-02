@@ -18,7 +18,6 @@ namespace Content.Goobstation.Server._Wormix.Fireworks;
 public sealed partial class WormixFireworkSystem : EntitySystem
 {
     [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private IGameTiming _timing = default!;
 
@@ -68,8 +67,7 @@ public sealed partial class WormixFireworkSystem : EntitySystem
     private void OnUseInHand(EntityUid uid, WormixFireworkComponent component, UseInHandEvent args)
     {
         var mapCoordinates = _transform.GetMapCoordinates(uid);
-        var mapEntity = _map.GetMapEntityId(mapCoordinates.MapId);
-        var audioCoordinates = new EntityCoordinates(mapEntity, mapCoordinates.Position);
+        var audioCoordinates = _transform.ToCoordinates(mapCoordinates);
 
         args.Handled = true;
 
