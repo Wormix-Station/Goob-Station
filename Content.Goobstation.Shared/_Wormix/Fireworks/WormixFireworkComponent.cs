@@ -22,6 +22,9 @@ public enum WormixFireworkStyle : byte
     Palm,
     KingOfFire,
     DevilGoat,
+    PrismaticCascade,
+    DragonSpiral,
+    AuroraFan,
 }
 
 /// <summary>
