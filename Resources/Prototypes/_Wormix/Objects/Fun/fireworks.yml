@@ -13,6 +13,7 @@
     size: Normal
   - type: WormixFirework
     style: RedPeony
+    fuseDuration: 10
 
 - type: entity
   parent: BaseItem
@@ -27,6 +28,7 @@
     size: Normal
   - type: WormixFirework
     style: BlueChrysanthemum
+    fuseDuration: 10
 
 - type: entity
   parent: BaseItem
@@ -41,3 +43,79 @@
     size: Normal
   - type: WormixFirework
     style: GoldenWillow
+    fuseDuration: 10
+
+- type: entity
+  parent: BaseItem
+  id: WormixFireworkRainbow
+  name: rainbow peony firework
+  description: Three bright rainbow waves bloom one after another in the sky.
+  components:
+  - type: Sprite
+    sprite: _Wormix/Objects/fireworks.rsi
+    state: red
+  - type: Item
+    size: Normal
+  - type: WormixFirework
+    style: RainbowPeony
+    fuseDuration: 10
+
+- type: entity
+  parent: BaseItem
+  id: WormixFireworkCrackling
+  name: crackling crown firework
+  description: A sequence of three bright bursts with sparkling crackles.
+  components:
+  - type: Sprite
+    sprite: _Wormix/Objects/fireworks.rsi
+    state: green
+  - type: Item
+    size: Normal
+  - type: WormixFirework
+    style: CracklingCrown
+    fuseDuration: 10
+
+- type: entity
+  parent: BaseItem
+  id: WormixFireworkKaleidoscope
+  name: kaleidoscope firework
+  description: A shifting, many-coloured geometric bloom with a glowing inner ring.
+  components:
+  - type: Sprite
+    sprite: _Wormix/Objects/fireworks.rsi
+    state: blue
+  - type: Item
+    size: Normal
+  - type: WormixFirework
+    style: Kaleidoscope
+    fuseDuration: 10
+
+- type: entity
+  parent: BaseItem
+  id: WormixFireworkSilverRain
+  name: silver rain firework
+  description: Two waves of pale silver sparks drift outward and fall like a long glittering shower.
+  components:
+  - type: Sprite
+    sprite: _Wormix/Objects/fireworks.rsi
+    state: green
+  - type: Item
+    size: Normal
+  - type: WormixFirework
+    style: SilverRain
+    fuseDuration: 10
+
+- type: entity
+  parent: BaseItem
+  id: WormixFireworkCometFan
+  name: comet fan firework
+  description: A fan of colourful comets sweeps upward with long glowing tails.
+  components:
+  - type: Sprite
+    sprite: _Wormix/Objects/fireworks.rsi
+    state: blue
+  - type: Item
+    size: Normal
+  - type: WormixFirework
+    style: CometFan
+    fuseDuration: 10
