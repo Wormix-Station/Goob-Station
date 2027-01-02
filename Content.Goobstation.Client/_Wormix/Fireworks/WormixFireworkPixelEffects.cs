@@ -296,14 +296,14 @@ public sealed partial class WormixFireworkSkyOverlay
     {
         return style switch
         {
-            WormixFireworkStyle.RedPeony => index % 4 switch
+            WormixFireworkStyle.RedPeony => (index % 4) switch
             {
                 0 => new Color(1f, 0.25f, 0.2f),
                 1 => new Color(1f, 0.7f, 0.24f),
                 2 => new Color(1f, 0.94f, 0.72f),
                 _ => new Color(0.96f, 0.42f, 0.28f),
             },
-            WormixFireworkStyle.BlueChrysanthemum => index % 4 switch
+            WormixFireworkStyle.BlueChrysanthemum => (index % 4) switch
             {
                 0 => new Color(0.2f, 0.58f, 1f),
                 1 => new Color(0.48f, 0.85f, 1f),
@@ -326,7 +326,7 @@ public sealed partial class WormixFireworkSkyOverlay
 
     private static Color RingColor(int index)
     {
-        return index % 4 switch
+        return (index % 4) switch
         {
             0 => new Color(0.25f, 0.9f, 1f),
             1 => new Color(0.84f, 0.38f, 1f),
