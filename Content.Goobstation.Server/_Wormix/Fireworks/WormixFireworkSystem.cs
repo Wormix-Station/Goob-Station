@@ -26,17 +26,29 @@ public sealed partial class WormixFireworkSystem : EntitySystem
         "/Audio/Items/Flare/flare_burn.ogg",
         AudioParams.Default.WithVolume(-7f));
 
-    private static readonly SoundSpecifier FlightSound = new SoundPathSpecifier(
-        "/Audio/_Wormix/Fireworks/rocket_whistle.ogg",
-        AudioParams.Default.WithVolume(-3.5f));
+    private static readonly SoundSpecifier FlightSound = new SoundCollectionSpecifier(
+        "WormixFireworkLaunch",
+        AudioParams.Default.WithVolume(-4f).WithVariation(0.06f));
 
     private static readonly SoundSpecifier BurstSound = new SoundCollectionSpecifier(
-        "ExplosionSmall",
-        AudioParams.Default.WithVolume(-5f));
+        "WormixFireworkBurst",
+        AudioParams.Default.WithVolume(-8f).WithVariation(0.08f));
 
-    private static readonly SoundSpecifier CrackleSound = new SoundPathSpecifier(
-        "/Audio/Effects/sparks1.ogg",
-        AudioParams.Default.WithVolume(-10f).WithVariation(0.24f));
+    private static readonly SoundSpecifier CrackleSound = new SoundCollectionSpecifier(
+        "WormixFireworkCrackle",
+        AudioParams.Default.WithVolume(-14f).WithVariation(0.08f));
+
+    private static readonly SoundSpecifier GoatBurstSound = new SoundCollectionSpecifier(
+        "WormixFireworkBurst",
+        AudioParams.Default.WithVolume(-14f).WithVariation(0.08f));
+
+    private static readonly SoundSpecifier KingSequenceSound = new SoundPathSpecifier(
+        "/Audio/_Wormix/Fireworks/king_battery_sequence.ogg",
+        AudioParams.Default.WithVolume(-17f));
+
+    private static readonly SoundSpecifier GoatVolleySound = new SoundPathSpecifier(
+        "/Audio/_Wormix/Fireworks/goat_battery_volley.ogg",
+        AudioParams.Default.WithVolume(-16f));
 
     private readonly List<ScheduledSound> _scheduledSounds = new();
     private int _nextSeed;
@@ -102,6 +114,9 @@ public sealed partial class WormixFireworkSystem : EntitySystem
         var burstAt = fuseDuration + WormixFireworkComponent.FlightDuration;
         if (component.Style == WormixFireworkStyle.KingOfFire)
         {
+            // A quiet supplied recording sits underneath the existing thirteen-shot sequence.
+            ScheduleSound(fuseDuration, audioCoordinates, KingSequenceSound);
+
             // Thirteen rockets rise one after another, each with its own report and crackle.
             for (var shot = 0; shot < 13; shot++)
             {
@@ -121,12 +136,14 @@ public sealed partial class WormixFireworkSystem : EntitySystem
             for (var volley = 0; volley < 4; volley++)
             {
                 var volleyAt = fuseDuration + volley * 3.35f;
+                // The supplied recording layers quietly under this volley without replacing its individual rockets.
+                ScheduleSound(volleyAt, audioCoordinates, GoatVolleySound);
                 ScheduleSound(volleyAt, audioCoordinates, FlightSound);
                 ScheduleSound(volleyAt + 0.2f, audioCoordinates, FlightSound);
                 for (var shot = 0; shot < 6; shot++)
                 {
                     var shotBurstAt = volleyAt + WormixFireworkComponent.FlightDuration + shot * 0.085f;
-                    ScheduleSound(shotBurstAt, audioCoordinates, BurstSound);
+                    ScheduleSound(shotBurstAt, audioCoordinates, GoatBurstSound);
                     ScheduleSound(shotBurstAt + 0.16f, audioCoordinates, CrackleSound);
                     ScheduleSound(shotBurstAt + 0.38f, audioCoordinates, CrackleSound);
                 }
