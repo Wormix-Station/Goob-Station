@@ -5,6 +5,7 @@ using System.Numerics;
 using Content.Goobstation.Shared._Wormix.Fireworks;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
+using Robust.Shared.IoC;
 using Robust.Shared.Maths;
 using Robust.Shared.Timing;
 
