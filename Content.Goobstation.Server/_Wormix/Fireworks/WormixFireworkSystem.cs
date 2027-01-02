@@ -107,10 +107,6 @@ public sealed partial class WormixFireworkSystem : EntitySystem
 
         _audio.PlayPvs(FuseSound, audioCoordinates);
 
-        // A few quiet crackles make the long fuse audible without looping a sound file.
-        for (var i = 1; i <= 3; i++)
-            ScheduleSound(fuseDuration * i / 4f, audioCoordinates, CrackleSound);
-
         var burstAt = fuseDuration + WormixFireworkComponent.FlightDuration;
         if (component.Style == WormixFireworkStyle.KingOfFire)
         {
