@@ -2,6 +2,7 @@
 
 using System.Collections.Generic;
 using Content.Goobstation.Shared._Wormix.Fireworks;
+using Content.Shared.Interaction.Events;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
