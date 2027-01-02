@@ -27,16 +27,16 @@ public sealed partial class WormixFireworkSystem : EntitySystem
         AudioParams.Default.WithVolume(-7f));
 
     private static readonly SoundSpecifier FlightSound = new SoundPathSpecifier(
-        "/Audio/Effects/thudswoosh.ogg",
-        AudioParams.Default.WithVolume(-5f));
+        "/Audio/_Wormix/Fireworks/rocket_whistle.ogg",
+        AudioParams.Default.WithVolume(-3.5f));
 
     private static readonly SoundSpecifier BurstSound = new SoundCollectionSpecifier(
         "ExplosionSmall",
         AudioParams.Default.WithVolume(-5f));
 
-    private static readonly SoundSpecifier SparkSound = new SoundCollectionSpecifier(
-        "sparks",
-        AudioParams.Default.WithVolume(-13f).WithVariation(0.12f));
+    private static readonly SoundSpecifier CrackleSound = new SoundPathSpecifier(
+        "/Audio/Effects/sparks1.ogg",
+        AudioParams.Default.WithVolume(-10f).WithVariation(0.24f));
 
     private readonly List<ScheduledSound> _scheduledSounds = new();
     private int _nextSeed;
@@ -97,28 +97,53 @@ public sealed partial class WormixFireworkSystem : EntitySystem
 
         // A few quiet crackles make the long fuse audible without looping a sound file.
         for (var i = 1; i <= 3; i++)
-            ScheduleSound(fuseDuration * i / 4f, audioCoordinates, SparkSound);
-
-        ScheduleSound(fuseDuration, audioCoordinates, FlightSound);
+            ScheduleSound(fuseDuration * i / 4f, audioCoordinates, CrackleSound);
 
         var burstAt = fuseDuration + WormixFireworkComponent.FlightDuration;
-        ScheduleSound(burstAt, audioCoordinates, BurstSound);
-
-        // Repeated styles get matching secondary audio cues.
-        if (component.Style is WormixFireworkStyle.CracklingCrown or WormixFireworkStyle.Kaleidoscope)
+        if (component.Style == WormixFireworkStyle.KingOfFire)
         {
-            ScheduleSound(burstAt + 0.65f, audioCoordinates, SparkSound);
-            ScheduleSound(burstAt + 1.3f, audioCoordinates, SparkSound);
+            // Thirteen rockets rise one after another, each with its own report and crackle.
+            for (var shot = 0; shot < 13; shot++)
+            {
+                var launchAt = fuseDuration + shot * 1.12f;
+                var shotBurstAt = launchAt + WormixFireworkComponent.FlightDuration;
+                ScheduleSound(launchAt, audioCoordinates, FlightSound);
+                ScheduleSound(shotBurstAt, audioCoordinates, BurstSound);
+                ScheduleSound(shotBurstAt + 0.18f, audioCoordinates, CrackleSound);
+                ScheduleSound(shotBurstAt + 0.43f, audioCoordinates, CrackleSound);
+                if (shot % 2 == 0)
+                    ScheduleSound(shotBurstAt + 0.82f, audioCoordinates, CrackleSound);
+            }
         }
-        else if (component.Style is WormixFireworkStyle.SilverRain or WormixFireworkStyle.GoldenWillow)
+        else if (component.Style == WormixFireworkStyle.DevilGoat)
         {
-            ScheduleSound(burstAt + 1.1f, audioCoordinates, SparkSound);
-            ScheduleSound(burstAt + 2.2f, audioCoordinates, SparkSound);
+            // Four volleys of six rockets create a dense, multi-colour finale.
+            for (var volley = 0; volley < 4; volley++)
+            {
+                var volleyAt = fuseDuration + volley * 3.35f;
+                ScheduleSound(volleyAt, audioCoordinates, FlightSound);
+                ScheduleSound(volleyAt + 0.2f, audioCoordinates, FlightSound);
+                for (var shot = 0; shot < 6; shot++)
+                {
+                    var shotBurstAt = volleyAt + WormixFireworkComponent.FlightDuration + shot * 0.085f;
+                    ScheduleSound(shotBurstAt, audioCoordinates, BurstSound);
+                    ScheduleSound(shotBurstAt + 0.16f, audioCoordinates, CrackleSound);
+                    ScheduleSound(shotBurstAt + 0.38f, audioCoordinates, CrackleSound);
+                }
+            }
         }
-        else if (component.Style == WormixFireworkStyle.RainbowPeony)
+        else
         {
-            ScheduleSound(burstAt + 0.55f, audioCoordinates, BurstSound);
-            ScheduleSound(burstAt + 1.1f, audioCoordinates, BurstSound);
+            ScheduleSound(fuseDuration, audioCoordinates, FlightSound);
+            ScheduleSound(burstAt, audioCoordinates, BurstSound);
+            // A short sequence of bright crackles follows the visible fragment breakup.
+            for (var crackle = 0; crackle < 5; crackle++)
+                ScheduleSound(burstAt + 0.14f + crackle * 0.21f, audioCoordinates, CrackleSound);
+            if (component.Style == WormixFireworkStyle.RainbowPeony)
+            {
+                ScheduleSound(burstAt + 0.55f, audioCoordinates, BurstSound);
+                ScheduleSound(burstAt + 1.1f, audioCoordinates, BurstSound);
+            }
         }
 
         RaiseNetworkEvent(

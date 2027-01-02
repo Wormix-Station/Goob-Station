@@ -6,6 +6,7 @@
   "states": [
     { "name": "spark" },
     { "name": "star" },
-    { "name": "streak" }
+    { "name": "streak" },
+    { "name": "crackle" }
   ]
 }

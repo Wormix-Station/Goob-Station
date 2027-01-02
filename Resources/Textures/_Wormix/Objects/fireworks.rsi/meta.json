@@ -7,6 +7,15 @@
     { "name": "red" },
     { "name": "blue" },
     { "name": "green" },
-    { "name": "spent" }
+    { "name": "spent" },
+    { "name": "rainbow" },
+    { "name": "crackle" },
+    { "name": "kaleidoscope" },
+    { "name": "silver" },
+    { "name": "comet" },
+    { "name": "ring" },
+    { "name": "palm" },
+    { "name": "king" },
+    { "name": "goat" }
   ]
 }

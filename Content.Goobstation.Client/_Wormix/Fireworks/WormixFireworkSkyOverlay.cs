@@ -113,6 +113,10 @@ public sealed partial class WormixFireworkSkyOverlay : Overlay
             WormixFireworkStyle.Kaleidoscope => 3.7f,
             WormixFireworkStyle.SilverRain => 4.75f,
             WormixFireworkStyle.CometFan => 4.5f,
+            WormixFireworkStyle.Ring => 3.65f,
+            WormixFireworkStyle.Palm => 4.9f,
+            WormixFireworkStyle.KingOfFire => 18.4f,
+            WormixFireworkStyle.DevilGoat => 15.7f,
             _ => 3f,
         };
     }
@@ -166,6 +170,12 @@ public sealed partial class WormixFireworkSkyOverlay : Overlay
         }
 
         var afterFuse = elapsed - launch.FuseDuration;
+        if (launch.Style is WormixFireworkStyle.KingOfFire or WormixFireworkStyle.DevilGoat)
+        {
+            DrawBatteryShow(screen, launch.Style, afterFuse, skyOpacity, launch.Seed, left, top, width, height);
+            return;
+        }
+
         if (afterFuse < WormixFireworkComponent.FlightDuration)
         {
             var progress = Math.Clamp(afterFuse / WormixFireworkComponent.FlightDuration, 0f, 1f);
@@ -211,13 +221,13 @@ public sealed partial class WormixFireworkSkyOverlay : Overlay
         var eased = progress * progress;
         var rocket = Vector2.Lerp(start, destination, eased);
 
-        for (var i = 0; i < 9; i++)
+        for (var i = 0; i < 14; i++)
         {
-            var trailProgress = MathF.Max(0f, progress - i * 0.052f);
-            var previousProgress = MathF.Max(0f, trailProgress - 0.052f);
+            var trailProgress = MathF.Max(0f, progress - i * 0.038f);
+            var previousProgress = MathF.Max(0f, trailProgress - 0.038f);
             var from = Vector2.Lerp(start, destination, previousProgress * previousProgress);
             var to = Vector2.Lerp(start, destination, trailProgress * trailProgress);
-            var trailAlpha = opacity * (1f - i / 10f);
+            var trailAlpha = opacity * (1f - i / 15f);
             screen.DrawLine(from, to, new Color(1f, 0.48f, 0.11f, trailAlpha));
             screen.DrawCircle(to, 1.3f + (8 - i) * 0.15f,
                 new Color(1f, 0.67f, 0.23f, trailAlpha * 0.8f));
@@ -258,11 +268,11 @@ public sealed partial class WormixFireworkSkyOverlay : Overlay
         switch (style)
         {
             case WormixFireworkStyle.RedPeony:
-                DrawRadial(screen, center, age, opacity, seed, 92, 126f, 52f, 2.9f,
+                DrawRadial(screen, center, age, opacity, seed, 176, 142f, 46f, 2.9f,
                     new Color(1f, 0.25f, 0.12f), new Color(1f, 0.78f, 0.32f), true);
                 break;
             case WormixFireworkStyle.BlueChrysanthemum:
-                DrawRadial(screen, center, age, opacity, seed, 116, 144f, 34f, 3.2f,
+                DrawRadial(screen, center, age, opacity, seed, 204, 160f, 30f, 3.2f,
                     new Color(0.22f, 0.65f, 1f), new Color(0.9f, 0.98f, 1f), true);
                 break;
             case WormixFireworkStyle.GoldenWillow:
@@ -283,7 +293,15 @@ public sealed partial class WormixFireworkSkyOverlay : Overlay
             case WormixFireworkStyle.CometFan:
                 DrawCometFan(screen, center, age, opacity, seed);
                 break;
+            case WormixFireworkStyle.Ring:
+                DrawRing(screen, center, age, opacity, seed);
+                break;
+            case WormixFireworkStyle.Palm:
+                DrawPalm(screen, center, age, opacity, seed);
+                break;
         }
+
+        DrawPixelSpray(screen, style, center, age, opacity, seed);
     }
 
     private static void DrawRadial(
@@ -332,7 +350,7 @@ public sealed partial class WormixFireworkSkyOverlay : Overlay
 
     private static void DrawWillow(DrawingHandleScreen screen, Vector2 center, float age, float opacity, int seed)
     {
-        const int count = 104;
+        const int count = 188;
         const float lifetime = 4.45f;
         if (age < 0f || age >= lifetime)
             return;
@@ -367,7 +385,7 @@ public sealed partial class WormixFireworkSkyOverlay : Overlay
 
             var rotation = Hash01(seed * 41 + wave * 13) * MathF.Tau;
             var fade = Math.Clamp(1f - waveAge / lifetime, 0f, 1f);
-            const int count = 58;
+            const int count = 96;
             for (var i = 0; i < count; i++)
             {
                 var random = Hash01(seed * 811 + wave * 97 + i * 19);
@@ -402,8 +420,8 @@ public sealed partial class WormixFireworkSkyOverlay : Overlay
                 burstAge,
                 opacity,
                 seed + burst * 23,
-                48,
-                80f,
+                76,
+                91f,
                 47f,
                 1.85f,
                 burst == 1 ? new Color(1f, 0.27f, 0.11f) : new Color(1f, 0.62f, 0.16f),
@@ -430,7 +448,7 @@ public sealed partial class WormixFireworkSkyOverlay : Overlay
         if (age < 0f || age >= lifetime)
             return;
 
-        const int count = 120;
+        const int count = 196;
         var fade = Math.Clamp(1f - age / lifetime, 0f, 1f);
         var rotation = Hash01(seed * 47 + 5) * MathF.Tau + age * 0.18f;
         for (var i = 0; i < count; i++)
@@ -463,7 +481,7 @@ public sealed partial class WormixFireworkSkyOverlay : Overlay
             if (waveAge < 0f || waveAge >= lifetime)
                 continue;
 
-            const int count = 62;
+            const int count = 112;
             var rotation = Hash01(seed * 53 + wave * 11) * MathF.Tau;
             var fade = Math.Clamp(1f - waveAge / lifetime, 0f, 1f);
             for (var i = 0; i < count; i++)
@@ -485,7 +503,7 @@ public sealed partial class WormixFireworkSkyOverlay : Overlay
 
     private static void DrawCometFan(DrawingHandleScreen screen, Vector2 center, float age, float opacity, int seed)
     {
-        const int cometCount = 9;
+        const int cometCount = 13;
         const float lifetime = 3.9f;
         for (var i = 0; i < cometCount; i++)
         {

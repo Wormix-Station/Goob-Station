@@ -18,6 +18,10 @@ public enum WormixFireworkStyle : byte
     Kaleidoscope,
     SilverRain,
     CometFan,
+    Ring,
+    Palm,
+    KingOfFire,
+    DevilGoat,
 }
 
 /// <summary>

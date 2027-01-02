@@ -1,10 +1,10 @@
-# Decorative, single-use fireworks. These never create damage or explosive entities.
+# Декоративные фейерверки. Все эффекты визуальные и не создают урона или опасных сущностей.
 
 - type: entity
   parent: BaseItem
   id: WormixFireworkPeony
-  name: red peony firework
-  description: A small launch tube that blooms into a red-and-gold peony high above the launch point.
+  name: красно-золотой пион
+  description: Ракета, раскрывающаяся крупным красно-золотым шаром с яркими искрами.
   components:
   - type: Sprite
     sprite: _Wormix/Objects/fireworks.rsi
@@ -18,8 +18,8 @@
 - type: entity
   parent: BaseItem
   id: WormixFireworkChrysanthemum
-  name: blue chrysanthemum firework
-  description: A single-use firework that opens into a cool blue and white starburst.
+  name: синяя хризантема
+  description: Плотная холодная вспышка с длинными синими и белыми лучами.
   components:
   - type: Sprite
     sprite: _Wormix/Objects/fireworks.rsi
@@ -33,8 +33,8 @@
 - type: entity
   parent: BaseItem
   id: WormixFireworkWillow
-  name: golden willow firework
-  description: A single-use firework that leaves long golden trails as they fall.
+  name: золотая ива
+  description: Длинные золотые дуги медленно опускаются, оставляя мерцающий след.
   components:
   - type: Sprite
     sprite: _Wormix/Objects/fireworks.rsi
@@ -48,12 +48,12 @@
 - type: entity
   parent: BaseItem
   id: WormixFireworkRainbow
-  name: rainbow peony firework
-  description: Three bright rainbow waves bloom one after another in the sky.
+  name: радужный пион
+  description: Три цветные волны раскрываются одна за другой.
   components:
   - type: Sprite
     sprite: _Wormix/Objects/fireworks.rsi
-    state: red
+    state: rainbow
   - type: Item
     size: Normal
   - type: WormixFirework
@@ -63,12 +63,12 @@
 - type: entity
   parent: BaseItem
   id: WormixFireworkCrackling
-  name: crackling crown firework
-  description: A sequence of three bright bursts with sparkling crackles.
+  name: трескучая корона
+  description: Несколько огненных раскрытий с россыпью мелких трещащих искр.
   components:
   - type: Sprite
     sprite: _Wormix/Objects/fireworks.rsi
-    state: green
+    state: crackle
   - type: Item
     size: Normal
   - type: WormixFirework
@@ -78,12 +78,12 @@
 - type: entity
   parent: BaseItem
   id: WormixFireworkKaleidoscope
-  name: kaleidoscope firework
-  description: A shifting, many-coloured geometric bloom with a glowing inner ring.
+  name: радужный калейдоскоп
+  description: Вращающийся геометрический рисунок с несколькими цветными слоями.
   components:
   - type: Sprite
     sprite: _Wormix/Objects/fireworks.rsi
-    state: blue
+    state: kaleidoscope
   - type: Item
     size: Normal
   - type: WormixFirework
@@ -93,12 +93,12 @@
 - type: entity
   parent: BaseItem
   id: WormixFireworkSilverRain
-  name: silver rain firework
-  description: Two waves of pale silver sparks drift outward and fall like a long glittering shower.
+  name: серебряный дождь
+  description: Две волны светлых серебряных искр распадаются и медленно осыпаются.
   components:
   - type: Sprite
     sprite: _Wormix/Objects/fireworks.rsi
-    state: green
+    state: silver
   - type: Item
     size: Normal
   - type: WormixFirework
@@ -108,14 +108,74 @@
 - type: entity
   parent: BaseItem
   id: WormixFireworkCometFan
-  name: comet fan firework
-  description: A fan of colourful comets sweeps upward with long glowing tails.
+  name: веер комет
+  description: Цветные кометы расходятся веером, оставляя длинные светящиеся хвосты.
   components:
   - type: Sprite
     sprite: _Wormix/Objects/fireworks.rsi
-    state: blue
+    state: comet
   - type: Item
     size: Normal
   - type: WormixFirework
     style: CometFan
+    fuseDuration: 10
+
+- type: entity
+  parent: BaseItem
+  id: WormixFireworkRing
+  name: волшебное кольцо
+  description: Яркая окружность из разноцветных огней расширяется в небе.
+  components:
+  - type: Sprite
+    sprite: _Wormix/Objects/fireworks.rsi
+    state: ring
+  - type: Item
+    size: Normal
+  - type: WormixFirework
+    style: Ring
+    fuseDuration: 10
+
+- type: entity
+  parent: BaseItem
+  id: WormixFireworkPalm
+  name: золотая пальма
+  description: Несколько высоких ветвей света раскрываются вверх и плавно опускаются.
+  components:
+  - type: Sprite
+    sprite: _Wormix/Objects/fireworks.rsi
+    state: palm
+  - type: Item
+    size: Normal
+  - type: WormixFirework
+    style: Palm
+    fuseDuration: 10
+
+- type: entity
+  parent: BaseItem
+  id: WormixFireworkBatteryKing
+  name: Король огня
+  description: Большая батарея из тринадцати последовательных залпов. В программе — пионы, хризантемы, кометы, кольца, золотые ветви и многоцветные вспышки.
+  components:
+  - type: Sprite
+    sprite: _Wormix/Objects/fireworks.rsi
+    state: king
+  - type: Item
+    size: Normal
+  - type: WormixFirework
+    style: KingOfFire
+    fuseDuration: 10
+
+- type: entity
+  parent: BaseItem
+  id: WormixFireworkBatteryGoat
+  name: Дьявольская коза
+  description: Мощная батарея из четырёх плотных волн. Каждая волна раскрывает сразу несколько крупных разноцветных рисунков.
+  components:
+  - type: Sprite
+    sprite: _Wormix/Objects/fireworks.rsi
+    state: goat
+  - type: Item
+    size: Normal
+  - type: WormixFirework
+    style: DevilGoat
     fuseDuration: 10
