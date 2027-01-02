@@ -145,6 +145,36 @@ public sealed partial class WormixFireworkSystem : EntitySystem
                 }
             }
         }
+        else if (component.Style is WormixFireworkStyle.PrismaticCascade
+            or WormixFireworkStyle.DragonSpiral
+            or WormixFireworkStyle.AuroraFan)
+        {
+            // Angled batteries launch each shell separately; every report follows its own flight.
+            var shotCount = component.Style switch
+            {
+                WormixFireworkStyle.PrismaticCascade => 10,
+                WormixFireworkStyle.DragonSpiral => 12,
+                _ => 9,
+            };
+            var shotInterval = component.Style switch
+            {
+                WormixFireworkStyle.PrismaticCascade => 0.62f,
+                WormixFireworkStyle.DragonSpiral => 0.54f,
+                _ => 0.48f,
+            };
+
+            for (var shot = 0; shot < shotCount; shot++)
+            {
+                var launchAt = fuseDuration + shot * shotInterval;
+                var shotBurstAt = launchAt + WormixFireworkComponent.FlightDuration;
+                ScheduleSound(launchAt, audioCoordinates, FlightSound);
+                ScheduleSound(shotBurstAt, audioCoordinates, BurstSound);
+                ScheduleSound(shotBurstAt + 0.18f, audioCoordinates, CrackleSound);
+                ScheduleSound(shotBurstAt + 0.46f, audioCoordinates, CrackleSound);
+                if (shot % 2 == 0)
+                    ScheduleSound(shotBurstAt + 0.82f, audioCoordinates, CrackleSound);
+            }
+        }
         else
         {
             ScheduleSound(fuseDuration, audioCoordinates, FlightSound);

@@ -117,6 +117,9 @@ public sealed partial class WormixFireworkSkyOverlay : Overlay
             WormixFireworkStyle.Palm => 4.9f,
             WormixFireworkStyle.KingOfFire => 18.4f,
             WormixFireworkStyle.DevilGoat => 15.7f,
+            WormixFireworkStyle.PrismaticCascade => 13.2f,
+            WormixFireworkStyle.DragonSpiral => 13.7f,
+            WormixFireworkStyle.AuroraFan => 11.8f,
             _ => 3f,
         };
     }
@@ -170,7 +173,11 @@ public sealed partial class WormixFireworkSkyOverlay : Overlay
         }
 
         var afterFuse = elapsed - launch.FuseDuration;
-        if (launch.Style is WormixFireworkStyle.KingOfFire or WormixFireworkStyle.DevilGoat)
+        if (launch.Style is WormixFireworkStyle.KingOfFire
+            or WormixFireworkStyle.DevilGoat
+            or WormixFireworkStyle.PrismaticCascade
+            or WormixFireworkStyle.DragonSpiral
+            or WormixFireworkStyle.AuroraFan)
         {
             DrawBatteryShow(screen, launch.Style, afterFuse, skyOpacity, launch.Seed, left, top, width, height);
             return;
@@ -302,6 +309,7 @@ public sealed partial class WormixFireworkSkyOverlay : Overlay
         }
 
         DrawPixelSpray(screen, style, center, age, opacity, seed);
+        DrawSmokePuffs(screen, center, age, opacity, seed);
     }
 
     private static void DrawRadial(

@@ -179,3 +179,49 @@
   - type: WormixFirework
     style: DevilGoat
     fuseDuration: 10
+
+- type: entity
+  parent: BaseItem
+  id: WormixFireworkBatteryPrismatic
+  name: ПРИЗМАТИЧЕСКИЙ КАСКАД
+  description: Батарея из десяти ракет, которые сходятся диагональными траекториями под 45 и 60 градусов. Каждый разноцветный шар распадается на семь меньших звёздных вспышек.
+  components:
+  - type: Sprite
+    sprite: _Wormix/Objects/fireworks.rsi
+    state: rainbow
+  - type: Item
+    size: Large
+  - type: WormixFirework
+    style: PrismaticCascade
+    fuseDuration: 10
+
+- type: entity
+  parent: BaseItem
+  id: WormixFireworkBatteryDragon
+  name: ДРАКОНЬЯ СПИРАЛЬ
+  description: Двенадцать ракет попеременно пересекают небо по изогнутым диагоналям. Розовые, фиолетовые и золотые раскрытия дробятся на каскады миниатюрных салютов.
+  components:
+  - type: Sprite
+    sprite: _Wormix/Objects/fireworks.rsi
+    state: comet
+  - type: Item
+    size: Large
+  - type: WormixFirework
+    style: DragonSpiral
+    fuseDuration: 10
+
+- type: entity
+  parent: BaseItem
+  id: WormixFireworkBatteryAurora
+  name: СЕВЕРНЫЙ ВЕЕР
+  description: Девять ракет раскрываются веером под чередующимися углами 45 и 60 градусов. Холодные бирюзовые и зелёные вспышки оставляют лёгкую дымку.
+  components:
+  - type: Sprite
+    sprite: _Wormix/Objects/fireworks.rsi
+    state: king
+  - type: Item
+    size: Large
+  - type: WormixFirework
+    style: AuroraFan
+    fuseDuration: 10
+
