@@ -108,7 +108,7 @@ public sealed partial class WormixFireworkSkyOverlay : Overlay
             WormixFireworkStyle.CracklingCrown => 3.5f,
             WormixFireworkStyle.Kaleidoscope => 3.7f,
             WormixFireworkStyle.SilverRain => 4.75f,
-            WormixFireworkStyle.CometFan => 3.9f,
+            WormixFireworkStyle.CometFan => 4.5f,
             _ => 3f,
         };
     }
@@ -520,7 +520,7 @@ public sealed partial class WormixFireworkSkyOverlay : Overlay
 
     private static Color RainbowColor(int index)
     {
-        return index % 12 switch
+        return (index % 12) switch
         {
             0 => new Color(1f, 0.22f, 0.2f),
             1 => new Color(1f, 0.42f, 0.12f),
@@ -539,7 +539,7 @@ public sealed partial class WormixFireworkSkyOverlay : Overlay
 
     private static Color KaleidoscopeColor(int index)
     {
-        return index % 8 switch
+        return (index % 8) switch
         {
             0 => new Color(0.25f, 0.92f, 1f),
             1 => new Color(0.55f, 0.42f, 1f),
@@ -554,7 +554,7 @@ public sealed partial class WormixFireworkSkyOverlay : Overlay
 
     private static Color CometColor(int index)
     {
-        return index % 6 switch
+        return (index % 6) switch
         {
             0 => new Color(1f, 0.36f, 0.24f),
             1 => new Color(1f, 0.75f, 0.25f),
