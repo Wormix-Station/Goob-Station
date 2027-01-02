@@ -157,7 +157,7 @@
   description: Большая батарея из тринадцати последовательных залпов. В программе — пионы, хризантемы, кометы, кольца, золотые ветви и многоцветные вспышки.
   components:
   - type: Sprite
-    sprite: _Wormix/Objects/firework_batteries.rsi
+    sprite: _Wormix/Objects/fireworks.rsi
     state: king
   - type: Item
     size: Large
@@ -172,7 +172,7 @@
   description: Мощная батарея из четырёх плотных волн. Каждая волна раскрывает сразу несколько крупных разноцветных рисунков.
   components:
   - type: Sprite
-    sprite: _Wormix/Objects/firework_batteries.rsi
+    sprite: _Wormix/Objects/fireworks.rsi
     state: goat
   - type: Item
     size: Large
