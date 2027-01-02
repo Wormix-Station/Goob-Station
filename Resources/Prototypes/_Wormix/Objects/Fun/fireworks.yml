@@ -1,0 +1,43 @@
+# Decorative, single-use fireworks. These never create damage or explosive entities.
+
+- type: entity
+  parent: BaseItem
+  id: WormixFireworkPeony
+  name: red peony firework
+  description: A small launch tube that blooms into a red-and-gold peony high above the launch point.
+  components:
+  - type: Sprite
+    sprite: _Wormix/Objects/fireworks.rsi
+    state: red
+  - type: Item
+    size: Normal
+  - type: WormixFirework
+    style: RedPeony
+
+- type: entity
+  parent: BaseItem
+  id: WormixFireworkChrysanthemum
+  name: blue chrysanthemum firework
+  description: A single-use firework that opens into a cool blue and white starburst.
+  components:
+  - type: Sprite
+    sprite: _Wormix/Objects/fireworks.rsi
+    state: blue
+  - type: Item
+    size: Normal
+  - type: WormixFirework
+    style: BlueChrysanthemum
+
+- type: entity
+  parent: BaseItem
+  id: WormixFireworkWillow
+  name: golden willow firework
+  description: A single-use firework that leaves long golden trails as they fall.
+  components:
+  - type: Sprite
+    sprite: _Wormix/Objects/fireworks.rsi
+    state: green
+  - type: Item
+    size: Normal
+  - type: WormixFirework
+    style: GoldenWillow
