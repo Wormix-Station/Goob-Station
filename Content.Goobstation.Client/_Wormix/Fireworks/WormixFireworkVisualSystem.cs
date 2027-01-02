@@ -1,40 +1,38 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Goobstation.Client.Particles;
 using Content.Goobstation.Shared._Wormix.Fireworks;
-using Content.Goobstation.Shared.Particles;
-using Robust.Shared.Prototypes;
+using Robust.Client.Graphics;
 
 namespace Content.Goobstation.Client._Wormix.Fireworks;
 
 /// <summary>
-/// Replays firework visuals locally. Only one rocket emitter and one burst emitter
-/// are used per launch; individual sparks are simulated by the particle renderer.
+/// Receives authoritative launches and drives the dedicated firework sky overlay.
+/// The overlay is screen-space, so station entities are not part of its scene.
 /// </summary>
 public sealed partial class WormixFireworkVisualSystem : EntitySystem
 {
-    [Dependency] private ParticleSystem _particles = default!;
+    [Dependency] private IOverlayManager _overlayManager = default!;
 
-    private static readonly ProtoId<ParticleEffectPrototype> RedPeony = "WormixFireworkRocketPeony";
-    private static readonly ProtoId<ParticleEffectPrototype> BlueChrysanthemum = "WormixFireworkRocketChrysanthemum";
-    private static readonly ProtoId<ParticleEffectPrototype> GoldenWillow = "WormixFireworkRocketWillow";
+    private WormixFireworkSkyOverlay _skyOverlay = default!;
 
     public override void Initialize()
     {
         base.Initialize();
+
+        _skyOverlay = new WormixFireworkSkyOverlay();
+        _overlayManager.AddOverlay(_skyOverlay);
+
         SubscribeNetworkEvent<WormixFireworkLaunchedEvent>(OnFireworkLaunched);
+    }
+
+    public override void Shutdown()
+    {
+        _overlayManager.RemoveOverlay(_skyOverlay);
+        base.Shutdown();
     }
 
     private void OnFireworkLaunched(WormixFireworkLaunchedEvent ev)
     {
-        var effect = ev.Style switch
-        {
-            WormixFireworkStyle.RedPeony => RedPeony,
-            WormixFireworkStyle.BlueChrysanthemum => BlueChrysanthemum,
-            WormixFireworkStyle.GoldenWillow => GoldenWillow,
-            _ => RedPeony,
-        };
-
-        _particles.CreateParticle(effect, ev.Coordinates);
+        _skyOverlay.Launch(ev.Style);
     }
 }
