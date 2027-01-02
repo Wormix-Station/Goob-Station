@@ -68,8 +68,8 @@ public sealed partial class WormixFireworkSystem : EntitySystem
     private void OnUseInHand(EntityUid uid, WormixFireworkComponent component, UseInHandEvent args)
     {
         var mapCoordinates = _transform.GetMapCoordinates(uid);
-        var mapEntity = _map.GetMap(mapCoordinates.MapId);
-        var audioCoordinates = _transform.ToCoordinates(mapEntity, mapCoordinates);
+        var mapEntity = _map.GetMapEntityId(mapCoordinates.MapId);
+        var audioCoordinates = new EntityCoordinates(mapEntity, mapCoordinates.Position);
 
         args.Handled = true;
 
