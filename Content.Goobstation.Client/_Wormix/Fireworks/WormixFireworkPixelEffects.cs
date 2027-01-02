@@ -193,7 +193,7 @@ public sealed partial class WormixFireworkSkyOverlay
     {
         return batteryStyle switch
         {
-            WormixFireworkStyle.PrismaticCascade => shot % 6 switch
+            WormixFireworkStyle.PrismaticCascade => (shot % 6) switch
             {
                 0 => WormixFireworkStyle.RainbowPeony,
                 1 => WormixFireworkStyle.Ring,
@@ -211,7 +211,7 @@ public sealed partial class WormixFireworkSkyOverlay
                 4 => WormixFireworkStyle.Kaleidoscope,
                 _ => WormixFireworkStyle.RainbowPeony,
             },
-            _ => shot % 5 switch
+            _ => (shot % 5) switch
             {
                 0 => WormixFireworkStyle.BlueChrysanthemum,
                 1 => WormixFireworkStyle.Kaleidoscope,
