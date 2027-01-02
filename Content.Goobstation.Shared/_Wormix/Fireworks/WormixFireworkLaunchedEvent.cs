@@ -8,18 +8,25 @@ namespace Content.Goobstation.Shared._Wormix.Fireworks;
 
 /// <summary>
 /// Sent by the server to clients whose PVS overlaps the launch point.
-/// The map coordinates are included directly, so the launch item can be consumed
-/// without clients needing to resolve a temporary networked entity.
+/// Timing and seed are shared so every nearby client renders the same show.
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class WormixFireworkLaunchedEvent : EntityEventArgs
 {
     public MapCoordinates Coordinates { get; }
     public WormixFireworkStyle Style { get; }
+    public float FuseDuration { get; }
+    public int Seed { get; }
 
-    public WormixFireworkLaunchedEvent(MapCoordinates coordinates, WormixFireworkStyle style)
+    public WormixFireworkLaunchedEvent(
+        MapCoordinates coordinates,
+        WormixFireworkStyle style,
+        float fuseDuration,
+        int seed)
     {
         Coordinates = coordinates;
         Style = style;
+        FuseDuration = fuseDuration;
+        Seed = seed;
     }
 }
