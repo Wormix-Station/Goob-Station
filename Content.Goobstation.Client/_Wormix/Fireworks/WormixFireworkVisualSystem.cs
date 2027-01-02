@@ -11,9 +11,9 @@ namespace Content.Goobstation.Client._Wormix.Fireworks;
 /// Replays firework visuals locally. Only one rocket emitter and one burst emitter
 /// are used per launch; individual sparks are simulated by the particle renderer.
 /// </summary>
-public sealed class WormixFireworkVisualSystem : EntitySystem
+public sealed partial class WormixFireworkVisualSystem : EntitySystem
 {
-    [Dependency] private readonly ParticleSystem _particles = default!;
+    [Dependency] private ParticleSystem _particles = default!;
 
     private static readonly ProtoId<ParticleEffectPrototype> RedPeony = "WormixFireworkRocketPeony";
     private static readonly ProtoId<ParticleEffectPrototype> BlueChrysanthemum = "WormixFireworkRocketChrysanthemum";
