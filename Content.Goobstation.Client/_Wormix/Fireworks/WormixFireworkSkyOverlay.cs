@@ -19,6 +19,7 @@ namespace Content.Goobstation.Client._Wormix.Fireworks;
 public sealed partial class WormixFireworkSkyOverlay : Overlay
 {
     private const float FadeInDuration = 0.28f;
+    private const float PostShowHoldDuration = 3f;
     private const float FadeOutDuration = 1.15f;
 
     [Dependency] private IGameTiming _timing = default!;
@@ -69,7 +70,9 @@ public sealed partial class WormixFireworkSkyOverlay : Overlay
             var afterFuse = elapsed - launch.FuseDuration;
             var showEnd = WormixFireworkComponent.FlightDuration + BurstDuration(launch.Style);
             var fadeIn = Math.Clamp(afterFuse / FadeInDuration, 0f, 1f);
-            var fadeOut = Math.Clamp((showEnd + FadeOutDuration - afterFuse) / FadeOutDuration, 0f, 1f);
+            var fadeOut = afterFuse <= showEnd + PostShowHoldDuration
+                ? 1f
+                : Math.Clamp((showEnd + PostShowHoldDuration + FadeOutDuration - afterFuse) / FadeOutDuration, 0f, 1f);
             skyOpacity = MathF.Max(skyOpacity, fadeIn * fadeOut);
         }
 
@@ -94,6 +97,7 @@ public sealed partial class WormixFireworkSkyOverlay : Overlay
         return launch.FuseDuration
                + WormixFireworkComponent.FlightDuration
                + BurstDuration(launch.Style)
+               + PostShowHoldDuration
                + FadeOutDuration;
     }
 
