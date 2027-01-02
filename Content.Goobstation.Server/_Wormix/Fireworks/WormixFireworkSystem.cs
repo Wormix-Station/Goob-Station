@@ -2,6 +2,7 @@
 
 using System.Collections.Generic;
 using Content.Goobstation.Shared._Wormix.Fireworks;
+using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -12,8 +13,8 @@ using Robust.Shared.Timing;
 namespace Content.Goobstation.Server._Wormix.Fireworks;
 
 /// <summary>
-/// Authoritative item-use handling and staged, positional firework audio.
-/// The firework remains purely decorative and never creates a damaging explosion.
+/// Authoritative activation handling and staged, positional firework audio.
+/// Fireworks are decorative and never create damaging explosions.
 /// </summary>
 public sealed partial class WormixFireworkSystem : EntitySystem
 {
@@ -38,11 +39,13 @@ public sealed partial class WormixFireworkSystem : EntitySystem
         AudioParams.Default.WithVolume(-13f).WithVariation(0.12f));
 
     private readonly List<ScheduledSound> _scheduledSounds = new();
+    private int _nextSeed;
 
     public override void Initialize()
     {
         base.Initialize();
         SubscribeLocalEvent<WormixFireworkComponent, UseInHandEvent>(OnUseInHand);
+        SubscribeLocalEvent<WormixFireworkComponent, ActivateInWorldEvent>(OnActivateInWorld);
     }
 
     public override void Update(float frameTime)
@@ -66,25 +69,63 @@ public sealed partial class WormixFireworkSystem : EntitySystem
 
     private void OnUseInHand(EntityUid uid, WormixFireworkComponent component, UseInHandEvent args)
     {
+        args.Handled = true;
+        StartFirework(uid, component);
+    }
+
+    private void OnActivateInWorld(EntityUid uid, WormixFireworkComponent component, ActivateInWorldEvent args)
+    {
+        args.Handled = true;
+        StartFirework(uid, component);
+    }
+
+    private void StartFirework(EntityUid uid, WormixFireworkComponent component)
+    {
+        // Use-in-hand and world activation share one path. The component guard
+        // prevents one input from scheduling two shows before QueueDel is flushed.
+        if (component.Launched || Deleted(uid))
+            return;
+
+        component.Launched = true;
+
+        var fuseDuration = Math.Clamp(component.FuseDuration, 1f, WormixFireworkComponent.DefaultFuseDuration);
         var mapCoordinates = _transform.GetMapCoordinates(uid);
         var audioCoordinates = _transform.ToCoordinates(mapCoordinates);
+        var seed = ++_nextSeed;
 
-        args.Handled = true;
-
-        // Play the fuse immediately. The remaining cues are scheduled from the same
-        // authoritative start time as the visual launch event.
         _audio.PlayPvs(FuseSound, audioCoordinates);
-        ScheduleSound(0.28f, audioCoordinates, FlightSound);
-        ScheduleSound(1.64f, audioCoordinates, BurstSound);
-        ScheduleSound(1.98f, audioCoordinates, SparkSound);
-        ScheduleSound(2.42f, audioCoordinates, SparkSound);
-        ScheduleSound(2.86f, audioCoordinates, SparkSound);
+
+        // A few quiet crackles make the long fuse audible without looping a sound file.
+        for (var i = 1; i <= 3; i++)
+            ScheduleSound(fuseDuration * i / 4f, audioCoordinates, SparkSound);
+
+        ScheduleSound(fuseDuration, audioCoordinates, FlightSound);
+
+        var burstAt = fuseDuration + WormixFireworkComponent.FlightDuration;
+        ScheduleSound(burstAt, audioCoordinates, BurstSound);
+
+        // Repeated styles get matching secondary audio cues.
+        if (component.Style is WormixFireworkStyle.CracklingCrown or WormixFireworkStyle.Kaleidoscope)
+        {
+            ScheduleSound(burstAt + 0.65f, audioCoordinates, SparkSound);
+            ScheduleSound(burstAt + 1.3f, audioCoordinates, SparkSound);
+        }
+        else if (component.Style is WormixFireworkStyle.SilverRain or WormixFireworkStyle.GoldenWillow)
+        {
+            ScheduleSound(burstAt + 1.1f, audioCoordinates, SparkSound);
+            ScheduleSound(burstAt + 2.2f, audioCoordinates, SparkSound);
+        }
+        else if (component.Style == WormixFireworkStyle.RainbowPeony)
+        {
+            ScheduleSound(burstAt + 0.55f, audioCoordinates, BurstSound);
+            ScheduleSound(burstAt + 1.1f, audioCoordinates, BurstSound);
+        }
 
         RaiseNetworkEvent(
-            new WormixFireworkLaunchedEvent(mapCoordinates, component.Style),
+            new WormixFireworkLaunchedEvent(mapCoordinates, component.Style, fuseDuration, seed),
             Filter.Pvs(mapCoordinates));
 
-        // Audio is attached to map coordinates, not to the consumed item.
+        // Audio and visuals are detached from the item before it is consumed.
         QueueDel(uid);
     }
 
