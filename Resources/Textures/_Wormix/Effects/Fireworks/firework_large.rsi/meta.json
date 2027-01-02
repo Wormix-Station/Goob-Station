@@ -5,6 +5,9 @@
   "size": { "x": 64, "y": 64 },
   "states": [
     { "name": "burst" },
-    { "name": "glow" }
+    { "name": "glow" },
+    { "name": "ring" },
+    { "name": "willow" },
+    { "name": "palm" }
   ]
 }
