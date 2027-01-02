@@ -41,11 +41,3 @@
     size: Normal
   - type: WormixFirework
     style: GoldenWillow
-
-# Temporary networked position marker. It has no visible sprite or physical fixture.
-- type: entity
-  id: WormixFireworkAnchor
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: TimedDespawn
-    lifetime: 5

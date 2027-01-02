@@ -14,7 +14,6 @@ namespace Content.Goobstation.Client._Wormix.Fireworks;
 public sealed class WormixFireworkVisualSystem : EntitySystem
 {
     [Dependency] private readonly ParticleSystem _particles = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
 
     private static readonly ProtoId<ParticleEffectPrototype> RedPeony = "WormixFireworkRocketPeony";
     private static readonly ProtoId<ParticleEffectPrototype> BlueChrysanthemum = "WormixFireworkRocketChrysanthemum";
@@ -28,10 +27,6 @@ public sealed class WormixFireworkVisualSystem : EntitySystem
 
     private void OnFireworkLaunched(WormixFireworkLaunchedEvent ev)
     {
-        var anchor = GetEntity(ev.Anchor);
-        if (!Exists(anchor))
-            return;
-
         var effect = ev.Style switch
         {
             WormixFireworkStyle.RedPeony => RedPeony,
@@ -40,6 +35,6 @@ public sealed class WormixFireworkVisualSystem : EntitySystem
             _ => RedPeony,
         };
 
-        _particles.CreateParticle(effect, _transform.GetMapCoordinates(anchor));
+        _particles.CreateParticle(effect, ev.Coordinates);
     }
 }

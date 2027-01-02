@@ -22,20 +22,14 @@ public sealed class WormixFireworkSystem : EntitySystem
 
     private void OnUseInHand(EntityUid uid, WormixFireworkComponent component, UseInHandEvent args)
     {
-        var xform = Transform(uid);
-        if ((xform.GridUid ?? xform.MapUid) is not { } frame)
-            return;
-
-        var mapCoords = _transform.GetMapCoordinates(uid, xform);
-        var anchorCoords = _transform.ToCoordinates(frame, mapCoords);
-        var anchor = SpawnAtPosition("WormixFireworkAnchor", anchorCoords);
+        var coordinates = _transform.GetMapCoordinates(uid);
 
         args.Handled = true;
         RaiseNetworkEvent(
-            new WormixFireworkLaunchedEvent(GetNetEntity(anchor), component.Style),
-            Filter.Pvs(anchor));
+            new WormixFireworkLaunchedEvent(coordinates, component.Style),
+            Filter.Pvs(coordinates));
 
-        // The visible launch effect continues independently on nearby clients.
+        // The visual effect continues independently on nearby clients.
         QueueDel(uid);
     }
 }
