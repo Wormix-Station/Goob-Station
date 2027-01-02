@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original pixel-art sprites created for the Wormix project.",
+  "size": { "x": 32, "y": 32 },
+  "states": [
+    { "name": "red" },
+    { "name": "blue" },
+    { "name": "green" },
+    { "name": "spent" },
+    { "name": "rainbow" },
+    { "name": "crackle" },
+    { "name": "kaleidoscope" },
+    { "name": "silver" },
+    { "name": "comet" },
+    { "name": "ring" },
+    { "name": "palm" },
+    { "name": "king" },
+    { "name": "goat" }
+  ]
+}

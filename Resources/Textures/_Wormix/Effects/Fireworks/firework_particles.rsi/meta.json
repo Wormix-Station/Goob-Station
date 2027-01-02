@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original pixel-art sprites created for the Wormix project.",
+  "size": { "x": 32, "y": 32 },
+  "states": [
+    { "name": "spark" },
+    { "name": "star" },
+    { "name": "streak" },
+    { "name": "crackle" }
+  ]
+}

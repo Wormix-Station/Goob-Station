@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# User-supplied firework recordings. Collections select a different variation per use.
+- type: soundCollection
+  id: WormixFireworkLaunch
+  files:
+  - /Audio/_Wormix/Fireworks/rocket_whistle.ogg
+
+- type: soundCollection
+  id: WormixFireworkBurst
+  files:
+  - /Audio/_Wormix/Fireworks/burst_firework_2.ogg
+  - /Audio/_Wormix/Fireworks/burst_firework_4.ogg
+  - /Audio/_Wormix/Fireworks/burst_solo_salute.ogg
+  - /Audio/_Wormix/Fireworks/burst_variant_370b925a30aca01.ogg
+  - /Audio/_Wormix/Fireworks/burst_variant_f11894f71517739.ogg
+
+- type: soundCollection
+  id: WormixFireworkCrackle
+  files:
+  - /Audio/_Wormix/Fireworks/burst_petard_hiss.ogg
+  - /Audio/_Wormix/Fireworks/burst_cracker_hiss.ogg
+  - /Audio/_Wormix/Fireworks/burst_firework_2.ogg
+  - /Audio/_Wormix/Fireworks/burst_firework_4.ogg
