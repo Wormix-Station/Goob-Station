@@ -10,9 +10,9 @@ namespace Content.Goobstation.Server._Wormix.Fireworks;
 /// Authoritative item-use handling for decorative fireworks.
 /// No explosive, damage, or physics projectile systems are involved.
 /// </summary>
-public sealed class WormixFireworkSystem : EntitySystem
+public sealed partial class WormixFireworkSystem : EntitySystem
 {
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {
